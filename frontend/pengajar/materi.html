@@ -1,9 +1,11 @@
-
 <!--
 ================================================================================
 LOKASI FILE : frontend/pengajar/materi.html
-GUNA FILE   : Halaman pengajar untuk melihat dan mengunggah materi.
-              Fungsi asli LMS dipertahankan.
+GUNA FILE   : Halaman pengajar untuk melihat dan mengunggah materi belajar.
+              Desain Master Layout Desktop Web sesuai Figma (Layer 1: Kelola Materi).
+              - Card 1: Tabel Daftar Materi (dengan filter kelas dan status akses siswa)
+              - Card 2: Form Tambah Materi (Judul, Kelas, Tipe, Dropzone File, Link)
+              - Modal Konfirmasi Logout Pengajar
 ================================================================================
 -->
 <!DOCTYPE html>
@@ -12,53 +14,44 @@ GUNA FILE   : Halaman pengajar untuk melihat dan mengunggah materi.
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex, nofollow">
-
     <title>Kelola Materi - Pengajar LMS</title>
 
     <!-- Bootstrap 5 CSS Lokal -->
     <link rel="stylesheet" href="../assets/bootstrap/css/bootstrap.min.css">
 
-    <!-- CSS Khusus Halaman Materi -->
-    <link rel="stylesheet" href="../assets/css/pengajar-materi.css">
+    <!-- Master CSS Desktop Web (Figma LMS) -->
+    <link rel="stylesheet" href="../assets/css/kelas-detail.css?v=4">
 </head>
-
-<body class="pengajar-materi-page">
+<body>
 
     <div class="lms-app-wrapper">
 
-        <!-- SIDEBAR -->
+        <!-- ================= 1. SIDEBAR KIRI (Starry Navy Theme) ================= -->
         <aside class="lms-sidebar" id="appSidebar">
             <div class="lms-sidebar-stars"></div>
-
             <div class="lms-sidebar-inner">
 
-                <!-- Profil Pengajar -->
+                <!-- Profil Pengajar di Sidebar -->
                 <a href="profil.html" class="lms-sidebar-user">
                     <div class="lms-sidebar-avatar">
-                        <svg width="24" height="24" viewBox="0 0 24 24"
-                            fill="none" stroke="currentColor" stroke-width="2"
-                            stroke-linecap="round" stroke-linejoin="round">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/>
                             <circle cx="12" cy="7" r="4"/>
                         </svg>
                     </div>
-
                     <div class="lms-sidebar-userinfo">
                         <p class="lms-sidebar-username" id="welcomeText">Memuat...</p>
                         <p class="lms-sidebar-role">Pengajar LMS</p>
                     </div>
                 </a>
 
-                <!-- Navigasi Pengajar -->
+                <!-- Navigasi Menu Pengajar -->
                 <nav>
                     <ul class="lms-sidebar-nav">
-
                         <li>
                             <a href="dashboard.html" class="lms-sidebar-link">
                                 <span class="lms-sidebar-icon">
-                                    <svg width="18" height="18" viewBox="0 0 24 24"
-                                        fill="none" stroke="currentColor" stroke-width="2"
-                                        stroke-linecap="round" stroke-linejoin="round">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                         <rect width="7" height="9" x="3" y="3" rx="1"/>
                                         <rect width="7" height="5" x="14" y="3" rx="1"/>
                                         <rect width="7" height="9" x="14" y="12" rx="1"/>
@@ -68,13 +61,10 @@ GUNA FILE   : Halaman pengajar untuk melihat dan mengunggah materi.
                                 <span>Dashboard</span>
                             </a>
                         </li>
-
                         <li>
                             <a href="profil.html" class="lms-sidebar-link">
                                 <span class="lms-sidebar-icon">
-                                    <svg width="18" height="18" viewBox="0 0 24 24"
-                                        fill="none" stroke="currentColor" stroke-width="2"
-                                        stroke-linecap="round" stroke-linejoin="round">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                         <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/>
                                         <circle cx="12" cy="7" r="4"/>
                                     </svg>
@@ -82,14 +72,10 @@ GUNA FILE   : Halaman pengajar untuk melihat dan mengunggah materi.
                                 <span>Profil Saya</span>
                             </a>
                         </li>
-
                         <li>
-                            <a href="materi.html" class="lms-sidebar-link active"
-                                aria-current="page">
+                            <a href="materi.html" class="lms-sidebar-link active">
                                 <span class="lms-sidebar-icon">
-                                    <svg width="18" height="18" viewBox="0 0 24 24"
-                                        fill="none" stroke="currentColor" stroke-width="2"
-                                        stroke-linecap="round" stroke-linejoin="round">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                         <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/>
                                         <path d="M6 6h10"/>
                                         <path d="M6 10h10"/>
@@ -98,13 +84,10 @@ GUNA FILE   : Halaman pengajar untuk melihat dan mengunggah materi.
                                 <span>Materi</span>
                             </a>
                         </li>
-
                         <li>
                             <a href="tugas.html" class="lms-sidebar-link">
                                 <span class="lms-sidebar-icon">
-                                    <svg width="18" height="18" viewBox="0 0 24 24"
-                                        fill="none" stroke="currentColor" stroke-width="2"
-                                        stroke-linecap="round" stroke-linejoin="round">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                         <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>
                                         <path d="M15 2H9a1 1 0 0 0-1 1v2a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V3a1 1 0 0 0-1-1Z"/>
                                         <path d="M9 11h6"/>
@@ -114,13 +97,10 @@ GUNA FILE   : Halaman pengajar untuk melihat dan mengunggah materi.
                                 <span>Tugas</span>
                             </a>
                         </li>
-
                         <li>
                             <a href="kuis.html" class="lms-sidebar-link">
                                 <span class="lms-sidebar-icon">
-                                    <svg width="18" height="18" viewBox="0 0 24 24"
-                                        fill="none" stroke="currentColor" stroke-width="2"
-                                        stroke-linecap="round" stroke-linejoin="round">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                         <rect width="18" height="18" x="3" y="3" rx="2"/>
                                         <path d="m9 12 2 2 4-4"/>
                                     </svg>
@@ -128,14 +108,11 @@ GUNA FILE   : Halaman pengajar untuk melihat dan mengunggah materi.
                                 <span>Kuis</span>
                             </a>
                         </li>
-
                         <li>
                             <a href="absensi.html" class="lms-sidebar-link">
                                 <span class="lms-sidebar-icon">
-                                    <svg width="18" height="18" viewBox="0 0 24 24"
-                                        fill="none" stroke="currentColor" stroke-width="2"
-                                        stroke-linecap="round" stroke-linejoin="round">
-                                        <rect width="18" height="18" x="3" y="4" rx="2"/>
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect width="18" height="18" x="3" y="4" rx="2" ry="2"/>
                                         <line x1="16" x2="16" y1="2" y2="6"/>
                                         <line x1="8" x2="8" y1="2" y2="6"/>
                                         <line x1="3" x2="21" y1="10" y2="10"/>
@@ -144,13 +121,10 @@ GUNA FILE   : Halaman pengajar untuk melihat dan mengunggah materi.
                                 <span>Absensi</span>
                             </a>
                         </li>
-
                         <li>
                             <a href="absensi-report.html" class="lms-sidebar-link">
                                 <span class="lms-sidebar-icon">
-                                    <svg width="18" height="18" viewBox="0 0 24 24"
-                                        fill="none" stroke="currentColor" stroke-width="2"
-                                        stroke-linecap="round" stroke-linejoin="round">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                         <path d="M3 3v18h18"/>
                                         <path d="m19 9-5 5-4-4-3 3"/>
                                     </svg>
@@ -158,159 +132,119 @@ GUNA FILE   : Halaman pengajar untuk melihat dan mengunggah materi.
                                 <span>Rekap Capaian Siswa</span>
                             </a>
                         </li>
-
                     </ul>
                 </nav>
 
-                <!-- Logout -->
+                <!-- Tombol Logout di Bawah Sidebar (Memicu Modal Konfirmasi) -->
                 <div class="lms-sidebar-footer">
                     <button type="button" class="lms-logout-btn" id="openLogoutModal">
-                        <svg width="18" height="18" viewBox="0 0 24 24"
-                            fill="none" stroke="currentColor" stroke-width="2"
-                            stroke-linecap="round" stroke-linejoin="round">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
                             <polyline points="16 17 21 12 16 7"/>
-                            <line x1="21" y1="12" x2="9" y2="12"/>
+                            <line x1="21" x2="9" y1="12" y2="12"/>
                         </svg>
                         <span>Keluar</span>
                     </button>
-
-                    <!-- Tombol logout asli LMS -->
-                    <button type="button" id="logoutButton" class="d-none">
-                        Keluar
-                    </button>
+                    <!-- Tombol logout asli yang diikat oleh listener -->
+                    <button type="button" id="logoutButton" class="d-none">Keluar</button>
                 </div>
 
             </div>
         </aside>
 
-        <!-- OVERLAY SIDEBAR MOBILE -->
-        <div class="sidebar-overlay" id="sidebarOverlay"></div>
-
-        <!-- AREA KONTEN -->
+        <!-- ================= 2. AREA KONTEN (Topbar + Main) ================= -->
         <div class="lms-main-content">
 
-            <!-- TOPBAR -->
+            <!-- Topbar Navigasi -->
             <header class="lms-topbar">
-
                 <div class="lms-topbar-left">
-                    <button type="button" class="lms-menu-toggle"
-                        id="menuToggle" aria-label="Buka menu navigasi"
-                        aria-controls="appSidebar" aria-expanded="false">
-                        <svg width="24" height="24" viewBox="0 0 24 24"
-                            fill="none" stroke="currentColor" stroke-width="2"
-                            stroke-linecap="round" stroke-linejoin="round">
+                    <button class="lms-menu-toggle" id="menuToggle" aria-label="Toggle menu">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <line x1="4" x2="20" y1="12" y2="12"/>
                             <line x1="4" x2="20" y1="6" y2="6"/>
                             <line x1="4" x2="20" y1="18" y2="18"/>
                         </svg>
                     </button>
-
-                    <span class="lms-topbar-meta">
-                        Kelola Materi Belajar &bull; Portal Pengajar LMS
-                    </span>
+                    <span class="lms-topbar-meta">Kelola Materi Belajar &bull; Portal Pengajar LMS</span>
                 </div>
 
                 <div class="lms-topbar-right">
-                    <a href="profil.html" class="lms-topbar-avatar"
-                        title="Lihat Profil" aria-label="Lihat Profil">
-                        <svg width="22" height="22" viewBox="0 0 24 24"
-                            fill="none" stroke="currentColor" stroke-width="2"
-                            stroke-linecap="round" stroke-linejoin="round">
+                    <button class="lms-topbar-btn" title="Notifikasi">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/>
+                            <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>
+                        </svg>
+                    </button>
+                    <a href="profil.html" class="lms-topbar-avatar" title="Lihat Profil">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/>
                             <circle cx="12" cy="7" r="4"/>
                         </svg>
                     </a>
                 </div>
-
             </header>
 
-            <!-- KONTEN UTAMA -->
+            <!-- Main Content Area -->
             <main class="lms-body-area">
 
-                <!-- JUDUL HALAMAN -->
-                <div class="materi-page-heading">
+                <!-- Header Halaman Sesuai Figma -->
+                <div class="mb-4">
                     <h1 class="lms-page-title mb-1">Kelola Materi</h1>
-                    <p class="lms-page-subtitle">
-                        Kelola dan publikasikan materi pembelajaran untuk kelas Anda.
-                    </p>
+                    <p class="lms-page-subtitle">Selamat datang di Dashboard pengajar! Kelola dan publikasikan materi pembelajaran untuk kelas Anda.</p>
                 </div>
 
-                <!-- PESAN AKSI -->
-                <div id="materiMessage" class="alert"
-                    role="alert" aria-live="polite" hidden></div>
+                <!-- Alert Pesan Aksi -->
+                <div id="materiMessage" class="alert d-none" role="alert" aria-live="polite"></div>
 
-                <!-- DAFTAR MATERI -->
+                <!-- ================= CARD 1: DAFTAR MATERI ================= -->
                 <section class="lms-data-card mb-4">
-
-                    <div class="lms-card-header materi-list-header">
+                    <div class="lms-card-header d-flex justify-content-between align-items-center flex-wrap gap-2">
                         <div>
                             <h2 class="lms-card-title mb-1">Daftar Materi</h2>
-                            <p class="lms-card-subtitle text-muted mb-0">
-                                Lihat dan kelola materi pembelajaran yang telah diunggah.
-                            </p>
+                            <p class="lms-card-subtitle text-muted mb-0">Jumlah siswa yang sudah mengakses tiap materi pembelajaran</p>
                         </div>
-
-                        <div class="materi-filter">
-                            <label for="filterKelasMateri"
-                                class="form-label mb-0 text-muted small fw-bold">
-                                Filter Kelas
-                            </label>
-
-                            <select id="filterKelasMateri" class="form-select form-select-sm">
-                                <option value="">Semua kelas</option>
+                        <div class="d-flex align-items-center gap-2">
+                            <label for="filterKelasMateri" class="form-label mb-0 text-muted small fw-bold">Filter:</label>
+                            <select id="filterKelasMateri" class="form-select form-select-sm" style="min-width: 180px;">
+                                <option value="">Semua Kelas</option>
                             </select>
                         </div>
                     </div>
 
-                    <div class="table-responsive materi-table-wrapper">
+                    <div class="table-responsive">
                         <table class="lms-custom-table">
                             <thead>
                                 <tr>
-                                    <th style="width: 55px;">No</th>
+                                    <th style="width: 50px;">No</th>
                                     <th>Judul Materi</th>
                                     <th>Kelas</th>
-                                    <th>Tipe</th>
-                                    <th>Waktu Upload</th>
+                                    <th>Tipe & Diunggah</th>
+                                    <th style="width: 100px; text-align: center;">Aksi</th>
                                 </tr>
                             </thead>
-
                             <tbody id="materiTableBody">
                                 <tr>
-                                    <td colspan="5" class="text-center py-4 text-muted">
-                                        Memuat data materi pembelajaran...
-                                    </td>
+                                    <td colspan="5" class="text-center py-4 text-muted">Memuat data materi pembelajaran...</td>
                                 </tr>
                             </tbody>
                         </table>
                     </div>
-
                 </section>
 
-                <!-- FORM TAMBAH MATERI -->
+                <!-- ================= CARD 2: TAMBAH MATERI ================= -->
                 <section class="lms-data-card">
-
                     <div class="lms-card-header">
                         <h2 class="lms-card-title mb-1">Tambah Materi</h2>
-                        <p class="lms-card-subtitle text-muted mb-0">
-                            Unggah dokumen, video, atau tautan bahan pembelajaran baru.
-                        </p>
+                        <p class="lms-card-subtitle text-muted mb-0">Unggah dokumen, video, atau tautan bahan pembelajaran baru</p>
                     </div>
 
-                    <div class="materi-form-content">
-
-                        <form id="createMateriForm"
-                            enctype="multipart/form-data" novalidate>
-
-                            <!-- JUDUL DAN KELAS -->
+                    <div class="p-3 p-md-4">
+                        <form id="createMateriForm" enctype="multipart/form-data" novalidate>
+                            
                             <div class="row g-3 mb-3">
-
                                 <div class="col-md-8">
                                     <div class="form-field">
-                                        <label for="materiJudul" class="form-label fw-bold">
-                                            Judul Materi <span class="text-danger">*</span>
-                                        </label>
-
+                                        <label for="materiJudul" class="form-label fw-bold">Judul Materi <span class="text-danger">*</span></label>
                                         <input
                                             type="text"
                                             id="materiJudul"
@@ -319,161 +253,110 @@ GUNA FILE   : Halaman pengajar untuk melihat dan mengunggah materi.
                                             maxlength="200"
                                             autocomplete="off"
                                             placeholder="Contoh: Pengantar Trigonometri"
-                                            class="form-control">
+                                            class="form-control"
+                                        >
                                     </div>
                                 </div>
 
                                 <div class="col-md-4">
                                     <div class="form-field">
-                                        <label for="materiKelas" class="form-label fw-bold">
-                                            Kelas <span class="text-danger">*</span>
-                                        </label>
-
-                                        <select id="materiKelas"
-                                            name="id_kelas" required class="form-select">
-                                            <option value="">-- Memuat kelas --</option>
+                                        <label for="materiKelas" class="form-label fw-bold">Kelas <span class="text-danger">*</span></label>
+                                        <select id="materiKelas" name="id_kelas" required class="form-select">
+                                            <option value="">-- Pilih Kelas --</option>
                                         </select>
                                     </div>
                                 </div>
-
                             </div>
 
-                            <!-- TIPE DAN LINK -->
                             <div class="row g-3 mb-3">
-
                                 <div class="col-md-4">
                                     <div class="form-field">
-                                        <label for="materiTipe" class="form-label fw-bold">
-                                            Tipe Konten <span class="text-danger">*</span>
-                                        </label>
-
-                                        <select id="materiTipe"
-                                            name="tipe" required class="form-select">
-                                            <option value="file">File</option>
-                                            <option value="link">Link / Video</option>
-                                            <option value="teks">Teks</option>
+                                        <label for="materiTipe" class="form-label fw-bold">Tipe Konten <span class="text-danger">*</span></label>
+                                        <select id="materiTipe" name="tipe" required class="form-select">
+                                            <option value="file" selected>Dokumen / File (PDF, DOC, PPT)</option>
+                                            <option value="link">Tautan Web / Video Pembelajaran</option>
+                                            <option value="teks">Teks / Catatan Ringkas</option>
                                         </select>
                                     </div>
                                 </div>
 
-                                <div class="col-md-8">
+                                <div class="col-md-8" id="linkFieldWrapper">
                                     <div class="form-field">
-                                        <label for="materiLink" class="form-label fw-bold">
-                                            Link URL (Opsional)
-                                        </label>
-
+                                        <label for="materiLink" class="form-label fw-bold">Link URL (Tautan Pembelajaran)</label>
                                         <input
                                             type="url"
                                             id="materiLink"
                                             name="link"
                                             maxlength="500"
-                                            placeholder="https://..."
-                                            class="form-control">
+                                            placeholder="https://youtube.com/... atau https://drive.google.com/..."
+                                            class="form-control"
+                                        >
                                     </div>
                                 </div>
-
                             </div>
 
-                            <!-- FILE MATERI -->
-                            <div class="form-field mb-4">
-                                <label for="materiFile" class="form-label fw-bold">
-                                    File Materi (Opsional)
-                                </label>
-
+                            <!-- Dashed Dropzone untuk File Materi -->
+                            <div class="mb-4" id="fileFieldWrapper">
+                                <label class="form-label fw-bold">File Materi</label>
                                 <div class="lms-dropzone" id="materiDropzone">
-
                                     <div class="lms-dropzone-icon">
-                                        <svg width="27" height="27" viewBox="0 0 24 24"
-                                            fill="none" stroke="currentColor" stroke-width="2"
-                                            stroke-linecap="round" stroke-linejoin="round">
+                                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
                                             <polyline points="17 8 12 3 7 8"/>
                                             <line x1="12" x2="12" y1="3" y2="15"/>
                                         </svg>
                                     </div>
-
-                                    <p class="lms-dropzone-title" id="dropzoneFileName">
-                                        Pilih file materi
-                                    </p>
-
-                                    <p class="lms-dropzone-subtitle">
-                                        PDF, DOC, PPT, XLS, ZIP, gambar, atau MP4.
-                                    </p>
-
+                                    <p class="lms-dropzone-title" id="dropzoneFileName">Pilih atau seret file ke area ini</p>
+                                    <p class="lms-dropzone-subtitle">Mendukung PDF, DOC, PPT, XLS, ZIP, Gambar, atau MP4 (Maksimal 25MB)</p>
                                     <input
                                         type="file"
                                         id="materiFile"
                                         name="file"
-                                        accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.zip,.jpg,.jpeg,.png,.gif,.mp4">
+                                        accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.zip,.jpg,.jpeg,.png,.gif,.mp4"
+                                    >
                                 </div>
                             </div>
 
-                            <!-- TOMBOL SIMPAN -->
-                            <div class="materi-form-actions">
-                                <button type="submit" id="createMateriButton"
-                                    class="btn-lms-simpan">
+                            <div class="d-flex justify-content-end">
+                                <button type="submit" id="createMateriButton" class="btn-lms-simpan" style="min-width: 170px;">
                                     Unggah Materi
                                 </button>
                             </div>
 
                         </form>
-
                     </div>
-
                 </section>
 
             </main>
-
         </div>
 
     </div>
 
-    <!-- MODAL KONFIRMASI LOGOUT -->
-    <div class="lms-modal-backdrop" id="logoutModalBackdrop"
-        role="dialog" aria-modal="true" aria-labelledby="logoutModalTitle"
-        aria-describedby="logoutModalDescription">
-
+    <!-- ================= LAYER 7: MODAL KONFIRMASI LOGOUT ================= -->
+    <div class="lms-modal-backdrop" id="logoutModalBackdrop">
         <div class="lms-modal-card">
-
             <div class="lms-modal-icon">
-                <svg width="28" height="28" viewBox="0 0 24 24"
-                    fill="none" stroke="currentColor" stroke-width="2"
-                    stroke-linecap="round" stroke-linejoin="round">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
                     <polyline points="16 17 21 12 16 7"/>
                     <line x1="21" y1="12" x2="9" y2="12"/>
                 </svg>
             </div>
-
-            <h3 class="lms-modal-title" id="logoutModalTitle">
-                Konfirmasi Keluar
-            </h3>
-
-            <p class="lms-modal-desc" id="logoutModalDescription">
-                Apakah Anda yakin ingin keluar dari akun Pengajar LMS?
-            </p>
-
+            <h3 class="lms-modal-title">Konfirmasi Keluar</h3>
+            <p class="lms-modal-desc">Apakah Anda yakin ingin keluar dari akun Pengajar LMS?</p>
             <div class="lms-modal-buttons">
-                <button type="button" class="btn-modal-cancel" id="btnBatalLogout">
-                    Batal
-                </button>
-
-                <button type="button" class="btn-modal-confirm" id="btnKonfirmasiLogout">
-                    Ya, Keluar
-                </button>
+                <button type="button" class="btn-modal-cancel" id="btnBatalLogout">Batal</button>
+                <button type="button" class="btn-modal-confirm" id="btnKonfirmasiLogout">Ya, Keluar</button>
             </div>
-
         </div>
     </div>
 
-    <!-- JAVASCRIPT UTAMA LMS: URUTAN ASLI DIPERTAHANKAN -->
+    <!-- Scripts Logika Pengajar -->
     <script src="../assets/js/api.js"></script>
     <script src="../assets/js/auth.js"></script>
     <script src="../assets/js/pengajar-common.js"></script>
     <script src="../assets/js/pengajar-materi.js"></script>
-
-    <!-- JAVASCRIPT KHUSUS TAMPILAN -->
-    <script src="../assets/js_style/pengajar-materi-style.js"></script>
+    <script src="../assets/js/ui-common.js"></script>
 
 </body>
 </html>

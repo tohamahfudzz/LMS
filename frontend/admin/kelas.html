@@ -1,12 +1,11 @@
-
 <!--
 ================================================================================
 LOKASI FILE : frontend/admin/kelas.html
-GUNA FILE   : Halaman admin untuk mengelola data kelas.
-              - Membuat kelas baru.
-              - Menampilkan daftar kelas.
-              - Mengatur tahun ajaran dan semester kelas.
-              - Navigasi sidebar dan konfirmasi logout.
+GUNA FILE   : Halaman admin kelola kelas.
+              Desain Master Layout Desktop Web sesuai Figma (Data Kelas & Tambah Kelas).
+              - Layer 1: Tabel Data Kelas (Search bar, Filter Wali Kelas, Tombol + Tambah)
+              - Layer 2: Form Tambah Kelas (Banner info, Nama Kelas, Wali Kelas, Status)
+              - Layer 7: Modal Konfirmasi Logout Admin
 ================================================================================
 -->
 <!DOCTYPE html>
@@ -15,57 +14,44 @@ GUNA FILE   : Halaman admin untuk mengelola data kelas.
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex, nofollow">
-
     <title>Data Kelas - Admin LMS</title>
 
     <!-- Bootstrap 5 CSS Lokal -->
     <link rel="stylesheet" href="../assets/bootstrap/css/bootstrap.min.css">
 
-    <!-- CSS Khusus Halaman Data Kelas -->
-    <link rel="stylesheet" href="../assets/css/admin-kelas.css">
+    <!-- Master CSS Desktop Web (Figma LMS) -->
+    <link rel="stylesheet" href="../assets/css/kelas-detail.css?v=3">
 </head>
-
-<body class="admin-kelas-page">
+<body>
 
     <div class="lms-app-wrapper">
 
-        <!-- SIDEBAR -->
+        <!-- ================= 1. SIDEBAR KIRI (Starry Navy Theme) ================= -->
         <aside class="lms-sidebar" id="appSidebar">
-
             <div class="lms-sidebar-stars"></div>
-
             <div class="lms-sidebar-inner">
 
-                <!-- Profil Admin -->
+                <!-- Profil Admin di Sidebar -->
                 <a href="profil.html" class="lms-sidebar-user">
                     <div class="lms-sidebar-avatar">
-                        <svg width="24" height="24" viewBox="0 0 24 24"
-                            fill="none" stroke="currentColor" stroke-width="2"
-                            stroke-linecap="round" stroke-linejoin="round">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/>
                             <circle cx="12" cy="7" r="4"/>
                         </svg>
                     </div>
-
                     <div class="lms-sidebar-userinfo">
-                        <p class="lms-sidebar-username" id="welcomeText">
-                            Memuat...
-                        </p>
+                        <p class="lms-sidebar-username" id="welcomeText">Memuat...</p>
                         <p class="lms-sidebar-role">Administrator LMS</p>
                     </div>
                 </a>
 
-                <!-- Navigasi Admin -->
-                <nav aria-label="Navigasi Admin">
+                <!-- Navigasi Menu Admin -->
+                <nav>
                     <ul class="lms-sidebar-nav">
-
                         <li>
                             <a href="dashboard.html" class="lms-sidebar-link">
                                 <span class="lms-sidebar-icon">
-                                    <svg width="18" height="18" viewBox="0 0 24 24"
-                                        fill="none" stroke="currentColor"
-                                        stroke-width="2" stroke-linecap="round"
-                                        stroke-linejoin="round">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                         <rect width="7" height="9" x="3" y="3" rx="1"/>
                                         <rect width="7" height="5" x="14" y="3" rx="1"/>
                                         <rect width="7" height="9" x="14" y="12" rx="1"/>
@@ -75,14 +61,10 @@ GUNA FILE   : Halaman admin untuk mengelola data kelas.
                                 <span>Dashboard</span>
                             </a>
                         </li>
-
                         <li>
                             <a href="kelas.html" class="lms-sidebar-link active">
                                 <span class="lms-sidebar-icon">
-                                    <svg width="18" height="18" viewBox="0 0 24 24"
-                                        fill="none" stroke="currentColor"
-                                        stroke-width="2" stroke-linecap="round"
-                                        stroke-linejoin="round">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                         <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/>
                                         <path d="M6 6h10"/>
                                         <path d="M6 10h10"/>
@@ -91,29 +73,23 @@ GUNA FILE   : Halaman admin untuk mengelola data kelas.
                                 <span>Data Kelas</span>
                             </a>
                         </li>
-
                         <li>
                             <a href="tahun-ajaran.html" class="lms-sidebar-link">
                                 <span class="lms-sidebar-icon">
-                                    <svg width="18" height="18" viewBox="0 0 24 24"
-                                        fill="none" stroke="currentColor"
-                                        stroke-width="2" stroke-linecap="round"
-                                        stroke-linejoin="round">
-                                        <rect x="3" y="4" width="18" height="17" rx="2"/>
-                                        <path d="M16 2v4M8 2v4M3 10h18"/>
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect width="18" height="18" x="3" y="4" rx="2" ry="2"/>
+                                        <line x1="16" x2="16" y1="2" y2="6"/>
+                                        <line x1="8" x2="8" y1="2" y2="6"/>
+                                        <line x1="3" x2="21" y1="10" y2="10"/>
                                     </svg>
                                 </span>
                                 <span>Tahun Ajaran</span>
                             </a>
                         </li>
-
                         <li>
                             <a href="pengguna.html" class="lms-sidebar-link">
                                 <span class="lms-sidebar-icon">
-                                    <svg width="18" height="18" viewBox="0 0 24 24"
-                                        fill="none" stroke="currentColor"
-                                        stroke-width="2" stroke-linecap="round"
-                                        stroke-linejoin="round">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                         <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
                                         <circle cx="9" cy="7" r="4"/>
                                         <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
@@ -123,156 +99,151 @@ GUNA FILE   : Halaman admin untuk mengelola data kelas.
                                 <span>Data Pengguna</span>
                             </a>
                         </li>
-
                         <li>
                             <a href="anggota-kelas.html" class="lms-sidebar-link">
                                 <span class="lms-sidebar-icon">
-                                    <svg width="18" height="18" viewBox="0 0 24 24"
-                                        fill="none" stroke="currentColor"
-                                        stroke-width="2" stroke-linecap="round"
-                                        stroke-linejoin="round">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                         <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>
                                         <path d="M15 2H9a1 1 0 0 0-1 1v2a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V3a1 1 0 0 0-1-1Z"/>
                                         <path d="m9 14 2 2 4-4"/>
                                     </svg>
                                 </span>
-                                <span>Anggota Kelas</span>
+                                <span>Data Penugasan</span>
                             </a>
                         </li>
-
                     </ul>
                 </nav>
 
-                <!-- Logout -->
+                <!-- Tombol Logout di Bawah Sidebar (Memicu Modal Konfirmasi) -->
                 <div class="lms-sidebar-footer">
                     <button type="button" class="lms-logout-btn" id="openLogoutModal">
-                        <svg width="18" height="18" viewBox="0 0 24 24"
-                            fill="none" stroke="currentColor" stroke-width="2"
-                            stroke-linecap="round" stroke-linejoin="round">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
                             <polyline points="16 17 21 12 16 7"/>
                             <line x1="21" x2="9" y1="12" y2="12"/>
                         </svg>
                         <span>Keluar</span>
                     </button>
-
-                    <!-- Tombol logout yang digunakan admin.js -->
-                    <button type="button" id="logoutButton" class="d-none">
-                        Keluar
-                    </button>
+                    <!-- Tombol logout asli yang diikat oleh admin.js -->
+                    <button type="button" id="logoutButton" class="d-none">Keluar</button>
                 </div>
 
             </div>
         </aside>
 
-        <!-- Overlay untuk sidebar mobile -->
-        <div class="lms-sidebar-overlay" id="sidebarOverlay"></div>
-
-        <!-- AREA KONTEN -->
+        <!-- ================= 2. AREA KONTEN (Topbar + Main) ================= -->
         <div class="lms-main-content">
 
-            <!-- TOPBAR -->
+            <!-- Topbar Navigasi -->
             <header class="lms-topbar">
-
                 <div class="lms-topbar-left">
-                    <button
-                        type="button"
-                        class="lms-menu-toggle"
-                        id="menuToggle"
-                        aria-label="Buka menu navigasi"
-                        aria-expanded="false"
-                        aria-controls="appSidebar">
-
-                        <svg width="24" height="24" viewBox="0 0 24 24"
-                            fill="none" stroke="currentColor" stroke-width="2"
-                            stroke-linecap="round" stroke-linejoin="round">
+                    <button class="lms-menu-toggle" id="menuToggle" aria-label="Toggle menu">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <line x1="4" x2="20" y1="12" y2="12"/>
                             <line x1="4" x2="20" y1="6" y2="6"/>
                             <line x1="4" x2="20" y1="18" y2="18"/>
                         </svg>
                     </button>
-
-                    <span class="lms-topbar-meta">
-                        Kelola Kelas &bull; Portal Administrator LMS
-                    </span>
+                    <span class="lms-topbar-meta">Kelola Kelas &bull; Portal Administrator LMS</span>
                 </div>
 
                 <div class="lms-topbar-right">
-                    <a href="profil.html"
-                        class="lms-topbar-avatar"
-                        title="Lihat Profil Admin"
-                        aria-label="Lihat Profil Admin">
-
-                        <svg width="22" height="22" viewBox="0 0 24 24"
-                            fill="none" stroke="currentColor" stroke-width="2"
-                            stroke-linecap="round" stroke-linejoin="round">
+                    <button class="lms-topbar-btn" title="Notifikasi">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/>
+                            <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>
+                        </svg>
+                    </button>
+                    <a href="profil.html" class="lms-topbar-avatar" title="Lihat Profil Admin">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/>
                             <circle cx="12" cy="7" r="4"/>
                         </svg>
                     </a>
                 </div>
-
             </header>
 
-            <!-- KONTEN UTAMA -->
             <main class="lms-body-area">
 
-                <!-- Pesan dari JavaScript -->
-                <div
-                    id="kelasMessage"
-                    class="message"
-                    role="alert"
-                    aria-live="polite"
-                    hidden>
-                </div>
+                <!-- Kotak Notifikasi Pesan -->
+                <div id="kelasMessage" class="message" role="alert" aria-live="polite" hidden></div>
 
-                <!-- FORM BUAT KELAS BARU -->
-                <section class="lms-section">
-
-                    <div class="lms-section-heading">
+                <!-- ================= LAYER 1: DATA KELAS (Tabel) ================= -->
+                <section id="viewDataKelas">
+                    <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
                         <div>
                             <h1 class="lms-greeting-title">Data Kelas</h1>
-                            <p class="lms-greeting-subtitle">
-                                Kelola kelas dan pengaturan tahun ajaran.
-                            </p>
+                            <p class="lms-greeting-subtitle">Kelola Data Kelas, Wali Kelas, dan Jumlah Siswa</p>
                         </div>
+                        <button type="button" class="btn btn-primary fw-bold" id="btnBukaTambahKelas" style="background:#1668e3; border-radius:10px; padding:10px 20px;">
+                            + Tambah Kelas
+                        </button>
+                    </div>
+
+                    <!-- Search Bar & Filter Wali Kelas Sesuai Figma -->
+                    <div class="lms-filter-bar">
+                        <div class="lms-search-input-group">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="11" cy="11" r="8"/>
+                                <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                            </svg>
+                            <input type="text" id="cariKelasInput" placeholder="cari nama kelas...">
+                        </div>
+                        <select class="lms-filter-select" id="filterWaliKelas">
+                            <option value="">Semua Wali Kelas</option>
+                        </select>
+                        <button type="button" class="lms-btn-cari" id="btnCariKelas">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="11" cy="11" r="8"/>
+                                <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                            </svg>
+                            <span>Cari</span>
+                        </button>
+                    </div>
+
+                    <!-- Tabel Data Kelas -->
+                    <div class="lms-card">
+                        <div class="lms-card-body p-0">
+                            <div class="lms-table-wrapper">
+                                <table class="lms-table">
+                                    <thead>
+                                        <tr>
+                                            <th style="width: 60px;">No</th>
+                                            <th>Nama Kelas</th>
+                                            <th>Aksi</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="kelasTableBody">
+                                        <tr>
+                                            <td colspan="3" class="text-center py-4 text-muted">Memuat data kelas...</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ================= LAYER 2: TAMBAH KELAS (Form) ================= -->
+                <section id="viewTambahKelas" class="d-none">
+                    <div class="mb-3">
+                        <h1 class="lms-greeting-title">Tambah Kelas</h1>
+                        <p class="lms-greeting-subtitle">Masukkan data kelas baru</p>
                     </div>
 
                     <div class="lms-form-container">
-
-                        <div class="lms-section-title">
-                            <div class="lms-section-title-icon">
-                                <svg width="21" height="21" viewBox="0 0 24 24"
-                                    fill="none" stroke="currentColor"
-                                    stroke-width="2" stroke-linecap="round"
-                                    stroke-linejoin="round">
-                                    <path d="M12 5v14M5 12h14"/>
-                                </svg>
-                            </div>
-
-                            <div>
-                                <h2>Buat Kelas Baru</h2>
-                                <p>Masukkan informasi kelas yang akan dibuat.</p>
-                            </div>
-                        </div>
-
+                        <!-- Banner Info Sesuai Figma -->
                         <div class="lms-info-banner">
-                            <svg width="21" height="21" viewBox="0 0 24 24"
-                                fill="none" stroke="currentColor" stroke-width="2"
-                                stroke-linecap="round" stroke-linejoin="round">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                 <circle cx="12" cy="12" r="10"/>
                                 <line x1="12" y1="16" x2="12" y2="12"/>
                                 <line x1="12" y1="8" x2="12.01" y2="8"/>
                             </svg>
-
-                            <span>
-                                Pastikan nama kelas, tahun ajaran, dan semester
-                                sudah sesuai sebelum menyimpan.
-                            </span>
+                            <span>Perubahan data kelas hanya boleh dilakukan oleh Admin.</span>
                         </div>
 
+                        <!-- Form Tambah Kelas -->
                         <form id="createKelasForm" novalidate>
-
                             <div class="form-field">
                                 <label for="namaKelas">Nama Kelas</label>
                                 <input
@@ -280,230 +251,106 @@ GUNA FILE   : Halaman admin untuk mengelola data kelas.
                                     id="namaKelas"
                                     required
                                     maxlength="100"
-                                    placeholder="Contoh: Pemrograman Web"
-                                    autocomplete="off">
-                            </div>
-
-                            <div class="lms-form-grid">
-
-                                <div class="form-field">
-                                    <label for="kelasTahunAjaran">
-                                        Tahun Ajaran
-                                    </label>
-
-                                    <select id="kelasTahunAjaran">
-                                        <option value="">-- Belum diatur --</option>
-                                    </select>
-                                </div>
-
-                                <div class="form-field">
-                                    <label for="kelasSemester">Semester</label>
-
-                                    <select id="kelasSemester">
-                                        <option value="">-- Belum diatur --</option>
-                                        <option value="ganjil">Ganjil</option>
-                                        <option value="genap">Genap</option>
-                                    </select>
-                                </div>
-
-                            </div>
-
-                            <div class="lms-form-actions">
-                                <button
-                                    type="submit"
-                                    id="createKelasButton"
-                                    class="btn-lms-simpan">
-                                    Simpan Kelas
-                                </button>
-                            </div>
-
-                        </form>
-                    </div>
-
-                </section>
-
-                <!-- DAFTAR KELAS -->
-                <section class="lms-section">
-
-                    <div class="lms-section-heading">
-                        <div>
-                            <h2 class="lms-section-heading-title">
-                                Daftar Kelas
-                            </h2>
-                            <p class="lms-greeting-subtitle">
-                                Daftar kelas yang telah terdaftar di LMS.
-                            </p>
-                        </div>
-                    </div>
-
-                    <div class="lms-card">
-                        <div class="lms-card-header">
-                            <h3 class="lms-card-title">Data Kelas</h3>
-                        </div>
-
-                        <div class="lms-card-body p-0">
-                            <div class="lms-table-wrapper">
-                                <table class="lms-table">
-                                    <thead>
-                                        <tr>
-                                            <th class="column-number">No</th>
-                                            <th>Nama Kelas</th>
-                                            <th>Tahun Ajaran</th>
-                                            <th>Semester</th>
-                                            <th>Aksi</th>
-                                        </tr>
-                                    </thead>
-
-                                    <tbody id="kelasTableBody">
-                                        <tr>
-                                            <td colspan="5" class="table-empty">
-                                                Memuat data kelas...
-                                            </td>
-                                        </tr>
-                                    </tbody>
-                                </table>
-                            </div>
-                        </div>
-                    </div>
-
-                </section>
-
-                <!-- PANEL ATUR TAHUN AJARAN -->
-                <section id="aturTahunPanel" class="lms-section lms-form-container" hidden>
-
-                    <div class="lms-section-title">
-                        <div class="lms-section-title-icon">
-                            <svg width="21" height="21" viewBox="0 0 24 24"
-                                fill="none" stroke="currentColor"
-                                stroke-width="2" stroke-linecap="round"
-                                stroke-linejoin="round">
-                                <rect x="3" y="4" width="18" height="17" rx="2"/>
-                                <path d="M16 2v4M8 2v4M3 10h18"/>
-                            </svg>
-                        </div>
-
-                        <div>
-                            <h2>Atur Tahun Ajaran Kelas</h2>
-                            <p>Ubah tahun ajaran dan semester untuk kelas terpilih.</p>
-                        </div>
-                    </div>
-
-                    <div class="lms-selected-class">
-                        <span>Kelas yang dipilih</span>
-                        <strong id="aturKelasNama">-</strong>
-                    </div>
-
-                    <div
-                        id="aturTahunMessage"
-                        class="message"
-                        role="alert"
-                        aria-live="polite"
-                        hidden>
-                    </div>
-
-                    <form id="aturTahunForm" novalidate>
-
-                        <input type="hidden" id="aturIdKelas" value="">
-
-                        <div class="lms-form-grid">
-
-                            <div class="form-field">
-                                <label for="aturTahunAjaran">Tahun Ajaran</label>
-                                <select id="aturTahunAjaran"></select>
+                                    placeholder="Contoh: X MIPA 1"
+                                    autocomplete="off"
+                                >
                             </div>
 
                             <div class="form-field">
-                                <label for="aturSemester">Semester</label>
-                                <select id="aturSemester">
+                                <label for="waliKelas">Wali Kelas (Opsional)</label>
+                                <select id="waliKelas">
+                                    <option value="">Pilih Wali Kelas</option>
+                                </select>
+                            </div>
+
+                            <div class="form-field">
+                                <label for="statusKelas">Status</label>
+                                <select id="statusKelas">
+                                    <option value="aktif" selected>Aktif</option>
+                                    <option value="nonaktif">Nonaktif</option>
+                                </select>
+                            </div>
+
+                            <div class="form-field">
+                                <label for="kelasTahunAjaran">Tahun Ajaran</label>
+                                <select id="kelasTahunAjaran">
+                                    <option value="">-- Belum diatur --</option>
+                                </select>
+                            </div>
+
+                            <div class="form-field">
+                                <label for="kelasSemester">Semester</label>
+                                <select id="kelasSemester">
                                     <option value="">-- Belum diatur --</option>
                                     <option value="ganjil">Ganjil</option>
                                     <option value="genap">Genap</option>
                                 </select>
                             </div>
 
-                        </div>
+                            <div class="lms-form-actions">
+                                <button type="button" class="btn-lms-batal" id="btnBatalTambahKelas">Batal</button>
+                                <button type="submit" id="createKelasButton" class="btn-lms-simpan">Simpan</button>
+                            </div>
+                        </form>
+                    </div>
+                </section>
 
+                <!-- PANEL ATUR TAHUN AJARAN -->
+                <section id="aturTahunPanel" class="lms-form-container mt-4" hidden>
+                    <h2 class="h5 fw-bold mb-2">Atur Tahun Ajaran &amp; Semester</h2>
+                    <p class="text-muted small mb-3">Kelas yang dipilih: <strong id="aturKelasNama">-</strong></p>
+                    <div id="aturTahunMessage" class="message" role="alert" aria-live="polite" hidden></div>
+                    <form id="aturTahunForm" novalidate>
+                        <input type="hidden" id="aturIdKelas" value="">
+                        <div class="form-field">
+                            <label for="aturTahunAjaran">Tahun Ajaran</label>
+                            <select id="aturTahunAjaran"></select>
+                        </div>
+                        <div class="form-field">
+                            <label for="aturSemester">Semester</label>
+                            <select id="aturSemester">
+                                <option value="">-- Belum diatur --</option>
+                                <option value="ganjil">Ganjil</option>
+                                <option value="genap">Genap</option>
+                            </select>
+                        </div>
                         <div class="lms-form-actions">
-                            <button
-                                type="button"
-                                id="aturTahunBatal"
-                                class="btn-lms-batal">
-                                Batal
-                            </button>
-
-                            <button
-                                type="submit"
-                                id="aturTahunSimpan"
-                                class="btn-lms-simpan">
-                                Simpan Perubahan
-                            </button>
+                            <button type="button" id="aturTahunBatal" class="btn-lms-batal">Batal</button>
+                            <button type="submit" id="aturTahunSimpan" class="btn-lms-simpan">Simpan Perubahan</button>
                         </div>
-
                     </form>
                 </section>
 
             </main>
         </div>
+
     </div>
 
-    <!-- MODAL KONFIRMASI LOGOUT -->
-    <div
-        class="lms-modal-backdrop"
-        id="logoutModalBackdrop"
-        aria-hidden="true">
-
-        <div
-            class="lms-modal-card"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="logoutModalTitle"
-            aria-describedby="logoutModalDescription">
-
+    <!-- ================= LAYER 7: MODAL KONFIRMASI LOGOUT ADMIN ================= -->
+    <div class="lms-modal-backdrop" id="logoutModalBackdrop">
+        <div class="lms-modal-card">
             <div class="lms-modal-icon">
-                <svg width="28" height="28" viewBox="0 0 24 24"
-                    fill="none" stroke="currentColor" stroke-width="2"
-                    stroke-linecap="round" stroke-linejoin="round">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
                     <polyline points="16 17 21 12 16 7"/>
                     <line x1="21" y1="12" x2="9" y2="12"/>
                 </svg>
             </div>
-
-            <h3 class="lms-modal-title" id="logoutModalTitle">
-                Konfirmasi Keluar
-            </h3>
-
-            <p class="lms-modal-desc" id="logoutModalDescription">
-                Apakah Anda yakin ingin keluar dari akun Administrator LMS?
-            </p>
-
+            <h3 class="lms-modal-title">Konfirmasi Keluar</h3>
+            <p class="lms-modal-desc">Apakah Anda yakin ingin keluar dari akun Administrator LMS?</p>
             <div class="lms-modal-buttons">
-                <button
-                    type="button"
-                    class="btn-modal-cancel"
-                    id="btnBatalLogout">
-                    Batal
-                </button>
-
-                <button
-                    type="button"
-                    class="btn-modal-confirm"
-                    id="btnKonfirmasiLogout">
-                    Ya, Keluar
-                </button>
+                <button type="button" class="btn-modal-cancel" id="btnBatalLogout">Batal</button>
+                <button type="button" class="btn-modal-confirm" id="btnKonfirmasiLogout">Ya, Keluar</button>
             </div>
-
         </div>
     </div>
 
-    <!-- JavaScript Fungsionalitas Utama -->
+    <!-- Scripts Fungsionalitas Admin -->
     <script src="../assets/js/api.js"></script>
     <script src="../assets/js/auth.js"></script>
     <script src="../assets/js/admin.js"></script>
     <script src="../assets/js/admin-kelas-tahun.js"></script>
-
-    <!-- JavaScript Khusus Interaksi Tampilan -->
-    <script src="../assets/js_style/admin-kelas-style.js"></script>
+    <script src="../assets/js/ui-common.js"></script>
 
 </body>
 </html>

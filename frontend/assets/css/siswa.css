@@ -1,0 +1,964 @@
+@import url('kelas-detail.css');
+
+/* ==========================================================================
+   STYLING KHUSUS MODUL SISWA (EDUSISWA LMS)
+   ========================================================================== */
+
+/* 1. Profil Siswa */
+.lms-siswa-profile-card {
+    background: #ffffff;
+    border: 2px solid #0088ff;
+    border-radius: 14px;
+    padding: 1.75rem;
+    box-shadow: 0 4px 14px rgba(0, 136, 255, 0.08);
+}
+
+.lms-siswa-avatar-wrap {
+    position: relative;
+    width: 82px;
+    height: 82px;
+    border-radius: 50%;
+    background: #e2e8f0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #ffffff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    flex-shrink: 0;
+}
+
+.lms-siswa-camera-btn {
+    position: absolute;
+    bottom: -2px;
+    right: -2px;
+    width: 26px;
+    height: 26px;
+    background-color: #0088ff;
+    color: #ffffff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #ffffff;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.lms-info-box-blue {
+    background-color: #eaf4ff;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 0.86rem;
+    color: #0056b3;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 1.25rem;
+}
+
+.lms-input-readonly {
+    background-color: #eaf2fd !important;
+    color: #475569 !important;
+    border-color: #cbdcf7 !important;
+    cursor: not-allowed;
+}
+
+/* 2. Grid Kartu Mata Pelajaran (Mapel) */
+.lms-mapel-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+}
+
+@media (max-width: 991.98px) {
+    .lms-mapel-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 575.98px) {
+    .lms-mapel-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.lms-mapel-card {
+    background: #ffffff;
+    border: 1px solid #d9e2ec;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.04);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    text-decoration: none;
+    display: block;
+    color: inherit;
+}
+
+.lms-mapel-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+    color: inherit;
+}
+
+.lms-mapel-card-header {
+    background: linear-gradient(180deg, #102a5c 0%, #1e4282 100%);
+    color: #ffffff;
+    padding: 1.25rem 1rem;
+    text-align: center;
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 0.2px;
+}
+
+.lms-mapel-card-body {
+    padding: 1rem 1.25rem;
+    background: #ffffff;
+}
+
+.lms-mapel-progress-track {
+    height: 7px;
+    background-color: #e2e8f0;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 6px;
+}
+
+.lms-mapel-progress-bar {
+    height: 100%;
+    background-color: #0038ff;
+    border-radius: 10px;
+}
+
+.lms-mapel-progress-label {
+    font-size: 0.76rem;
+    color: #475569;
+    font-weight: 600;
+}
+
+/* 3. Input Password Toggle Eye */
+.lms-password-input-wrap {
+    position: relative;
+}
+
+.lms-password-input-wrap input {
+    padding-right: 44px;
+}
+
+.lms-password-toggle-btn {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: #64748b;
+    cursor: pointer;
+    padding: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.lms-password-toggle-btn:hover {
+    color: #0038ff;
+}
+
+/* 4. Modal Konfirmasi Logout (Sesuai Foto Logout) */
+.lms-logout-modal-card {
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 2.25rem 2.5rem;
+    max-width: 440px;
+    width: 90%;
+    text-align: center;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+    position: relative;
+    border: 3px solid #38bdf8;
+}
+
+.lms-logout-icon-wrap {
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    background-color: #e0f2fe;
+    color: #0284c7;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.25rem;
+}
+
+.lms-logout-modal-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 0.5rem;
+}
+
+.lms-logout-modal-text {
+    font-size: 0.92rem;
+    color: #64748b;
+    margin-bottom: 1.75rem;
+}
+
+.lms-logout-modal-actions {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+}
+
+.btn-lms-modal-cancel {
+    flex: 1;
+    padding: 10px 18px;
+    border-radius: 8px;
+    border: 1.5px solid #cbd5e1;
+    background: #ffffff;
+    color: #475569;
+    font-weight: 600;
+    font-size: 0.92rem;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.btn-lms-modal-cancel:hover {
+    background: #f1f5f9;
+    color: #0f172a;
+}
+
+.btn-lms-modal-confirm {
+    flex: 1;
+    padding: 10px 18px;
+    border-radius: 8px;
+    border: none;
+    background: #1668e3;
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 0.92rem;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.btn-lms-modal-confirm:hover {
+    background: #0f52b8;
+}
+
+
+/* ==========================================================================
+   BATCH 2: MODUL SISWA (MATERI, TUGAS, DETAIL, & PENGUMPULAN TUGAS)
+   ========================================================================== */
+
+/* 5. Subject Header Banner (Matematika dll) */
+.lms-subject-banner {
+    background: linear-gradient(135deg, #4b7bec 0%, #3867d6 100%);
+    color: #ffffff;
+    border-radius: 12px;
+    padding: 1.5rem 1.75rem;
+    margin-bottom: 1.25rem;
+    box-shadow: 0 4px 14px rgba(56, 103, 214, 0.15);
+}
+
+.lms-subject-banner h2 {
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+    color: #ffffff;
+}
+
+.lms-subject-banner p {
+    font-size: 0.92rem;
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: 0;
+}
+
+/* 6. Sub-Navigation Tabs (Materi, Tugas, Kuis, Absensi) */
+.lms-subnav-tabs {
+    display: flex;
+    gap: 2.25rem;
+    border-bottom: 2px solid #e2e8f0;
+    margin-bottom: 1.5rem;
+    padding-left: 0.5rem;
+}
+
+.lms-subnav-link {
+    display: inline-block;
+    padding: 0.75rem 0.25rem;
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: #64748b;
+    text-decoration: none;
+    position: relative;
+    transition: color 0.15s ease;
+}
+
+.lms-subnav-link:hover {
+    color: #0088ff;
+}
+
+.lms-subnav-link.active {
+    color: #0088ff;
+}
+
+.lms-subnav-link.active::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background-color: #0088ff;
+    border-radius: 3px 3px 0 0;
+}
+
+/* 7. Action List Item Card (Materi & Tugas) */
+.lms-action-list-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 1rem 1.35rem;
+    margin-bottom: 0.9rem;
+    text-decoration: none;
+    color: #1e293b;
+    transition: all 0.2s ease;
+}
+
+.lms-action-list-card:hover {
+    border-color: #0088ff;
+    box-shadow: 0 4px 14px rgba(0, 136, 255, 0.09);
+    transform: translateY(-2px);
+    color: #0088ff;
+}
+
+.lms-action-left {
+    display: flex;
+    align-items: center;
+    gap: 1.1rem;
+    min-width: 0;
+}
+
+.lms-action-icon-wrap {
+    width: 46px;
+    height: 46px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.lms-action-icon-video {
+    background: #f1f5f9;
+    color: #0f172a;
+}
+
+.lms-action-icon-text {
+    border: 2px solid #334155;
+    background: #ffffff;
+    color: #0f172a;
+    font-weight: 800;
+    font-size: 1.15rem;
+}
+
+.lms-action-icon-file {
+    background: #f8fafc;
+    border: 1.5px solid #cbd5e1;
+    color: #475569;
+}
+
+.lms-action-info {
+    min-width: 0;
+}
+
+.lms-action-title {
+    font-weight: 700;
+    font-size: 1rem;
+    color: #0f172a;
+    margin-bottom: 0.15rem;
+    transition: color 0.15s ease;
+}
+
+.lms-action-list-card:hover .lms-action-title {
+    color: #0088ff;
+}
+
+.lms-action-subtitle {
+    font-size: 0.82rem;
+    color: #64748b;
+    margin-bottom: 0;
+}
+
+.lms-action-chevron {
+    color: #94a3b8;
+    transition: transform 0.2s ease, color 0.2s ease;
+    flex-shrink: 0;
+}
+
+.lms-action-list-card:hover .lms-action-chevron {
+    color: #0088ff;
+    transform: translateX(4px);
+}
+
+/* 8. Breadcrumb LMS */
+.lms-breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.88rem;
+    color: #64748b;
+    margin-bottom: 1.25rem;
+}
+
+.lms-breadcrumb a {
+    color: #64748b;
+    text-decoration: none;
+    transition: color 0.15s ease;
+}
+
+.lms-breadcrumb a:hover {
+    color: #0088ff;
+}
+
+.lms-breadcrumb-sep {
+    color: #94a3b8;
+}
+
+.lms-breadcrumb-active {
+    color: #0f172a;
+    font-weight: 600;
+}
+
+/* 9. Video Player Container (Aspect Ratio 16:9) */
+.lms-video-container {
+    position: relative;
+    width: 100%;
+    padding-top: 56.25%; /* 16:9 Aspect Ratio */
+    border-radius: 12px;
+    overflow: hidden;
+    background: #0f172a;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+}
+
+.lms-video-container iframe,
+.lms-video-container video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.lms-video-placeholder-cover {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 50%, #eff6ff 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.lms-video-play-btn {
+    width: 68px;
+    height: 48px;
+    background: #ff0000;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    box-shadow: 0 4px 14px rgba(255, 0, 0, 0.35);
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.lms-video-placeholder-cover:hover .lms-video-play-btn {
+    transform: scale(1.1);
+    background: #cc0000;
+}
+
+/* 10. File Attachment Box */
+.lms-file-soal-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 0.85rem 1.15rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    background: #f8fafc;
+    max-width: 420px;
+    margin-top: 0.5rem;
+    transition: border-color 0.2s ease;
+}
+
+.lms-file-soal-card:hover {
+    border-color: #0088ff;
+}
+
+.lms-file-soal-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.lms-file-pdf-icon {
+    width: 38px;
+    height: 38px;
+    background: #fee2e2;
+    color: #dc2626;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.8rem;
+    flex-shrink: 0;
+}
+
+/* 11. Drag & Drop Upload Zone */
+.lms-upload-dropzone {
+    border: 2px dashed #94a3b8;
+    background: #f8fafc;
+    border-radius: 12px;
+    padding: 3rem 1.5rem;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.lms-upload-dropzone:hover,
+.lms-upload-dropzone.dragover {
+    border-color: #0088ff;
+    background: #f0f7ff;
+}
+
+.lms-upload-icon-wrap {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: #e0f2fe;
+    color: #0284c7;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 0.85rem;
+}
+
+.lms-dropzone-title {
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: #0f172a;
+    margin-bottom: 0.25rem;
+}
+
+.lms-dropzone-desc {
+    font-size: 0.8rem;
+    color: #64748b;
+    margin-bottom: 0;
+}
+
+/* 12. Submit Instruction Grey Bar */
+.lms-submit-instruction-bar {
+    background: #f1f5f9;
+    border-radius: 8px;
+    padding: 0.75rem 1.25rem;
+    font-size: 0.88rem;
+    color: #475569;
+    margin-bottom: 1.25rem;
+}
+
+/* 13. Submit Type Switcher Tabs (Upload file / Tulis jawaban) */
+.lms-submit-tabs {
+    display: flex;
+    gap: 1.5rem;
+    border-bottom: 2px solid #e2e8f0;
+    margin-bottom: 1.5rem;
+}
+
+.lms-submit-tab-btn {
+    background: none;
+    border: none;
+    padding: 0.6rem 0.25rem;
+    font-weight: 600;
+    font-size: 0.92rem;
+    color: #64748b;
+    cursor: pointer;
+    position: relative;
+    transition: color 0.15s ease;
+}
+
+.lms-submit-tab-btn:hover {
+    color: #0088ff;
+}
+
+.lms-submit-tab-btn.active {
+    color: #0088ff;
+}
+
+.lms-submit-tab-btn.active::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background-color: #0088ff;
+    border-radius: 3px 3px 0 0;
+}
+
+
+/* ==========================================================================
+   BATCH 3: MODUL SISWA (ABSENSI, DAFTAR KUIS, PENGERJAAN KUIS, & REPORT)
+   ========================================================================== */
+
+/* 14. Absensi Table & Status Badge */
+.lms-attendance-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.25rem;
+}
+
+.lms-attendance-table th {
+    background-color: #f8fafc;
+    color: #475569;
+    font-weight: 700;
+    font-size: 0.88rem;
+    padding: 12px 14px;
+    border: 1px solid #e2e8f0;
+    text-align: center;
+}
+
+.lms-attendance-table td {
+    padding: 12px 14px;
+    font-size: 0.9rem;
+    vertical-align: middle;
+    border: 1px solid #e2e8f0;
+    text-align: center;
+}
+
+.lms-attendance-table td:first-child,
+.lms-attendance-table td:nth-child(2) {
+    text-align: left;
+}
+
+.badge-hadir {
+    background-color: #dcfce7;
+    color: #15803d;
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 6px;
+    font-size: 0.84rem;
+    display: inline-block;
+}
+
+.badge-izin {
+    background-color: #fef9c3;
+    color: #a16207;
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 6px;
+    font-size: 0.84rem;
+    display: inline-block;
+}
+
+.badge-sakit {
+    background-color: #fee2e2;
+    color: #b91c1c;
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 6px;
+    font-size: 0.84rem;
+    display: inline-block;
+}
+
+.badge-absen {
+    background-color: #f1f5f9;
+    color: #64748b;
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 6px;
+    font-size: 0.84rem;
+    display: inline-block;
+}
+
+.btn-submit-attendance {
+    background: #0088ff;
+    color: #ffffff;
+    border: none;
+    padding: 5px 14px;
+    border-radius: 6px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.btn-submit-attendance:hover {
+    background: #006cd8;
+    color: #ffffff;
+}
+
+/* 15. Daftar Kuis Cards & Statistik */
+.lms-kuis-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 1rem;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.lms-kuis-card:hover {
+    box-shadow: 0 4px 14px rgba(0, 136, 255, 0.08);
+    transform: translateY(-2px);
+}
+
+.lms-kuis-left {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    min-width: 0;
+}
+
+.lms-kuis-icon-box {
+    width: 48px;
+    height: 48px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.lms-kuis-icon-blue { background: #0088ff; color: #ffffff; }
+.lms-kuis-icon-magenta { background: #d946ef; color: #ffffff; }
+.lms-kuis-icon-cyan { background: #06b6d4; color: #ffffff; }
+.lms-kuis-icon-green { background: #22c55e; color: #ffffff; }
+
+.lms-stat-card-row {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.lms-stat-pill {
+    padding: 10px 14px;
+    border-radius: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.88rem;
+    font-weight: 600;
+}
+
+.lms-stat-blue { background: #e0f2fe; color: #0284c7; }
+.lms-stat-cyan { background: #e0f7fa; color: #00838f; }
+.lms-stat-green { background: #dcfce7; color: #15803d; }
+.lms-stat-red { background: #fee2e2; color: #b91c1c; }
+
+/* 16. Pengerjaan Kuis Interaktif (Timer & Number Grid) */
+.lms-timer-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 1.25rem;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.lms-timer-digit {
+    font-size: 2.1rem;
+    font-weight: 800;
+    color: #0f172a;
+    letter-spacing: 1.5px;
+}
+
+.lms-number-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    margin-bottom: 1.25rem;
+}
+
+.lms-number-box {
+    height: 40px;
+    border-radius: 8px;
+    border: 1.5px solid #cbd5e1;
+    background: #ffffff;
+    font-weight: 700;
+    font-size: 0.92rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    user-select: none;
+}
+
+.lms-number-box.answered {
+    background: #22c55e;
+    color: #ffffff;
+    border-color: #22c55e;
+}
+
+.lms-number-box.current {
+    background: #0088ff;
+    color: #ffffff;
+    border-color: #0088ff;
+}
+
+/* Radio Options Pilihan Ganda */
+.lms-quiz-option {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 1rem 1.25rem;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 10px;
+    background: #f8fafc;
+    margin-bottom: 0.85rem;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.lms-quiz-option:hover {
+    border-color: #93c5fd;
+    background: #f0f7ff;
+}
+
+.lms-quiz-option.selected {
+    border-color: #0088ff;
+    background: #eaf4ff;
+}
+
+.lms-option-letter {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #e2e8f0;
+    color: #334155;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.88rem;
+    flex-shrink: 0;
+    transition: all 0.15s ease;
+}
+
+.lms-quiz-option.selected .lms-option-letter {
+    background: #0088ff;
+    color: #ffffff;
+}
+
+/* 17. Report Capaian Belajar Metrik */
+.lms-report-metric-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+}
+
+.lms-metric-number {
+    font-size: 2.1rem;
+    font-weight: 800;
+    color: #0f172a;
+    line-height: 1.1;
+    margin-top: 0.35rem;
+}
+
+.lms-metric-icon-wrap {
+    width: 54px;
+    height: 54px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.lms-metric-icon-blue { background: #eff6ff; color: #2563eb; }
+.lms-metric-icon-red { background: #fef2f2; color: #ef4444; }
+.lms-metric-icon-green { background: #f0fdf4; color: #16a34a; }
+.lms-metric-icon-yellow { background: #fefce8; color: #ca8a04; }
+
+.badge-target {
+    background: #eafbe7;
+    color: #2e7d32;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 0.82rem;
+}
+
+
+/* ==========================================================================
+   AUDIT & POLISHING: MASTER THEME & INTERACTIVE COMPONENTS
+   ========================================================================== */
+
+:root {
+    --lms-sidebar-bg: #07193b;
+}
+
+/* Stat Cards Indicator Numbers on Dashboard */
+.lms-stat-number-large {
+    font-size: 1.85rem;
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 0.2rem;
+    display: block;
+}
+
+/* Topbar Dropdowns */
+.lms-topbar-dropdown .dropdown-menu {
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+    border: 1px solid #e2e8f0;
+    z-index: 1050;
+}
+
+.lms-topbar-dropdown .dropdown-item:active {
+    background-color: #0088ff;
+}
+
+/* Standardized Modal Dialogs */
+.modal-content {
+    border-radius: 16px;
+    border: none;
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.18);
+}
+
+/* ==========================================================================
+   SPACING & TOPBAR BREADCRUMB ALIGNMENT (ANTI-COLLISION)
+   ========================================================================== */
+
+.lms-banner-hero {
+    margin-top: 0.75rem !important;
+    margin-bottom: 1.5rem !important;
+}
+
+.lms-content-body {
+    padding: 1.75rem 2rem 2rem 2rem;
+    flex: 1;
+}
+
+@media (max-width: 768px) {
+    .lms-content-body {
+        padding: 1.25rem 1rem 1.5rem 1rem;
+    }
+}

@@ -1,11 +1,11 @@
-
 <!--
 ================================================================================
 LOKASI FILE : frontend/pengajar/tugas.html
-GUNA FILE   : Halaman pengajar untuk mengelola tugas.
-              - Form buat tugas (POST multipart → tugas/create.php)
-              - Daftar tugas (GET pengajar/tugas/list.php)
-              - Tombol tutup pengumpulan (POST JSON → tugas/close.php)
+GUNA FILE   : Halaman pengajar untuk mengelola tugas siswa.
+              Desain Master Layout Desktop Web sesuai Figma (Layer 2: Kelola Tugas).
+              - Card 1: Tabel Daftar Tugas (Filter kelas, tenggat waktu, pengumpulan, aksi)
+              - Card 2: Form Buat Tugas (Judul, Kelas, Deskripsi, Jadwal & Deadline, Dropzone File)
+              - Modal Konfirmasi Logout Pengajar
 ================================================================================
 -->
 <!DOCTYPE html>
@@ -16,51 +16,42 @@ GUNA FILE   : Halaman pengajar untuk mengelola tugas.
     <meta name="robots" content="noindex, nofollow">
     <title>Kelola Tugas - Pengajar LMS</title>
 
-    <!-- Bootstrap 5 Lokal -->
+    <!-- Bootstrap 5 CSS Lokal -->
     <link rel="stylesheet" href="../assets/bootstrap/css/bootstrap.min.css">
 
-    <!-- Master CSS LMS -->
+    <!-- Master CSS Desktop Web (Figma LMS) -->
     <link rel="stylesheet" href="../assets/css/kelas-detail.css?v=4">
-
-    <!-- CSS Khusus Halaman Tugas -->
-    <link rel="stylesheet" href="../assets/css/pengajar-tugas.css">
 </head>
-<body class="pengajar-tugas-page">
+<body>
 
     <div class="lms-app-wrapper">
 
-        <!-- SIDEBAR -->
+        <!-- ================= 1. SIDEBAR KIRI (Starry Navy Theme) ================= -->
         <aside class="lms-sidebar" id="appSidebar">
             <div class="lms-sidebar-stars"></div>
-
             <div class="lms-sidebar-inner">
 
-                <!-- Profil Pengajar -->
+                <!-- Profil Pengajar di Sidebar -->
                 <a href="profil.html" class="lms-sidebar-user">
                     <div class="lms-sidebar-avatar">
-                        <svg width="24" height="24" viewBox="0 0 24 24"
-                            fill="none" stroke="currentColor" stroke-width="2"
-                            stroke-linecap="round" stroke-linejoin="round">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/>
                             <circle cx="12" cy="7" r="4"/>
                         </svg>
                     </div>
-
                     <div class="lms-sidebar-userinfo">
                         <p class="lms-sidebar-username" id="welcomeText">Memuat...</p>
                         <p class="lms-sidebar-role">Pengajar LMS</p>
                     </div>
                 </a>
 
-                <!-- Navigasi -->
+                <!-- Navigasi Menu Pengajar -->
                 <nav>
                     <ul class="lms-sidebar-nav">
                         <li>
                             <a href="dashboard.html" class="lms-sidebar-link">
                                 <span class="lms-sidebar-icon">
-                                    <svg width="18" height="18" viewBox="0 0 24 24"
-                                        fill="none" stroke="currentColor" stroke-width="2"
-                                        stroke-linecap="round" stroke-linejoin="round">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                         <rect width="7" height="9" x="3" y="3" rx="1"/>
                                         <rect width="7" height="5" x="14" y="3" rx="1"/>
                                         <rect width="7" height="9" x="14" y="12" rx="1"/>
@@ -70,13 +61,10 @@ GUNA FILE   : Halaman pengajar untuk mengelola tugas.
                                 <span>Dashboard</span>
                             </a>
                         </li>
-
                         <li>
                             <a href="profil.html" class="lms-sidebar-link">
                                 <span class="lms-sidebar-icon">
-                                    <svg width="18" height="18" viewBox="0 0 24 24"
-                                        fill="none" stroke="currentColor" stroke-width="2"
-                                        stroke-linecap="round" stroke-linejoin="round">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                         <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/>
                                         <circle cx="12" cy="7" r="4"/>
                                     </svg>
@@ -84,13 +72,10 @@ GUNA FILE   : Halaman pengajar untuk mengelola tugas.
                                 <span>Profil Saya</span>
                             </a>
                         </li>
-
                         <li>
                             <a href="materi.html" class="lms-sidebar-link">
                                 <span class="lms-sidebar-icon">
-                                    <svg width="18" height="18" viewBox="0 0 24 24"
-                                        fill="none" stroke="currentColor" stroke-width="2"
-                                        stroke-linecap="round" stroke-linejoin="round">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                         <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/>
                                         <path d="M6 6h10"/>
                                         <path d="M6 10h10"/>
@@ -99,13 +84,10 @@ GUNA FILE   : Halaman pengajar untuk mengelola tugas.
                                 <span>Materi</span>
                             </a>
                         </li>
-
                         <li>
                             <a href="tugas.html" class="lms-sidebar-link active">
                                 <span class="lms-sidebar-icon">
-                                    <svg width="18" height="18" viewBox="0 0 24 24"
-                                        fill="none" stroke="currentColor" stroke-width="2"
-                                        stroke-linecap="round" stroke-linejoin="round">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                         <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>
                                         <path d="M15 2H9a1 1 0 0 0-1 1v2a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V3a1 1 0 0 0-1-1Z"/>
                                         <path d="M9 11h6"/>
@@ -115,13 +97,10 @@ GUNA FILE   : Halaman pengajar untuk mengelola tugas.
                                 <span>Tugas</span>
                             </a>
                         </li>
-
                         <li>
                             <a href="kuis.html" class="lms-sidebar-link">
                                 <span class="lms-sidebar-icon">
-                                    <svg width="18" height="18" viewBox="0 0 24 24"
-                                        fill="none" stroke="currentColor" stroke-width="2"
-                                        stroke-linecap="round" stroke-linejoin="round">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                         <rect width="18" height="18" x="3" y="3" rx="2"/>
                                         <path d="m9 12 2 2 4-4"/>
                                     </svg>
@@ -129,14 +108,11 @@ GUNA FILE   : Halaman pengajar untuk mengelola tugas.
                                 <span>Kuis</span>
                             </a>
                         </li>
-
                         <li>
                             <a href="absensi.html" class="lms-sidebar-link">
                                 <span class="lms-sidebar-icon">
-                                    <svg width="18" height="18" viewBox="0 0 24 24"
-                                        fill="none" stroke="currentColor" stroke-width="2"
-                                        stroke-linecap="round" stroke-linejoin="round">
-                                        <rect width="18" height="18" x="3" y="4" rx="2"/>
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect width="18" height="18" x="3" y="4" rx="2" ry="2"/>
                                         <line x1="16" x2="16" y1="2" y2="6"/>
                                         <line x1="8" x2="8" y1="2" y2="6"/>
                                         <line x1="3" x2="21" y1="10" y2="10"/>
@@ -145,13 +121,10 @@ GUNA FILE   : Halaman pengajar untuk mengelola tugas.
                                 <span>Absensi</span>
                             </a>
                         </li>
-
                         <li>
                             <a href="absensi-report.html" class="lms-sidebar-link">
                                 <span class="lms-sidebar-icon">
-                                    <svg width="18" height="18" viewBox="0 0 24 24"
-                                        fill="none" stroke="currentColor" stroke-width="2"
-                                        stroke-linecap="round" stroke-linejoin="round">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                         <path d="M3 3v18h18"/>
                                         <path d="m19 9-5 5-4-4-3 3"/>
                                     </svg>
@@ -162,57 +135,48 @@ GUNA FILE   : Halaman pengajar untuk mengelola tugas.
                     </ul>
                 </nav>
 
-                <!-- Logout -->
+                <!-- Tombol Logout di Bawah Sidebar (Memicu Modal Konfirmasi) -->
                 <div class="lms-sidebar-footer">
-                    <button type="button" class="lms-logout-btn"
-                        id="openLogoutModal">
-                        <svg width="18" height="18" viewBox="0 0 24 24"
-                            fill="none" stroke="currentColor" stroke-width="2"
-                            stroke-linecap="round" stroke-linejoin="round">
+                    <button type="button" class="lms-logout-btn" id="openLogoutModal">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
                             <polyline points="16 17 21 12 16 7"/>
-                            <line x1="21" y1="12" x2="9" y2="12"/>
+                            <line x1="21" x2="9" y1="12" y2="12"/>
                         </svg>
                         <span>Keluar</span>
                     </button>
-
-                    <!-- Tombol logout asli untuk pengajar-common.js -->
-                    <button type="button" id="logoutButton" class="d-none">
-                        Keluar
-                    </button>
+                    <!-- Tombol logout asli yang diikat oleh listener -->
+                    <button type="button" id="logoutButton" class="d-none">Keluar</button>
                 </div>
 
             </div>
         </aside>
 
-        <!-- AREA KONTEN -->
+        <!-- ================= 2. AREA KONTEN (Topbar + Main) ================= -->
         <div class="lms-main-content">
 
-            <!-- TOPBAR -->
+            <!-- Topbar Navigasi -->
             <header class="lms-topbar">
                 <div class="lms-topbar-left">
-                    <button type="button" class="lms-menu-toggle"
-                        id="menuToggle" aria-label="Buka menu">
-                        <svg width="24" height="24" viewBox="0 0 24 24"
-                            fill="none" stroke="currentColor" stroke-width="2"
-                            stroke-linecap="round" stroke-linejoin="round">
+                    <button class="lms-menu-toggle" id="menuToggle" aria-label="Toggle menu">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <line x1="4" x2="20" y1="12" y2="12"/>
                             <line x1="4" x2="20" y1="6" y2="6"/>
                             <line x1="4" x2="20" y1="18" y2="18"/>
                         </svg>
                     </button>
-
-                    <span class="lms-topbar-meta">
-                        Kelola Tugas &bull; Portal Pengajar LMS
-                    </span>
+                    <span class="lms-topbar-meta">Kelola Tugas &bull; Portal Pengajar LMS</span>
                 </div>
 
                 <div class="lms-topbar-right">
-                    <a href="profil.html" class="lms-topbar-avatar"
-                        title="Lihat Profil" aria-label="Lihat profil">
-                        <svg width="22" height="22" viewBox="0 0 24 24"
-                            fill="none" stroke="currentColor" stroke-width="2"
-                            stroke-linecap="round" stroke-linejoin="round">
+                    <button class="lms-topbar-btn" title="Notifikasi">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/>
+                            <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>
+                        </svg>
+                    </button>
+                    <a href="profil.html" class="lms-topbar-avatar" title="Lihat Profil">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/>
                             <circle cx="12" cy="7" r="4"/>
                         </svg>
@@ -220,116 +184,74 @@ GUNA FILE   : Halaman pengajar untuk mengelola tugas.
                 </div>
             </header>
 
-            <!-- KONTEN UTAMA -->
+            <!-- Main Content Area -->
             <main class="lms-body-area">
 
-                <!-- JUDUL HALAMAN -->
+                <!-- Header Halaman Sesuai Figma -->
                 <div class="mb-4">
                     <h1 class="lms-page-title mb-1">Kelola Tugas</h1>
-                    <p class="lms-page-subtitle">
-                        Buat tugas, atur deadline, dan pantau pengumpulan tugas siswa.
-                    </p>
+                    <p class="lms-page-subtitle">Buat tugas, atur deadline, dan pantau pengumpulan serta penilaian tugas siswa.</p>
                 </div>
 
-                <!-- PESAN FORM BUAT TUGAS -->
-                <div id="tugasMessage" class="alert"
-                    role="alert" aria-live="polite" hidden></div>
+                <!-- Alert Pesan Aksi Form -->
+                <div id="tugasMessage" class="alert d-none" role="alert" aria-live="polite"></div>
 
-                <!-- CARD 1: DAFTAR TUGAS -->
+                <!-- ================= CARD 1: DAFTAR TUGAS ================= -->
                 <section class="lms-data-card mb-4">
-
-                    <div class="lms-card-header tugas-list-header">
+                    <div class="lms-card-header d-flex justify-content-between align-items-center flex-wrap gap-2">
                         <div>
                             <h2 class="lms-card-title mb-1">Daftar Tugas</h2>
-                            <p class="lms-card-subtitle mb-0">
-                                Pantau tugas, tenggat waktu, dan jumlah pengumpulan siswa.
-                            </p>
+                            <p class="lms-card-subtitle text-muted mb-0">Pantau pengumpulan dan penilaian tugas kelas</p>
                         </div>
-
-                        <div class="tugas-filter-wrapper">
-                            <label for="filterKelasTugas"
-                                class="form-label mb-0">
-                                Filter Kelas
-                            </label>
-
-                            <select id="filterKelasTugas"
-                                class="form-select form-select-sm">
-                                <option value="">Semua kelas</option>
+                        <div class="d-flex align-items-center gap-2">
+                            <label for="filterKelasTugas" class="form-label mb-0 text-muted small fw-bold">Filter:</label>
+                            <select id="filterKelasTugas" class="form-select form-select-sm" style="min-width: 180px;">
+                                <option value="">Semua Kelas</option>
                             </select>
                         </div>
                     </div>
 
-                    <!-- PESAN DAFTAR TUGAS -->
-                    <div id="tugasListMessage"
-                        class="alert mx-3 mt-3"
-                        role="alert" aria-live="polite" hidden></div>
+                    <!-- Alert Pesan List Tugas -->
+                    <div id="tugasListMessage" class="alert d-none mx-3 mt-3" role="alert" aria-live="polite"></div>
 
-                    <!-- TABEL DAFTAR TUGAS -->
                     <div class="table-responsive">
                         <table class="lms-custom-table">
                             <thead>
                                 <tr>
-                                    <th style="width: 55px;">No</th>
+                                    <th style="width: 50px;">No</th>
                                     <th>Judul Tugas</th>
                                     <th>Kelas</th>
                                     <th>Mulai</th>
                                     <th>Batas Waktu</th>
                                     <th>Status</th>
                                     <th>Pengumpulan</th>
-                                    <th style="width: 120px; text-align: center;">
-                                        Aksi
-                                    </th>
+                                    <th style="width: 140px; text-align: center;">Aksi</th>
                                 </tr>
                             </thead>
-
                             <tbody id="tugasTableBody">
                                 <tr>
-                                    <td colspan="8" class="text-center py-4 text-muted">
-                                        Memuat data tugas siswa...
-                                    </td>
+                                    <td colspan="8" class="text-center py-4 text-muted">Memuat data tugas siswa...</td>
                                 </tr>
                             </tbody>
                         </table>
                     </div>
-
                 </section>
 
-                <!-- CARD 2: FORM BUAT TUGAS -->
+                <!-- ================= CARD 2: BUAT TUGAS ================= -->
                 <section class="lms-data-card">
-
                     <div class="lms-card-header">
-                        <div>
-                            <h2 class="lms-card-title mb-1">Buat Tugas Baru</h2>
-                            <p class="lms-card-subtitle mb-0">
-                                Lengkapi formulir untuk membagikan tugas kepada siswa.
-                            </p>
-                        </div>
-
-                        <span class="tugas-card-icon">
-                            <svg width="22" height="22" viewBox="0 0 24 24"
-                                fill="none" stroke="currentColor" stroke-width="2"
-                                stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M12 5v14"/>
-                                <path d="M5 12h14"/>
-                            </svg>
-                        </span>
+                        <h2 class="lms-card-title mb-1">Buat Tugas Baru</h2>
+                        <p class="lms-card-subtitle text-muted mb-0">Lengkapi formulir di bawah untuk membagikan tugas ke siswa</p>
                     </div>
 
                     <div class="p-3 p-md-4">
-
-                        <form id="createTugasForm"
-                            enctype="multipart/form-data" novalidate>
-
-                            <!-- JUDUL DAN KELAS -->
+                        <form id="createTugasForm" enctype="multipart/form-data" novalidate>
+                            
+                            <!-- Row 1: Judul Tugas & Kelas -->
                             <div class="row g-3 mb-3">
                                 <div class="col-md-8">
                                     <div class="form-field">
-                                        <label for="tugasJudul"
-                                            class="form-label fw-bold">
-                                            Judul Tugas
-                                            <span class="text-danger">*</span>
-                                        </label>
-
+                                        <label for="tugasJudul" class="form-label fw-bold">Judul Tugas <span class="text-danger">*</span></label>
                                         <input
                                             type="text"
                                             id="tugasJudul"
@@ -337,7 +259,7 @@ GUNA FILE   : Halaman pengajar untuk mengelola tugas.
                                             required
                                             maxlength="200"
                                             autocomplete="off"
-                                            placeholder="Masukkan judul tugas"
+                                            placeholder="Contoh: Menghitung nilai sudut istimewa"
                                             class="form-control"
                                         >
                                     </div>
@@ -345,37 +267,22 @@ GUNA FILE   : Halaman pengajar untuk mengelola tugas.
 
                                 <div class="col-md-4">
                                     <div class="form-field">
-                                        <label for="tugasKelas"
-                                            class="form-label fw-bold">
-                                            Kelas
-                                            <span class="text-danger">*</span>
-                                        </label>
-
-                                        <select id="tugasKelas"
-                                            name="id_kelas"
-                                            required
-                                            class="form-select">
-                                            <option value="">-- Memuat kelas --</option>
+                                        <label for="tugasKelas" class="form-label fw-bold">Kelas <span class="text-danger">*</span></label>
+                                        <select id="tugasKelas" name="id_kelas" required class="form-select">
+                                            <option value="">-- Pilih Kelas --</option>
                                         </select>
                                     </div>
                                 </div>
                             </div>
 
-                            <!-- DESKRIPSI -->
+                            <!-- Row 2: Deskripsi -->
                             <div class="mb-3">
                                 <div class="form-field">
-                                    <label for="tugasDeskripsi"
-                                        class="form-label fw-bold">
-                                        Deskripsi Tugas
-                                        <span class="text-muted fw-normal">
-                                            (Opsional)
-                                        </span>
-                                    </label>
-
+                                    <label for="tugasDeskripsi" class="form-label fw-bold">Deskripsi Tugas <span class="text-danger">*</span></label>
                                     <textarea
                                         id="tugasDeskripsi"
                                         name="deskripsi"
-                                        rows="4"
+                                        rows="3"
                                         maxlength="2000"
                                         placeholder="Tuliskan petunjuk atau rincian instruksi tugas..."
                                         class="form-control"
@@ -383,16 +290,11 @@ GUNA FILE   : Halaman pengajar untuk mengelola tugas.
                                 </div>
                             </div>
 
-                            <!-- WAKTU MULAI DAN DEADLINE -->
-                            <div class="row g-3 mb-4">
+                            <!-- Row 3: Jadwal Mulai & Deadline (Tenggat Waktu) -->
+                            <div class="row g-3 mb-3">
                                 <div class="col-md-6">
                                     <div class="form-field">
-                                        <label for="tugasWaktuMulai"
-                                            class="form-label fw-bold">
-                                            Waktu Mulai
-                                            <span class="text-danger">*</span>
-                                        </label>
-
+                                        <label for="tugasWaktuMulai" class="form-label fw-bold">Waktu Mulai <span class="text-danger">*</span></label>
                                         <input
                                             type="datetime-local"
                                             id="tugasWaktuMulai"
@@ -405,12 +307,7 @@ GUNA FILE   : Halaman pengajar untuk mengelola tugas.
 
                                 <div class="col-md-6">
                                     <div class="form-field">
-                                        <label for="tugasDeadline"
-                                            class="form-label fw-bold">
-                                            Tenggat Waktu (Deadline)
-                                            <span class="text-danger">*</span>
-                                        </label>
-
+                                        <label for="tugasDeadline" class="form-label fw-bold">Tenggat Waktu (Deadline) <span class="text-danger">*</span></label>
                                         <input
                                             type="datetime-local"
                                             id="tugasDeadline"
@@ -422,41 +319,19 @@ GUNA FILE   : Halaman pengajar untuk mengelola tugas.
                                 </div>
                             </div>
 
-                            <!-- FILE LAMPIRAN -->
+                            <!-- Row 4: Dashed Dropzone File Lampiran -->
                             <div class="mb-4">
-                                <label for="tugasFile"
-                                    class="form-label fw-bold">
-                                    Unggah File Pendukung
-                                    <span class="text-muted fw-normal">
-                                        (Opsional)
-                                    </span>
-                                </label>
-
+                                <label class="form-label fw-bold">Unggah File Pendukung (Opsional)</label>
                                 <div class="lms-dropzone" id="tugasDropzone">
-
                                     <div class="lms-dropzone-icon">
-                                        <svg width="24" height="24"
-                                            viewBox="0 0 24 24"
-                                            fill="none" stroke="currentColor"
-                                            stroke-width="2"
-                                            stroke-linecap="round"
-                                            stroke-linejoin="round">
+                                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
                                             <polyline points="17 8 12 3 7 8"/>
                                             <line x1="12" x2="12" y1="3" y2="15"/>
                                         </svg>
                                     </div>
-
-                                    <p class="lms-dropzone-title"
-                                        id="dropzoneTugasFileName">
-                                        Pilih atau seret file lampiran ke sini
-                                    </p>
-
-                                    <p class="lms-dropzone-subtitle">
-                                        PDF, DOC, DOCX, PPT, PPTX, XLS, XLSX,
-                                        ZIP, JPG, JPEG, atau PNG
-                                    </p>
-
+                                    <p class="lms-dropzone-title" id="dropzoneTugasFileName">Pilih atau seret lembar soal/materi penunjang ke sini</p>
+                                    <p class="lms-dropzone-subtitle">Mendukung PDF, DOC, DOCX, PPT, XLS, ZIP, atau Gambar (Maksimal 25MB)</p>
                                     <input
                                         type="file"
                                         id="tugasFile"
@@ -466,10 +341,8 @@ GUNA FILE   : Halaman pengajar untuk mengelola tugas.
                                 </div>
                             </div>
 
-                            <!-- TOMBOL SIMPAN -->
-                            <div class="tugas-form-footer">
-                                <button type="submit" id="createTugasButton"
-                                    class="btn-lms-simpan">
+                            <div class="d-flex justify-content-end">
+                                <button type="submit" id="createTugasButton" class="btn-lms-simpan" style="min-width: 170px;">
                                     Simpan Tugas
                                 </button>
                             </div>
@@ -480,55 +353,34 @@ GUNA FILE   : Halaman pengajar untuk mengelola tugas.
 
             </main>
         </div>
+
     </div>
 
-    <!-- MODAL KONFIRMASI LOGOUT -->
-    <div class="lms-modal-backdrop" id="logoutModalBackdrop"
-        aria-hidden="true">
-
-        <div class="lms-modal-card" role="dialog"
-            aria-modal="true" aria-labelledby="logoutModalTitle">
-
+    <!-- ================= LAYER 7: MODAL KONFIRMASI LOGOUT ================= -->
+    <div class="lms-modal-backdrop" id="logoutModalBackdrop">
+        <div class="lms-modal-card">
             <div class="lms-modal-icon">
-                <svg width="28" height="28" viewBox="0 0 24 24"
-                    fill="none" stroke="currentColor" stroke-width="2"
-                    stroke-linecap="round" stroke-linejoin="round">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
                     <polyline points="16 17 21 12 16 7"/>
                     <line x1="21" y1="12" x2="9" y2="12"/>
                 </svg>
             </div>
-
-            <h3 class="lms-modal-title" id="logoutModalTitle">
-                Konfirmasi Keluar
-            </h3>
-
-            <p class="lms-modal-desc">
-                Apakah Anda yakin ingin keluar dari akun Pengajar LMS?
-            </p>
-
+            <h3 class="lms-modal-title">Konfirmasi Keluar</h3>
+            <p class="lms-modal-desc">Apakah Anda yakin ingin keluar dari akun Pengajar LMS?</p>
             <div class="lms-modal-buttons">
-                <button type="button" class="btn-modal-cancel"
-                    id="btnBatalLogout">
-                    Batal
-                </button>
-
-                <button type="button" class="btn-modal-confirm"
-                    id="btnKonfirmasiLogout">
-                    Ya, Keluar
-                </button>
+                <button type="button" class="btn-modal-cancel" id="btnBatalLogout">Batal</button>
+                <button type="button" class="btn-modal-confirm" id="btnKonfirmasiLogout">Ya, Keluar</button>
             </div>
         </div>
     </div>
 
-    <!-- SCRIPT UTAMA LMS: URUTAN DIPERTAHANKAN -->
+    <!-- Scripts Logika Pengajar -->
     <script src="../assets/js/api.js"></script>
     <script src="../assets/js/auth.js"></script>
     <script src="../assets/js/pengajar-common.js"></script>
     <script src="../assets/js/pengajar-tugas.js"></script>
-
-    <!-- SCRIPT TAMBAHAN UNTUK TAMPILAN -->
-    <script src="../assets/js_style/pengajar-tugas-style.js"></script>
+    <script src="../assets/js/ui-common.js"></script>
 
 </body>
 </html>
