@@ -1,69 +1,58 @@
+<!--
+================================================================================
+LOKASI FILE : frontend/admin/dashboard.html
+GUNA FILE   : Halaman utama setelah admin berhasil login.
+              Desain Master Layout Desktop Web sesuai Figma Dashboard Admin
+              (Sidebar Starry Navy + Topbar Putih + Content Grid 2 Kolom).
+              - Menampilkan sambutan & logout
+              - Menampilkan 3 kartu metrik ringkasan admin & tombol aksi cepat
+              - Menampilkan tabel kelas terbaru & daftar aktivitas terbaru
+================================================================================
+-->
 <!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex, nofollow">
-
     <title>Dashboard Admin - LMS</title>
 
     <!-- Bootstrap 5 CSS Lokal -->
     <link rel="stylesheet" href="../assets/bootstrap/css/bootstrap.min.css">
 
-    <!-- CSS khusus Dashboard Admin -->
-    <link rel="stylesheet" href="../assets/css/admin-dashboard.css">
+    <!-- Master CSS Desktop Web (Figma LMS) -->
+    <link rel="stylesheet" href="../assets/css/kelas-detail.css?v=2">
 </head>
-
-<body class="admin-dashboard-page">
+<body>
 
     <div class="lms-app-wrapper">
 
-        <!-- SIDEBAR -->
-        <aside
-    class="lms-sidebar"
-    id="appSidebar"
-    aria-label="Navigasi utama administrator"
->
-
+        <!-- ================= 1. SIDEBAR KIRI (Starry Navy Theme) ================= -->
+        <aside class="lms-sidebar" id="appSidebar">
             <div class="lms-sidebar-stars"></div>
-
             <div class="lms-sidebar-inner">
 
-                <!-- Profil Admin -->
+                <!-- Profil Admin di Sidebar -->
                 <a href="profil.html" class="lms-sidebar-user">
-
                     <div class="lms-sidebar-avatar">
-                        <svg viewBox="0 0 24 24" fill="none"
-                            stroke="currentColor" stroke-width="2"
-                            stroke-linecap="round" stroke-linejoin="round">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/>
                             <circle cx="12" cy="7" r="4"/>
                         </svg>
                     </div>
-
                     <div class="lms-sidebar-userinfo">
-                        <p class="lms-sidebar-username" id="welcomeText">
-                            Memuat data pengguna...
-                        </p>
+                        <p class="lms-sidebar-username" id="welcomeText">Memuat...</p>
                         <p class="lms-sidebar-role">Administrator LMS</p>
                     </div>
-
                 </a>
 
-                <!-- Navigasi -->
-                <div class="lms-sidebar-section-title">
-                    MENU UTAMA
-                </div>
-
+                <!-- Navigasi Menu Admin -->
                 <nav>
                     <ul class="lms-sidebar-nav">
-
                         <li>
                             <a href="dashboard.html" class="lms-sidebar-link active">
                                 <span class="lms-sidebar-icon">
-                                    <svg viewBox="0 0 24 24" fill="none"
-                                        stroke="currentColor" stroke-width="2"
-                                        stroke-linecap="round" stroke-linejoin="round">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                         <rect width="7" height="9" x="3" y="3" rx="1"/>
                                         <rect width="7" height="5" x="14" y="3" rx="1"/>
                                         <rect width="7" height="9" x="14" y="12" rx="1"/>
@@ -73,13 +62,10 @@
                                 <span>Dashboard</span>
                             </a>
                         </li>
-
                         <li>
                             <a href="kelas.html" class="lms-sidebar-link">
                                 <span class="lms-sidebar-icon">
-                                    <svg viewBox="0 0 24 24" fill="none"
-                                        stroke="currentColor" stroke-width="2"
-                                        stroke-linecap="round" stroke-linejoin="round">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                         <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/>
                                         <path d="M6 6h10"/>
                                         <path d="M6 10h10"/>
@@ -88,28 +74,10 @@
                                 <span>Data Kelas</span>
                             </a>
                         </li>
-
-                        <li>
-                            <a href="tahun-ajaran.html" class="lms-sidebar-link">
-                                <span class="lms-sidebar-icon">
-                                    <svg viewBox="0 0 24 24" fill="none"
-                                        stroke="currentColor" stroke-width="2"
-                                        stroke-linecap="round" stroke-linejoin="round">
-                                        <rect x="3" y="4" width="18" height="17" rx="2"/>
-                                        <path d="M16 2v4M8 2v4M3 10h18"/>
-                                        <path d="m9 15 2 2 4-4"/>
-                                    </svg>
-                                </span>
-                                <span>Tahun Ajaran</span>
-                            </a>
-                        </li>
-
                         <li>
                             <a href="pengguna.html" class="lms-sidebar-link">
                                 <span class="lms-sidebar-icon">
-                                    <svg viewBox="0 0 24 24" fill="none"
-                                        stroke="currentColor" stroke-width="2"
-                                        stroke-linecap="round" stroke-linejoin="round">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                         <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
                                         <circle cx="9" cy="7" r="4"/>
                                         <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
@@ -119,349 +87,290 @@
                                 <span>Data Pengguna</span>
                             </a>
                         </li>
-
+                        <li>
+                            <a href="anggota-kelas.html" class="lms-sidebar-link">
+                                <span class="lms-sidebar-icon">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>
+                                        <path d="M15 2H9a1 1 0 0 0-1 1v2a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V3a1 1 0 0 0-1-1Z"/>
+                                        <path d="m9 14 2 2 4-4"/>
+                                    </svg>
+                                </span>
+                                <span>Data Penugasan</span>
+                            </a>
+                        </li>
                     </ul>
                 </nav>
 
-                <!-- Logout -->
+                <!-- Tombol Logout di Bawah Sidebar (Memicu Modal Konfirmasi) -->
                 <div class="lms-sidebar-footer">
-                    <button type="button" id="logoutButton" class="lms-logout-btn">
-                        <svg viewBox="0 0 24 24" fill="none"
-                            stroke="currentColor" stroke-width="2"
-                            stroke-linecap="round" stroke-linejoin="round">
+                    <button type="button" class="lms-logout-btn" id="openLogoutModal">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
                             <polyline points="16 17 21 12 16 7"/>
                             <line x1="21" x2="9" y1="12" y2="12"/>
                         </svg>
                         <span>Keluar</span>
                     </button>
+                    <!-- Tombol logout asli yang diikat oleh listener -->
+                    <button type="button" id="logoutButton" class="d-none">Keluar</button>
                 </div>
 
             </div>
         </aside>
- <!-- Backdrop Sidebar Mobile -->
-        <button
-            type="button"
-            class="lms-sidebar-backdrop"
-            id="sidebarBackdrop"
-            aria-label="Tutup menu navigasi"
-            tabindex="-1"
-        ></button>
 
-        <!-- AREA KONTEN UTAMA -->
+        <!-- ================= 2. AREA KONTEN (Topbar + Main) ================= -->
         <div class="lms-main-content">
 
-            <!-- TOPBAR -->
+            <!-- Topbar Navigasi -->
             <header class="lms-topbar">
-
                 <div class="lms-topbar-left">
-
-    <button
-        type="button"
-        class="lms-sidebar-toggle"
-        id="sidebarToggle"
-        aria-label="Buka menu navigasi"
-        aria-controls="appSidebar"
-        aria-expanded="false"
-    >
-        <svg
-            width="22"
-            height="22"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-        >
-            <line x1="3" y1="6" x2="21" y2="6"/>
-            <line x1="3" y1="12" x2="21" y2="12"/>
-            <line x1="3" y1="18" x2="21" y2="18"/>
-        </svg>
-    </button>
-
-    <span class="lms-topbar-meta">
-        Panel Administrator LMS
-    </span>
-
-</div>
+                    <button class="lms-menu-toggle" id="menuToggle" aria-label="Toggle menu">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="4" x2="20" y1="12" y2="12"/>
+                            <line x1="4" x2="20" y1="6" y2="6"/>
+                            <line x1="4" x2="20" y1="18" y2="18"/>
+                        </svg>
+                    </button>
+                    <span class="lms-topbar-meta">Panel Administrator LMS &bull; Tahun Ajaran 2026/2027</span>
+                </div>
 
                 <div class="lms-topbar-right">
-                    <a href="profil.html"
-                        id="profilLink"
-                        class="lms-topbar-avatar"
-                        title="Lihat Profil Admin">
-
-                        <svg viewBox="0 0 24 24" fill="none"
-                            stroke="currentColor" stroke-width="2"
-                            stroke-linecap="round" stroke-linejoin="round">
+                    <button class="lms-topbar-btn" title="Notifikasi">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/>
+                            <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>
+                        </svg>
+                    </button>
+                    <a href="profil.html" id="profilLink" class="lms-topbar-avatar" title="Lihat Profil Admin">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/>
                             <circle cx="12" cy="7" r="4"/>
                         </svg>
-
                     </a>
                 </div>
-
             </header>
 
-
-            <!-- KONTEN DASHBOARD -->
+            <!-- Isi Halaman Dashboard Admin -->
             <main class="lms-body-area">
 
-                <!-- Sambutan + Tanggal Hari Ini
-                     Kolom kanan (col-md-4) sama lebarnya dengan kartu statistik di bawahnya,
-                     sehingga card tanggal tepat berada di atas card Total Siswa. -->
-                <section class="row g-3 mb-3">
+                <!-- Alert Pesan Dashboard -->
+                <div id="dashboardMessage" class="message mb-3" role="alert" aria-live="polite" hidden></div>
 
-                    <div class="col-md-8">
-                        <h1 class="lms-greeting-title">
-                            Dashboard
-                        </h1>
-
-                        <h2 class="lms-greeting-heading">
-                            Selamat Datang, Admin
-                        </h2>
-
-                        <p class="lms-greeting-subtitle">
-                            Kelola Data Kelas, Pengguna, dan Aktivitas LMS Dengan Mudah.
-                        </p>
+                <!-- Header Sambutan & Widget Hari Ini -->
+                <div class="lms-greeting-section">
+                    <div>
+                        <h1 class="lms-greeting-title">Dashboard</h1>
+                        <h2 class="fs-4 fw-bold text-dark mb-1">Selamat Datang, Admin Pelita</h2>
+                        <p class="lms-greeting-subtitle">Kelola Data Kelas, Pengguna, dan Aktivitas LMS Dengan Mudah</p>
                     </div>
+                    <div class="lms-date-badge">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect width="18" height="18" x="3" y="4" rx="2" ry="2"/>
+                            <line x1="16" x2="16" y1="2" y2="6"/>
+                            <line x1="8" x2="8" y1="2" y2="6"/>
+                            <line x1="3" x2="21" y1="10" y2="10"/>
+                        </svg>
+                        <div class="lms-date-badge-text">
+                            <small id="todayDay">Hari Ini</small>
+                            <strong id="todayDate">Memuat...</strong>
+                        </div>
+                    </div>
+                </div>
 
-
-<div class="col-md-1">
-    <div class="lms-date-card" aria-label="Tanggal hari ini">
-
-        <div class="lms-date-card-icon">
-            <svg viewBox="0 0 24 24" fill="none"
-                stroke="currentColor" stroke-width="2"
-                stroke-linecap="round" stroke-linejoin="round">
-                <rect width="18" height="18" x="3" y="4" rx="2"/>
-                <line x1="16" x2="16" y1="2" y2="6"/>
-                <line x1="8" x2="8" y1="2" y2="6"/>
-                <line x1="3" x2="21" y1="10" y2="10"/>
-            </svg>
-        </div>
-
-        <div class="lms-date-card-info">
-            <p class="label">Hari Ini</p>
-            <p class="date" id="todayDate">—</p>
-            <p class="day" id="todayDay">—</p>
-        </div>
-
-    </div>
-</div>
-
-
-                </section>
-
-                <div id="dashboardMessage" class="alert alert-danger" role="alert" hidden></div>
-
-
-                <!-- KARTU STATISTIK -->
-                <section class="row g-3 mb-4">
-
+                <!-- 3 Stat Cards + Tombol Aksi Cepat (Sesuai Figma Admin) -->
+                <div class="row g-3 mb-4">
                     <!-- Total Kelas -->
                     <div class="col-md-4">
-                        <div class="lms-stat-card-vibrant lms-stat-card-blue">
-
-                            <div class="lms-stat-vibrant-icon">
-                                <svg viewBox="0 0 24 24" fill="none"
-                                    stroke="currentColor" stroke-width="2"
-                                    stroke-linecap="round" stroke-linejoin="round">
-                                    <rect width="18" height="12" x="3" y="4" rx="2"/>
-                                    <circle cx="8" cy="10" r="1"/>
-                                    <circle cx="12" cy="10" r="1"/>
-                                    <circle cx="16" cy="10" r="1"/>
-                                </svg>
+                        <div class="lms-stat-col">
+                            <div class="lms-stat-card-vibrant lms-stat-card-blue">
+                                <div class="lms-stat-vibrant-icon">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect width="18" height="12" x="3" y="4" rx="2"/>
+                                        <circle cx="8" cy="10" r="1"/>
+                                        <circle cx="12" cy="10" r="1"/>
+                                        <circle cx="16" cy="10" r="1"/>
+                                    </svg>
+                                </div>
+                                <div class="lms-stat-vibrant-info">
+                                    <p class="label">Total Kelas</p>
+                                    <p class="val" id="statTotalKelas">—</p>
+                                </div>
                             </div>
-
-                            <div class="lms-stat-vibrant-info">
-                                <p class="label">Total Kelas</p>
-                                <p class="val" id="statTotalKelas">—</p>
-                            </div>
-
+                            <a href="kelas.html" class="btn btn-primary w-100 py-2 fw-bold lms-stat-action-btn">+ Tambah Kelas</a>
                         </div>
-
-                        <a href="kelas.html" class="lms-stat-action-btn">
-                            Kelola Kelas
-                        </a>
                     </div>
-
 
                     <!-- Total Pengajar -->
                     <div class="col-md-4">
-                        <div class="lms-stat-card-vibrant lms-stat-card-green">
-
-                            <div class="lms-stat-vibrant-icon">
-                                <svg viewBox="0 0 24 24" fill="none"
-                                    stroke="currentColor" stroke-width="2"
-                                    stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/>
-                                    <polyline points="14 2 14 8 20 8"/>
-                                </svg>
+                        <div class="lms-stat-col">
+                            <div class="lms-stat-card-vibrant lms-stat-card-green">
+                                <div class="lms-stat-vibrant-icon">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/>
+                                        <polyline points="14 2 14 8 20 8"/>
+                                    </svg>
+                                </div>
+                                <div class="lms-stat-vibrant-info">
+                                    <p class="label">Total Pengajar</p>
+                                    <p class="val" id="statTotalPengajar">—</p>
+                                </div>
                             </div>
-
-                            <div class="lms-stat-vibrant-info">
-                                <p class="label">Total Pengajar</p>
-                                <p class="val" id="statTotalPengajar">—</p>
-                            </div>
-
+                            <a href="pengguna.html" class="btn btn-primary w-100 py-2 fw-bold lms-stat-action-btn">+ Tambah Pengguna</a>
                         </div>
-
-                        <a href="pengguna.html" class="lms-stat-action-btn">
-                            Kelola Pengguna
-                        </a>
                     </div>
-
 
                     <!-- Total Siswa -->
                     <div class="col-md-4">
-                        <div class="lms-stat-card-vibrant lms-stat-card-purple">
-
-                            <div class="lms-stat-vibrant-icon">
-                                <svg viewBox="0 0 24 24" fill="none"
-                                    stroke="currentColor" stroke-width="2"
-                                    stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>
-                                    <path d="M15 2H9a1 1 0 0 0-1 1v2a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V3a1 1 0 0 0-1-1Z"/>
-                                    <path d="m9 14 2 2 4-4"/>
-                                </svg>
+                        <div class="lms-stat-col">
+                            <div class="lms-stat-card-vibrant lms-stat-card-purple">
+                                <div class="lms-stat-vibrant-icon">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>
+                                        <path d="M15 2H9a1 1 0 0 0-1 1v2a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V3a1 1 0 0 0-1-1Z"/>
+                                        <path d="m9 14 2 2 4-4"/>
+                                    </svg>
+                                </div>
+                                <div class="lms-stat-vibrant-info">
+                                    <p class="label">Total Siswa</p>
+                                    <p class="val" id="statTotalSiswa">—</p>
+                                </div>
                             </div>
-
-                            <div class="lms-stat-vibrant-info">
-                                <p class="label">Total Siswa</p>
-                                <p class="val" id="statTotalSiswa">—</p>
-                            </div>
-
+                            <a href="anggota-kelas.html" class="btn btn-primary w-100 py-2 fw-bold lms-stat-action-btn">+ Tambah Penugasan</a>
                         </div>
-
-                        <a href="kelas.html" class="lms-stat-action-btn">
-                            Lihat Data Kelas
-                        </a>
                     </div>
+                </div>
 
-                </section>
+                <!-- Grid 2 Kolom: Kelas Terbaru & Aktivitas Terbaru -->
+                <div class="lms-dashboard-grid">
 
-
-                <!-- PANEL DASHBOARD -->
-                <section class="lms-dashboard-grid">
-
-                    <!-- Kelas Terbaru -->
-                    <div class="lms-card">
-
+                    <!-- Kolom Kiri: Tabel Kelas Terbaru -->
+                    <section class="lms-card">
                         <div class="lms-card-header">
-                            <h2 class="lms-card-title">
-                                Kelas Terbaru
-                            </h2>
-
-                            <a href="kelas.html" class="lms-card-link-btn">
-                                Lihat Semua Kelas
-                            </a>
+                            <h2 class="lms-card-title">Kelas Terbaru</h2>
+                            <a href="kelas.html" class="lms-card-link">Lihat Semua &rarr;</a>
                         </div>
-
-                        <div class="lms-card-body lms-card-body-flush">
-
-                            <div class="table-responsive">
-                                <table class="table table-hover align-middle lms-table">
+                        <div class="lms-card-body p-0">
+                            <div class="lms-table-wrapper">
+                                <table class="lms-table">
                                     <thead>
                                         <tr>
-                                            <th scope="col">Nama Kelas</th>
-                                            <th scope="col">Tahun Ajaran</th>
-                                            <th scope="col">Semester</th>
-                                            <th scope="col">Aksi</th>
+                                            <th>Nama Kelas</th>
+                                            <th>Tahun Ajaran</th>
+                                            <th>Semester</th>
+                                            <th>Aksi</th>
                                         </tr>
                                     </thead>
                                     <tbody id="kelasTerbaruBody">
                                         <tr>
-                                            <td colspan="4" class="lms-table-empty">Memuat data...</td>
+                                            <td colspan="4" class="lms-table-empty">Memuat data kelas terbaru...</td>
                                         </tr>
                                     </tbody>
                                 </table>
                             </div>
-
                         </div>
-                    </div>
+                    </section>
 
-
-                    <!-- Informasi Dashboard -->
-                    <div class="lms-card">
-
+                    <!-- Kolom Kanan: Aktivitas Terbaru -->
+                    <section class="lms-card">
                         <div class="lms-card-header">
-                            <h2 class="lms-card-title">
-                                Informasi Dashboard
-                            </h2>
+                            <h2 class="lms-card-title">Aktivitas Terbaru</h2>
+                            <a href="kelas.html" class="lms-card-link">Lihat Semua &rarr;</a>
                         </div>
-
                         <div class="lms-card-body">
-
-                            <div class="lms-info-empty">
-
-                                <div class="lms-info-empty-icon">
-                                    <svg viewBox="0 0 24 24" fill="none"
-                                        stroke="currentColor" stroke-width="1.7"
-                                        stroke-linecap="round" stroke-linejoin="round">
-                                        <circle cx="12" cy="12" r="10"/>
-                                        <path d="M12 16v-4M12 8h.01"/>
-                                    </svg>
+                            <div class="lms-activity-list">
+                                <div class="lms-activity-item">
+                                    <div class="lms-activity-content">
+                                        <div class="lms-activity-icon">
+                                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                <path d="m3 11 18-5v12L3 14v-3z"/>
+                                                <path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/>
+                                            </svg>
+                                        </div>
+                                        <div>
+                                            <p class="lms-activity-text">Mengubah Data Kelas XI MIPA 1</p>
+                                        </div>
+                                    </div>
+                                    <span class="lms-activity-time">1 Jam Lalu</span>
                                 </div>
 
-                                <h3>Belum Ada Informasi</h3>
+                                <div class="lms-activity-item">
+                                    <div class="lms-activity-content">
+                                        <div class="lms-activity-icon">
+                                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                <path d="m3 11 18-5v12L3 14v-3z"/>
+                                                <path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/>
+                                            </svg>
+                                        </div>
+                                        <div>
+                                            <p class="lms-activity-text">Menambahkan Pengajar Baru Fauzan Ali, S.Pd.</p>
+                                        </div>
+                                    </div>
+                                    <span class="lms-activity-time">1 Bulan Lalu</span>
+                                </div>
 
-                                <p>
-                                    Informasi aktivitas dan ringkasan data
-                                    akan ditampilkan di bagian ini.
-                                </p>
+                                <div class="lms-activity-item">
+                                    <div class="lms-activity-content">
+                                        <div class="lms-activity-icon">
+                                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                <path d="m3 11 18-5v12L3 14v-3z"/>
+                                                <path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/>
+                                            </svg>
+                                        </div>
+                                        <div>
+                                            <p class="lms-activity-text">Menambahkan Pengajar Baru Ratna Dian W., S.Pd.</p>
+                                        </div>
+                                    </div>
+                                    <span class="lms-activity-time">18 Agustus 2026</span>
+                                </div>
 
+                                <div class="lms-activity-item">
+                                    <div class="lms-activity-content">
+                                        <div class="lms-activity-icon">
+                                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                <path d="m3 11 18-5v12L3 14v-3z"/>
+                                                <path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/>
+                                            </svg>
+                                        </div>
+                                        <div>
+                                            <p class="lms-activity-text">Menambahkan Kelas X BAHASA 1</p>
+                                        </div>
+                                    </div>
+                                    <span class="lms-activity-time">18 Agustus 2026</span>
+                                </div>
                             </div>
-
                         </div>
-                    </div>
+                    </section>
 
-                </section>
+                </div>
 
             </main>
-
         </div>
 
     </div>
 
+    <!-- ================= LAYER 7: MODAL KONFIRMASI LOGOUT ADMIN ================= -->
+    <div class="lms-modal-backdrop" id="logoutModalBackdrop">
+        <div class="lms-modal-card">
+            <div class="lms-modal-icon">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                    <polyline points="16 17 21 12 16 7"/>
+                    <line x1="21" y1="12" x2="9" y2="12"/>
+                </svg>
+            </div>
+            <h3 class="lms-modal-title">Konfirmasi Keluar</h3>
+            <p class="lms-modal-desc">Apakah Anda yakin ingin keluar dari akun Administrator LMS?</p>
+            <div class="lms-modal-buttons">
+                <button type="button" class="btn-modal-cancel" id="btnBatalLogout">Batal</button>
+                <button type="button" class="btn-modal-confirm" id="btnKonfirmasiLogout">Ya, Keluar</button>
+            </div>
+        </div>
+    </div>
 
-    <!-- Script Autentikasi dan Logika Halaman Admin -->
+    <!-- Script Autentikasi & Logika Halaman Admin -->
     <script src="../assets/js/api.js"></script>
     <script src="../assets/js/auth.js"></script>
-     <script src="../assets/js_style/admin-sidebar.js"></script>
-
-    <script>
-        (function () {
-            "use strict";
-
-            // Proteksi UI: hanya role admin yang boleh berada di halaman ini.
-            // Auth sesungguhnya dicek ulang di setiap request API backend.
-            const user = requireAuth("admin");
-            if (!user) return;
-
-            // Tampilkan nama admin
-            const welcomeEl = document.getElementById("welcomeText");
-
-            if (welcomeEl) {
-                welcomeEl.textContent =
-                    "Selamat datang, " + (user.nama || "Admin") + ".";
-            }
-
-            // Tombol logout
-            const logoutBtn = document.getElementById("logoutButton");
-
-            if (logoutBtn) {
-                logoutBtn.addEventListener("click", function () {
-                    logout();
-                });
-            }
-
-        })();
-    </script>
-
-    <!-- Angka statistik, tanggal hari ini, dan tabel kelas terbaru -->
     <script src="../assets/js/admin-dashboard.js"></script>
-
 </body>
 </html>

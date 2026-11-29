@@ -1,10 +1,8 @@
-
 /*
 ================================================================================
 LOKASI FILE : frontend/assets/css/auth.css
-GUNA FILE   : Styling khusus halaman Login LMS.
-              Menggunakan Bootstrap 5 untuk layout dan utility,
-              sedangkan file ini mengatur tampilan khusus autentikasi.
+GUNA FILE   : Styling khusus untuk halaman Autentikasi (Login, Sign In)
+              mengikuti desain Figma EduSiswa / PELITA LMS.
 ================================================================================
 */
 
@@ -21,51 +19,31 @@ GUNA FILE   : Styling khusus halaman Login LMS.
     --auth-border-color: #dbe3ee;
 }
 
-/* =========================================================
-   BACKGROUND UTAMA
-========================================================= */
-
+/* Background utama halaman Auth */
 body.auth-page {
     min-height: 100vh;
     margin: 0;
     padding: 0;
     background-color: var(--auth-navy-deep);
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto,
-        "Helvetica Neue", Arial, sans-serif;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     color: #ffffff;
     overflow-x: hidden;
 }
 
+/* Container pembungkus penuh */
 .auth-wrapper {
     min-height: 100vh;
     display: flex;
     position: relative;
-    background:
-        radial-gradient(
-            circle at 20% 30%,
-            rgba(22, 59, 126, 0.4) 0%,
-            transparent 60%
-        ),
-        radial-gradient(
-            circle at 80% 80%,
-            rgba(13, 37, 82, 0.5) 0%,
-            transparent 50%
-        ),
-        var(--auth-navy-deep);
+    background: radial-gradient(circle at 20% 30%, rgba(22, 59, 126, 0.4) 0%, transparent 60%),
+                radial-gradient(circle at 80% 80%, rgba(13, 37, 82, 0.5) 0%, transparent 50%),
+                var(--auth-navy-deep);
 }
 
-/* =========================================================
-   BAGIAN HERO / KIRI
-========================================================= */
-
+/* Efek bintang / motif edukasi pada latar kiri */
 .auth-hero-section {
     position: relative;
-    background: linear-gradient(
-        145deg,
-        #081a3d 0%,
-        #0d2858 60%,
-        #081736 100%
-    );
+    background: linear-gradient(145deg, #081a3d 0%, #0d2858 60%, #081736 100%);
     overflow: hidden;
     display: flex;
     flex-direction: column;
@@ -73,13 +51,16 @@ body.auth-page {
     padding: 3.5rem 3rem;
 }
 
+/* Pola bintang / pattern menggunakan CSS background */
 .auth-hero-pattern {
     position: absolute;
-    inset: 0;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
     opacity: 0.25;
-    background-image:
-        radial-gradient(#ffffff 1px, transparent 1px),
-        radial-gradient(#ffffff 1.5px, transparent 1.5px);
+    background-image: radial-gradient(#ffffff 1px, transparent 1px),
+                      radial-gradient(#ffffff 1.5px, transparent 1.5px);
     background-size: 40px 40px, 80px 80px;
     background-position: 0 0, 20px 20px;
     pointer-events: none;
@@ -91,8 +72,7 @@ body.auth-page {
     z-index: 2;
 }
 
-/* Logo brand */
-
+/* Logo Brand */
 .auth-brand {
     display: inline-flex;
     align-items: center;
@@ -106,7 +86,6 @@ body.auth-page {
     display: flex;
     align-items: center;
     justify-content: center;
-    flex-shrink: 0;
 }
 
 .auth-brand-text h2 {
@@ -124,18 +103,13 @@ body.auth-page {
     letter-spacing: 0.5px;
 }
 
-/* Teks sambutan */
-
+/* Judul Sambutan EduSiswa */
 .auth-hero-title {
     font-size: 2.75rem;
     font-weight: 800;
     line-height: 1.2;
     margin-bottom: 1.25rem;
     color: #ffffff;
-}
-
-.auth-hero-title span {
-    color: #60a5fa;
 }
 
 .auth-hero-desc {
@@ -146,8 +120,7 @@ body.auth-page {
     margin-bottom: 0;
 }
 
-/* Separator lengkung */
-
+/* Garis Lengkung Organik / Curve Wave Separator */
 .auth-curve-separator {
     position: absolute;
     top: 0;
@@ -159,10 +132,13 @@ body.auth-page {
     z-index: 3;
 }
 
-/* =========================================================
-   BAGIAN FORM / KANAN
-========================================================= */
+@media (max-width: 991.98px) {
+    .auth-curve-separator {
+        display: none;
+    }
+}
 
+/* Sisi Kanan: Area Form & Tagline */
 .auth-form-section {
     position: relative;
     display: flex;
@@ -173,8 +149,7 @@ body.auth-page {
     z-index: 2;
 }
 
-/* Tagline */
-
+/* Tagline di atas kanan */
 .auth-tagline {
     color: #cbd5e1;
     font-size: 0.95rem;
@@ -191,10 +166,7 @@ body.auth-page {
     font-weight: bold;
 }
 
-/* =========================================================
-   KARTU LOGIN
-========================================================= */
-
+/* Kartu Putih Floating */
 .auth-card {
     width: 100%;
     max-width: 440px;
@@ -225,10 +197,7 @@ body.auth-page {
     margin: 0;
 }
 
-/* =========================================================
-   INPUT FORM
-========================================================= */
-
+/* Styling Input Field dengan Icon */
 .auth-input-group {
     position: relative;
     display: flex;
@@ -253,12 +222,10 @@ body.auth-page {
     padding: 0 14px;
     color: #64748b;
     pointer-events: none;
-    flex-shrink: 0;
 }
 
 .auth-input-control {
     width: 100%;
-    min-width: 0;
     border: none;
     outline: none;
     background: transparent;
@@ -272,8 +239,7 @@ body.auth-page {
     font-size: 0.9rem;
 }
 
-/* Label */
-
+/* Label form */
 .auth-label {
     display: block;
     font-size: 0.88rem;
@@ -282,10 +248,7 @@ body.auth-page {
     margin-bottom: 6px;
 }
 
-/* =========================================================
-   TOMBOL LOGIN
-========================================================= */
-
+/* Tombol Submit Utama */
 .auth-btn-submit {
     width: 100%;
     padding: 12px 16px;
@@ -297,9 +260,7 @@ body.auth-page {
     font-weight: 700;
     letter-spacing: 0.3px;
     cursor: pointer;
-    transition:
-        background-color 0.2s ease,
-        transform 0.1s ease;
+    transition: background-color 0.2s ease, transform 0.1s ease;
 }
 
 .auth-btn-submit:hover:not(:disabled) {
@@ -315,10 +276,7 @@ body.auth-page {
     cursor: wait;
 }
 
-/* =========================================================
-   PESAN LOGIN
-========================================================= */
-
+/* Area Pesan Error / Sukses */
 #loginMessage {
     border-radius: 8px;
     font-size: 0.88rem;
@@ -326,10 +284,7 @@ body.auth-page {
     text-align: center;
 }
 
-/* =========================================================
-   LINK
-========================================================= */
-
+/* Tautan Bawah */
 .auth-extra-links {
     text-align: center;
     margin-top: 1rem;
@@ -348,10 +303,7 @@ body.auth-page {
     text-decoration: underline;
 }
 
-/* =========================================================
-   AKUN CONTOH
-========================================================= */
-
+/* Box Akun Uji Coba / Contoh Akun */
 .auth-demo-accounts {
     margin-top: 1.25rem;
     padding: 10px 14px;
@@ -367,41 +319,23 @@ body.auth-page {
     color: #0f172a;
 }
 
-/* =========================================================
-   RESPONSIVE
-========================================================= */
-
+/* Responsive adjustment */
 @media (max-width: 991.98px) {
-    .auth-curve-separator {
-        display: none;
-    }
-
-    .auth-form-section {
-        min-height: 100vh;
+    .auth-hero-section {
         padding: 2.5rem 1.5rem;
+        text-align: center;
     }
-
+    .auth-hero-title {
+        font-size: 2rem;
+    }
+    .auth-hero-desc {
+        font-size: 1rem;
+        margin: 0 auto;
+    }
+    .auth-brand {
+        justify-content: center;
+    }
     .auth-card {
         padding: 2rem 1.5rem;
-    }
-}
-
-@media (max-width: 575.98px) {
-    .auth-form-section {
-        padding: 1.75rem 1rem;
-    }
-
-    .auth-card {
-        padding: 1.75rem 1.25rem;
-        border-radius: 16px;
-    }
-
-    .auth-card-title {
-        font-size: 1.65rem;
-    }
-
-    .auth-demo-accounts {
-        font-size: 0.75rem;
-        padding: 10px;
     }
 }
