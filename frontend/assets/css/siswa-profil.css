@@ -1,0 +1,837 @@
+/* ==========================================================================
+   HALAMAN PROFIL SISWA LMS
+   File: frontend/assets/css/siswa-profil.css
+   Semua styling dibatasi pada .siswa-profil-page
+   ========================================================================== */
+
+.siswa-profil-page {
+    --profil-navy: #102a5c;
+    --profil-blue: #0088ff;
+    --profil-blue-dark: #006cd8;
+    --profil-text: #172b4d;
+    --profil-muted: #64748b;
+    --profil-border: #e2e8f0;
+    --profil-background: #f4f7fb;
+
+    background: var(--profil-background);
+    color: var(--profil-text);
+    min-height: 100vh;
+}
+
+.siswa-profil-page * {
+    box-sizing: border-box;
+}
+
+.siswa-profil-page [hidden] {
+    display: none !important;
+}
+
+.siswa-profil-page button,
+.siswa-profil-page input {
+    font: inherit;
+}
+
+/* ==========================================================================
+   1. PAGE WRAPPER
+   ========================================================================== */
+
+.siswa-profil-page .profil-page-wrapper {
+    width: 100%;
+    min-height: 100vh;
+}
+
+.siswa-profil-page .profil-page-header {
+    min-height: 88px;
+    background: #ffffff;
+    border-bottom: 1px solid var(--profil-border);
+    padding: 16px 4.5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.siswa-profil-page .profil-header-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.siswa-profil-page .profil-header-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    background: #eaf4ff;
+    color: var(--profil-blue);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.siswa-profil-page .profil-header-icon svg {
+    width: 24px;
+    height: 24px;
+}
+
+.siswa-profil-page .profil-header-left h1 {
+    margin: 0 0 4px;
+    color: var(--profil-navy);
+    font-size: 1.15rem;
+    font-weight: 800;
+}
+
+.siswa-profil-page .profil-header-left p {
+    margin: 0;
+    color: var(--profil-muted);
+    font-size: 0.82rem;
+}
+
+.siswa-profil-page .profil-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.siswa-profil-page .profil-back-button,
+.siswa-profil-page .profil-logout-button {
+    min-height: 40px;
+    padding: 9px 15px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border-radius: 8px;
+    font-size: 0.84rem;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.siswa-profil-page .profil-back-button {
+    color: #31527f;
+    background: #ffffff;
+    border: 1px solid #d7e1ef;
+}
+
+.siswa-profil-page .profil-back-button:hover {
+    background: #f1f7ff;
+    border-color: #9bcaff;
+    color: var(--profil-blue-dark);
+}
+
+.siswa-profil-page .profil-logout-button {
+    color: #ffffff;
+    background: var(--profil-navy);
+    border: 1px solid var(--profil-navy);
+}
+
+.siswa-profil-page .profil-logout-button:hover {
+    background: #1c4384;
+}
+
+.siswa-profil-page .profil-back-button svg,
+.siswa-profil-page .profil-logout-button svg {
+    width: 17px;
+    height: 17px;
+}
+
+/* ==========================================================================
+   2. MAIN CONTENT
+   ========================================================================== */
+
+.siswa-profil-page .profil-content {
+    width: 100%;
+    max-width: 1440px;
+    padding: 30px 4.5% 24px;
+    margin: 0 auto;
+}
+
+.siswa-profil-page .profil-welcome {
+    min-height: 142px;
+    padding: 25px 30px;
+    margin-bottom: 24px;
+    border-radius: 14px;
+    background: linear-gradient(120deg, #102a5c 0%, #1c478d 100%);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 5px 16px rgba(16, 42, 92, 0.12);
+}
+
+.siswa-profil-page .profil-eyebrow {
+    display: inline-block;
+    margin-bottom: 8px;
+    color: #a9d5ff;
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+}
+
+.siswa-profil-page .profil-welcome h2 {
+    color: #ffffff;
+    font-size: 1.45rem;
+    font-weight: 800;
+    margin: 0 0 7px;
+}
+
+.siswa-profil-page .profil-welcome p {
+    color: #d6e7ff;
+    font-size: 0.88rem;
+    margin: 0;
+}
+
+.siswa-profil-page .profil-welcome-decoration {
+    width: 105px;
+    height: 105px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.09);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 25px;
+}
+
+.siswa-profil-page .profil-welcome-decoration svg {
+    width: 54px;
+    height: 54px;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+/* ==========================================================================
+   3. LAYOUT KOLOM
+   ========================================================================== */
+
+.siswa-profil-page .profil-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.65fr) minmax(280px, 0.85fr);
+    align-items: start;
+    gap: 22px;
+}
+
+.siswa-profil-page .profil-main-column,
+.siswa-profil-page .profil-side-column {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    min-width: 0;
+}
+
+/* ==========================================================================
+   4. CARD
+   ========================================================================== */
+
+.siswa-profil-page .profil-card {
+    background: #ffffff;
+    border: 1px solid var(--profil-border);
+    border-radius: 13px;
+    padding: 25px;
+    box-shadow: 0 3px 12px rgba(15, 42, 80, 0.035);
+}
+
+.siswa-profil-page .profil-card-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 23px;
+}
+
+.siswa-profil-page .profil-card-heading-icon {
+    width: 43px;
+    height: 43px;
+    border-radius: 11px;
+    background: #eaf4ff;
+    color: var(--profil-blue);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.siswa-profil-page .profil-card-heading-icon svg {
+    width: 22px;
+    height: 22px;
+}
+
+.siswa-profil-page .profil-card-heading h2 {
+    color: var(--profil-navy);
+    font-size: 1rem;
+    font-weight: 800;
+    margin: 0 0 4px;
+}
+
+.siswa-profil-page .profil-card-heading p {
+    color: var(--profil-muted);
+    font-size: 0.78rem;
+    margin: 0;
+}
+
+/* ==========================================================================
+   5. IDENTITAS SISWA
+   ========================================================================== */
+
+.siswa-profil-page .profil-identity {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 3px 0 20px;
+}
+
+.siswa-profil-page .profil-avatar {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: #eaf4ff;
+    border: 2px solid #d7eaff;
+    color: #5685ba;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.siswa-profil-page .profil-avatar svg {
+    width: 39px;
+    height: 39px;
+}
+
+.siswa-profil-page .profil-identity-info {
+    min-width: 0;
+}
+
+.siswa-profil-page .profil-identity-info h3 {
+    color: var(--profil-navy);
+    font-size: 1.15rem;
+    font-weight: 800;
+    margin: 0 0 8px;
+    overflow-wrap: anywhere;
+}
+
+.siswa-profil-page .profil-role-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 12px;
+    border-radius: 20px;
+    background: #eaf4ff;
+    color: #0873d1;
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.siswa-profil-page .profil-section-divider,
+.siswa-profil-page .profil-security-divider {
+    height: 1px;
+    width: 100%;
+    background: var(--profil-border);
+}
+
+/* ==========================================================================
+   6. DETAIL INFORMASI AKUN
+   ========================================================================== */
+
+.siswa-profil-page .profil-information-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+    padding: 20px 0;
+}
+
+.siswa-profil-page .profil-information-item {
+    min-width: 0;
+    padding: 15px;
+    background: #f8fafc;
+    border: 1px solid #edf1f6;
+    border-radius: 9px;
+}
+
+.siswa-profil-page .profil-information-label {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--profil-muted);
+    font-size: 0.77rem;
+    font-weight: 600;
+    margin-bottom: 9px;
+}
+
+.siswa-profil-page .profil-information-label svg {
+    width: 16px;
+    height: 16px;
+    color: var(--profil-blue);
+    flex-shrink: 0;
+}
+
+.siswa-profil-page .profil-information-item strong {
+    display: block;
+    color: #243b5b;
+    font-size: 0.91rem;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.siswa-profil-page .profil-info-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    padding: 12px 14px;
+    border-radius: 8px;
+    background: #eaf4ff;
+    color: #155b9e;
+}
+
+.siswa-profil-page .profil-info-note svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+}
+
+.siswa-profil-page .profil-info-note p {
+    margin: 0;
+    font-size: 0.78rem;
+    line-height: 1.55;
+}
+
+/* ==========================================================================
+   7. FORM GANTI EMAIL
+   ========================================================================== */
+
+.siswa-profil-page .profil-form-description {
+    color: var(--profil-muted);
+    font-size: 0.83rem;
+    line-height: 1.6;
+    margin: -5px 0 21px;
+}
+
+.siswa-profil-page .profil-form-field {
+    margin-bottom: 20px;
+}
+
+.siswa-profil-page .profil-form-field label {
+    display: block;
+    color: #334155;
+    font-size: 0.83rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.siswa-profil-page .profil-input-wrap {
+    position: relative;
+}
+
+.siswa-profil-page .profil-input-wrap > svg {
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #8193aa;
+    pointer-events: none;
+}
+
+.siswa-profil-page .profil-input-wrap input {
+    display: block;
+    width: 100%;
+    min-height: 46px;
+    padding: 11px 14px 11px 43px;
+    border: 1px solid #d6e0eb;
+    border-radius: 8px;
+    outline: none;
+    background: #ffffff;
+    color: #243b5b;
+    font-size: 0.87rem;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.siswa-profil-page .profil-input-wrap input::placeholder {
+    color: #a0adbd;
+}
+
+.siswa-profil-page .profil-input-wrap input:focus {
+    border-color: var(--profil-blue);
+    box-shadow: 0 0 0 3px rgba(0, 136, 255, 0.11);
+}
+
+.siswa-profil-page .profil-form-field small {
+    display: block;
+    color: #8290a3;
+    font-size: 0.74rem;
+    margin-top: 7px;
+}
+
+.siswa-profil-page .profil-form-footer {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding-top: 18px;
+    border-top: 1px solid var(--profil-border);
+}
+
+.siswa-profil-page .profil-primary-button {
+    min-height: 43px;
+    padding: 10px 19px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    border: 1px solid var(--profil-blue);
+    border-radius: 8px;
+    background: var(--profil-blue);
+    color: #ffffff;
+    font-size: 0.84rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.siswa-profil-page .profil-primary-button:hover {
+    background: var(--profil-blue-dark);
+    border-color: var(--profil-blue-dark);
+    transform: translateY(-1px);
+}
+
+.siswa-profil-page .profil-primary-button svg {
+    width: 17px;
+    height: 17px;
+}
+
+/* ==========================================================================
+   8. KARTU KEAMANAN
+   ========================================================================== */
+
+.siswa-profil-page .profil-security-card {
+    padding: 24px;
+}
+
+.siswa-profil-page .profil-security-icon {
+    width: 49px;
+    height: 49px;
+    border-radius: 12px;
+    background: #eaf4ff;
+    color: var(--profil-blue);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 17px;
+}
+
+.siswa-profil-page .profil-security-icon svg {
+    width: 25px;
+    height: 25px;
+}
+
+.siswa-profil-page .profil-security-card h2 {
+    color: var(--profil-navy);
+    font-size: 1rem;
+    font-weight: 800;
+    margin: 0 0 9px;
+}
+
+.siswa-profil-page .profil-security-card > p {
+    color: var(--profil-muted);
+    font-size: 0.81rem;
+    line-height: 1.65;
+    margin: 0 0 19px;
+}
+
+.siswa-profil-page .profil-security-feature {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 14px;
+    color: #40536e;
+    font-size: 0.78rem;
+    line-height: 1.5;
+}
+
+.siswa-profil-page .profil-security-feature-icon {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #dcfce7;
+    color: #15803d;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.siswa-profil-page .profil-security-feature-icon svg {
+    width: 13px;
+    height: 13px;
+}
+
+/* ==========================================================================
+   9. KARTU RESET PASSWORD
+   ========================================================================== */
+
+.siswa-profil-page .profil-password-heading-icon {
+    background: #f0edff;
+    color: #7355d8;
+}
+
+.siswa-profil-page .profil-password-description {
+    color: var(--profil-muted);
+    font-size: 0.81rem;
+    line-height: 1.65;
+    margin: 0 0 16px;
+}
+
+.siswa-profil-page .profil-password-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    padding: 12px;
+    margin-bottom: 17px;
+    border-radius: 8px;
+    background: #f8fafc;
+    color: #64748b;
+    font-size: 0.75rem;
+    line-height: 1.55;
+}
+
+.siswa-profil-page .profil-password-note svg {
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+    color: #64748b;
+}
+
+.siswa-profil-page .profil-reset-button {
+    width: 100%;
+    min-height: 43px;
+    padding: 10px 14px;
+    border: 1px solid #c7dafa;
+    border-radius: 8px;
+    background: #f0f7ff;
+    color: #1268bd;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.siswa-profil-page .profil-reset-button:hover {
+    background: #e0efff;
+    border-color: #8bbcff;
+}
+
+.siswa-profil-page .profil-reset-button svg {
+    width: 17px;
+    height: 17px;
+}
+
+/* ==========================================================================
+   10. ALERT MESSAGE
+   ========================================================================== */
+
+.siswa-profil-page .profil-message {
+    margin-bottom: 20px;
+}
+
+/* ==========================================================================
+   11. FOOTER
+   ========================================================================== */
+
+.siswa-profil-page .profil-page-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 22px 2px 5px;
+    margin-top: 8px;
+    border-top: 1px solid #e0e7f0;
+    color: #94a3b8;
+    font-size: 0.74rem;
+}
+
+/* ==========================================================================
+   12. RESPONSIVE TABLET
+   ========================================================================== */
+
+@media (max-width: 991.98px) {
+    .siswa-profil-page .profil-content {
+        padding: 25px 3%;
+    }
+
+    .siswa-profil-page .profil-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .siswa-profil-page .profil-side-column {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: start;
+    }
+}
+
+/* ==========================================================================
+   13. RESPONSIVE MOBILE
+   ========================================================================== */
+
+@media (max-width: 575.98px) {
+    .siswa-profil-page .profil-page-header {
+        padding: 14px 16px;
+        align-items: flex-start;
+    }
+
+    .siswa-profil-page .profil-header-left {
+        gap: 10px;
+    }
+
+    .siswa-profil-page .profil-header-icon {
+        width: 39px;
+        height: 39px;
+    }
+
+    .siswa-profil-page .profil-header-left h1 {
+        font-size: 1rem;
+    }
+
+    .siswa-profil-page .profil-header-left p {
+        font-size: 0.72rem;
+        line-height: 1.4;
+    }
+
+    .siswa-profil-page .profil-header-actions {
+        gap: 7px;
+    }
+
+    .siswa-profil-page .profil-back-button,
+    .siswa-profil-page .profil-logout-button {
+        width: 39px;
+        height: 39px;
+        min-height: 39px;
+        padding: 0;
+        font-size: 0;
+        gap: 0;
+    }
+
+    .siswa-profil-page .profil-back-button svg,
+    .siswa-profil-page .profil-logout-button svg {
+        width: 18px;
+        height: 18px;
+    }
+
+    .siswa-profil-page .profil-content {
+        padding: 19px 14px;
+    }
+
+    .siswa-profil-page .profil-welcome {
+        min-height: 120px;
+        padding: 20px;
+        margin-bottom: 18px;
+    }
+
+    .siswa-profil-page .profil-welcome h2 {
+        font-size: 1.18rem;
+    }
+
+    .siswa-profil-page .profil-welcome p {
+        max-width: 245px;
+        font-size: 0.77rem;
+        line-height: 1.5;
+    }
+
+    .siswa-profil-page .profil-welcome-decoration {
+        width: 65px;
+        height: 65px;
+        margin-right: 0;
+    }
+
+    .siswa-profil-page .profil-welcome-decoration svg {
+        width: 35px;
+        height: 35px;
+    }
+
+    .siswa-profil-page .profil-layout {
+        gap: 16px;
+    }
+
+    .siswa-profil-page .profil-main-column,
+    .siswa-profil-page .profil-side-column {
+        gap: 16px;
+    }
+
+    .siswa-profil-page .profil-side-column {
+        display: flex;
+    }
+
+    .siswa-profil-page .profil-card {
+        padding: 19px;
+        border-radius: 11px;
+    }
+
+    .siswa-profil-page .profil-card-heading {
+        gap: 10px;
+        margin-bottom: 19px;
+    }
+
+    .siswa-profil-page .profil-card-heading-icon {
+        width: 39px;
+        height: 39px;
+    }
+
+    .siswa-profil-page .profil-card-heading h2 {
+        font-size: 0.92rem;
+    }
+
+    .siswa-profil-page .profil-card-heading p {
+        font-size: 0.72rem;
+        line-height: 1.4;
+    }
+
+    .siswa-profil-page .profil-avatar {
+        width: 61px;
+        height: 61px;
+    }
+
+    .siswa-profil-page .profil-avatar svg {
+        width: 33px;
+        height: 33px;
+    }
+
+    .siswa-profil-page .profil-identity-info h3 {
+        font-size: 1rem;
+    }
+
+    .siswa-profil-page .profil-information-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        padding: 15px 0;
+    }
+
+    .siswa-profil-page .profil-information-item {
+        padding: 12px;
+    }
+
+    .siswa-profil-page .profil-form-footer {
+        justify-content: stretch;
+    }
+
+    .siswa-profil-page .profil-primary-button {
+        width: 100%;
+    }
+
+    .siswa-profil-page .profil-page-footer {
+        font-size: 0.67rem;
+    }
+}
+
+@media (max-width: 360px) {
+    .siswa-profil-page .profil-header-left p {
+        max-width: 145px;
+    }
+
+    .siswa-profil-page .profil-welcome-decoration {
+        display: none;
+    }
+}

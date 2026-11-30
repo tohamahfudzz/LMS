@@ -77,8 +77,8 @@ GUNA FILE   : Hanya mengumpulkan jawaban kuis.
 
             const data = result.data || {};
             let msg = result.message || "Jawaban berhasil dikumpulkan.";
-            if (data.nilai_akhir !== undefined && data.nilai_akhir !== null) {
-                msg += " Nilai: " + data.nilai_akhir;
+            if (data.nilai_total !== undefined && data.nilai_total !== null) {
+                msg += " Nilai: " + data.nilai_total;
             }
 
             SiswaCommon.showMessage("kuisMessage", msg, "success");

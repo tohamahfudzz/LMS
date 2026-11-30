@@ -1,0 +1,77 @@
+<!--
+================================================================================
+LOKASI FILE : frontend/pengajar/kuis-jawaban.html
+GUNA FILE   : Jawaban satu siswa pada satu kuis. Halaman sendiri.
+              Dibuka dengan menekan nama siswa di kuis-hasil.html:
+                  kuis-jawaban.html?id_percobaan=5&id_kuis=1&id_kelas=2
+              Menampilkan tiap soal, jawaban siswa, kunci dan hasil benar/salah untuk
+              pilihan ganda, serta kolom nilai untuk soal isian (pengajar menilai manual).
+              id_kuis dan id_kelas hanya diteruskan agar tombol kembali tepat sasaran.
+              Logika: assets/js/pengajar-kuis-jawaban.js
+================================================================================
+-->
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Jawaban Siswa - Pengajar LMS</title>
+</head>
+<body>
+
+    <header>
+        <h1>Jawaban Siswa</h1>
+        <p id="welcomeText">Memuat...</p>
+        <button type="button" id="logoutButton">Keluar</button>
+    </header>
+
+    <nav>
+        <a href="dashboard.html" id="backToHasilLink">Kembali ke daftar hasil</a>
+    </nav>
+
+    <main>
+        <section>
+            <h2 id="jawabanJudul">Memuat...</h2>
+            <p id="jawabanInfo">-</p>
+            <p id="jawabanNilai">-</p>
+
+            <div id="jawabanMessage" role="alert" aria-live="polite" hidden
+                 style="margin: 8px 0; padding: 10px; border: 1px solid #ccc;"></div>
+        </section>
+
+        <hr>
+
+        <section>
+            <h2>Daftar Jawaban</h2>
+
+            <table border="1" cellpadding="6" cellspacing="0">
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>Tipe</th>
+                        <th>Soal</th>
+                        <th>Jawaban Siswa</th>
+                        <th>Kunci</th>
+                        <th>Hasil</th>
+                        <th>Nilai / Poin</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody id="jawabanTableBody">
+                    <tr>
+                        <td colspan="8">Memuat data...</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <p><small>Soal pilihan ganda dinilai otomatis. Soal isian diberi nilai oleh pengajar (0 sampai poin soal, maksimal 2 desimal). Nilai akhir siswa baru tersedia setelah semua soal isian dinilai.</small></p>
+        </section>
+    </main>
+
+    <script src="../assets/js/api.js"></script>
+    <script src="../assets/js/auth.js"></script>
+    <script src="../assets/js/pengajar-common.js"></script>
+    <script src="../assets/js/pengajar-kuis-jawaban.js"></script>
+</body>
+</html>

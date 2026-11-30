@@ -1,0 +1,67 @@
+<!--
+================================================================================
+LOKASI FILE : frontend/pengajar/kuis-hasil.html
+GUNA FILE   : Daftar siswa yang mengerjakan satu kuis, lengkap dengan status dan nilainya.
+              Halaman sendiri. Dibuka dari tombol "Lihat Hasil Kuis" di kuis-soal.html:
+                  kuis-hasil.html?id_kuis=1&id_kelas=2
+              Nama siswa yang sudah mengumpulkan jawaban menjadi tautan ke kuis-jawaban.html
+              (melihat jawaban dan menilai soal isian). id_kelas hanya diteruskan agar tombol
+              kembali tetap mengarah ke kelas asalnya.
+              Logika: assets/js/pengajar-kuis-hasil-list.js
+================================================================================
+-->
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Hasil Kuis - Pengajar LMS</title>
+</head>
+<body>
+
+    <header>
+        <h1>Hasil Kuis</h1>
+        <p id="welcomeText">Memuat...</p>
+        <button type="button" id="logoutButton">Keluar</button>
+    </header>
+
+    <nav>
+        <a href="dashboard.html" id="backToSoalLink">Kembali ke kelola soal</a>
+    </nav>
+
+    <main>
+        <section>
+            <h2 id="kuisJudul">Memuat...</h2>
+            <p id="hasilSummary">-</p>
+
+            <div id="hasilListMessage" role="alert" aria-live="polite" hidden
+                 style="margin: 8px 0; padding: 10px; border: 1px solid #ccc;"></div>
+
+            <table border="1" cellpadding="6" cellspacing="0">
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>Kode Siswa</th>
+                        <th>Nama</th>
+                        <th>Waktu Mulai</th>
+                        <th>Dikumpulkan</th>
+                        <th>Status</th>
+                        <th>Nilai</th>
+                    </tr>
+                </thead>
+                <tbody id="hasilTableBody">
+                    <tr>
+                        <td colspan="7">Memuat data...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <script src="../assets/js/api.js"></script>
+    <script src="../assets/js/auth.js"></script>
+    <script src="../assets/js/pengajar-common.js"></script>
+    <script src="../assets/js/pengajar-kuis-hasil-list.js"></script>
+</body>
+</html>
