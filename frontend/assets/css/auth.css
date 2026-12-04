@@ -405,3 +405,41 @@ body.auth-page {
         padding: 10px;
     }
 }
+
+.auth-input-group {
+    position: relative;
+}
+
+.auth-password-toggle {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+    background: transparent;
+    color: #64748b;
+
+    padding: 5px;
+    cursor: pointer;
+    z-index: 2;
+}
+
+.auth-password-toggle:hover {
+    color: #1e3a8a;
+}
+
+.auth-password-toggle:focus-visible {
+    outline: 2px solid #2563eb;
+    outline-offset: 2px;
+    border-radius: 4px;
+}
+
+/* Beri ruang agar teks tidak bertabrakan dengan ikon mata */
+.auth-input-control {
+    padding-right: 45px;
+}

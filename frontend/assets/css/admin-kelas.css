@@ -2,8 +2,8 @@
 /*
 ================================================================================
 LOKASI FILE : frontend/assets/css/admin-kelas.css
-GUNA FILE   : Styling mandiri halaman Data Kelas Admin LMS.
-              Tidak membutuhkan kelas-detail.css.
+GUNA FILE   : Styling halaman Data Kelas Admin LMS.
+              Sidebar menggunakan sistem yang sama dengan admin-dashboard.css.
 ================================================================================
 */
 
@@ -11,19 +11,22 @@ GUNA FILE   : Styling mandiri halaman Data Kelas Admin LMS.
    1. VARIABEL DAN DASAR
    ========================================================================== */
 
-.admin-kelas-page {
+:root {
     --lms-sidebar-bg: #07193b;
     --lms-sidebar-gradient: linear-gradient(180deg, #07193b 0%, #0d2858 100%);
     --lms-sidebar-width: 260px;
-    --lms-topbar-height: 68px;
+
     --lms-bg-main: #f1f5f9;
     --lms-card-bg: #ffffff;
     --lms-card-radius: 14px;
     --lms-border-color: #e2e8f0;
+
     --lms-text-dark: #0f172a;
     --lms-text-muted: #64748b;
-    --lms-primary-blue: #1668e3;
+    --lms-primary-blue: #1e40af;
+}
 
+.admin-kelas-page {
     min-height: 100vh;
     margin: 0;
     padding: 0;
@@ -72,25 +75,29 @@ GUNA FILE   : Styling mandiri halaman Data Kelas Admin LMS.
    ========================================================================== */
 
 .admin-kelas-page .lms-sidebar {
-    position: sticky;
-    top: 0;
-    z-index: 1040;
+    width: var(--lms-sidebar-width);
+    min-width: var(--lms-sidebar-width);
+    flex-shrink: 0;
 
     display: flex;
     flex-direction: column;
 
-    width: var(--lms-sidebar-width);
-    min-width: var(--lms-sidebar-width);
-    height: 100vh;
+    position: sticky;
+    top: 0;
 
+    height: 100vh;
     overflow-y: auto;
 
     color: #ffffff;
     background: var(--lms-sidebar-gradient);
 
+    z-index: 100;
     box-shadow: 2px 0 10px rgba(0, 0, 0, 0.15);
 
-    transition: transform 0.3s ease;
+    transition:
+        width 0.25s ease,
+        min-width 0.25s ease,
+        transform 0.25s ease;
 }
 
 .admin-kelas-page .lms-sidebar-stars {
@@ -119,42 +126,52 @@ GUNA FILE   : Styling mandiri halaman Data Kelas Admin LMS.
     padding: 1.5rem 1.15rem;
 }
 
+/* ==========================================================================
+   4. PROFIL SIDEBAR
+   ========================================================================== */
+
 .admin-kelas-page .lms-sidebar-user {
     display: flex;
     align-items: center;
     gap: 12px;
 
-    margin-bottom: 1.5rem;
     padding: 0.85rem;
-
-    color: inherit;
-    text-decoration: none;
+    margin-bottom: 2rem;
 
     background: rgba(255, 255, 255, 0.08);
     border: 1px solid rgba(255, 255, 255, 0.12);
     border-radius: 12px;
 
+    text-decoration: none;
+    color: inherit;
+
     transition: background 0.2s ease;
 }
 
 .admin-kelas-page .lms-sidebar-user:hover {
-    color: #ffffff;
     background: rgba(255, 255, 255, 0.14);
+    color: #ffffff;
 }
 
 .admin-kelas-page .lms-sidebar-avatar {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+
+    border-radius: 50%;
+    background: #e2e8f0;
+
     display: flex;
-    flex-shrink: 0;
     align-items: center;
     justify-content: center;
 
-    width: 44px;
-    height: 44px;
-
     color: #0f172a;
-    background: #e2e8f0;
     border: 2px solid #ffffff;
-    border-radius: 50%;
+}
+
+.admin-kelas-page .lms-sidebar-avatar svg {
+    width: 24px;
+    height: 24px;
 }
 
 .admin-kelas-page .lms-sidebar-userinfo {
@@ -163,40 +180,53 @@ GUNA FILE   : Styling mandiri halaman Data Kelas Admin LMS.
 }
 
 .admin-kelas-page .lms-sidebar-username {
-    margin: 0;
-
-    overflow: hidden;
-    color: #ffffff;
-
     font-size: 0.95rem;
     font-weight: 700;
+    color: #ffffff;
 
     white-space: nowrap;
+    overflow: hidden;
     text-overflow: ellipsis;
+
+    margin: 0;
 }
 
 .admin-kelas-page .lms-sidebar-role {
-    margin: 0;
-
-    overflow: hidden;
+    font-size: 0.78rem;
     color: #94a3b8;
 
-    font-size: 0.78rem;
-
     white-space: nowrap;
+    overflow: hidden;
     text-overflow: ellipsis;
+
+    margin: 4px 0 0;
 }
 
-/* Navigasi */
+.admin-kelas-page .lms-sidebar-section-title {
+    color: #94a3b8;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+
+    padding: 0 12px;
+    margin-bottom: 12px;
+}
+
+/* ==========================================================================
+   5. NAVIGASI SIDEBAR
+   ========================================================================== */
 
 .admin-kelas-page .lms-sidebar-nav {
     display: flex;
     flex-direction: column;
     gap: 6px;
 
-    margin: 0 0 auto;
+    list-style: none;
     padding: 0;
+    margin: 0;
+}
 
+.admin-kelas-page .lms-sidebar-nav li {
     list-style: none;
 }
 
@@ -205,7 +235,7 @@ GUNA FILE   : Styling mandiri halaman Data Kelas Admin LMS.
     align-items: center;
     gap: 12px;
 
-    padding: 10px 14px;
+    padding: 11px 14px;
 
     color: #cbd5e1;
     text-decoration: none;
@@ -215,9 +245,7 @@ GUNA FILE   : Styling mandiri halaman Data Kelas Admin LMS.
 
     border-radius: 10px;
 
-    transition:
-        color 0.18s ease,
-        background 0.18s ease;
+    transition: all 0.18s ease;
 }
 
 .admin-kelas-page .lms-sidebar-link:hover {
@@ -227,29 +255,38 @@ GUNA FILE   : Styling mandiri halaman Data Kelas Admin LMS.
 
 .admin-kelas-page .lms-sidebar-link.active {
     color: #ffffff;
+    background: rgba(255, 255, 255, 0.22);
+
     font-weight: 700;
 
-    background: rgba(255, 255, 255, 0.22);
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
 
 .admin-kelas-page .lms-sidebar-icon {
     display: inline-flex;
-    flex-shrink: 0;
     align-items: center;
     justify-content: center;
 
     width: 22px;
     height: 22px;
+    flex-shrink: 0;
 }
 
-/* Tombol logout sidebar */
+.admin-kelas-page .lms-sidebar-icon svg {
+    width: 19px;
+    height: 19px;
+}
+
+/* ==========================================================================
+   6. TOMBOL LOGOUT SIDEBAR
+   ========================================================================== */
 
 .admin-kelas-page .lms-sidebar-footer {
-    margin-top: 1rem;
     padding-top: 1rem;
-
     border-top: 1px solid rgba(255, 255, 255, 0.12);
+
+    margin-top: auto;
+    padding-bottom: 5px;
 }
 
 .admin-kelas-page .lms-logout-btn {
@@ -258,103 +295,136 @@ GUNA FILE   : Styling mandiri halaman Data Kelas Admin LMS.
     gap: 10px;
 
     width: 100%;
-    padding: 10px 14px;
-
-    color: #fda4af;
-    text-align: left;
-
-    font-size: 0.92rem;
-    font-weight: 600;
+    padding: 11px 14px;
 
     background: transparent;
     border: none;
     border-radius: 10px;
 
-    cursor: pointer;
+    color: #fda4af;
 
-    transition:
-        color 0.18s ease,
-        background 0.18s ease;
+    font-size: 0.92rem;
+    font-weight: 600;
+
+    cursor: pointer;
+    text-align: left;
+
+    transition: background 0.18s ease, color 0.18s ease;
+}
+
+.admin-kelas-page .lms-logout-btn svg {
+    width: 19px;
+    height: 19px;
 }
 
 .admin-kelas-page .lms-logout-btn:hover {
-    color: #ff4d6d;
     background: rgba(225, 29, 72, 0.18);
+    color: #ff4d6d;
 }
 
 /* ==========================================================================
-   4. TOPBAR
+   7. TOPBAR
    ========================================================================== */
 
 .admin-kelas-page .lms-topbar {
-    position: sticky;
-    top: 0;
-    z-index: 1020;
+    min-height: 68px;
+
+    background: #ffffff;
+    border-bottom: 1px solid var(--lms-border-color);
 
     display: flex;
     align-items: center;
     justify-content: space-between;
 
-    height: var(--lms-topbar-height);
-    min-height: var(--lms-topbar-height);
     padding: 0 2rem;
 
-    background: #ffffff;
-    border-bottom: 1px solid var(--lms-border-color);
+    position: sticky;
+    top: 0;
+    z-index: 50;
 
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
 }
 
-.admin-kelas-page .lms-topbar-left,
+.admin-kelas-page .lms-topbar-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
 .admin-kelas-page .lms-topbar-right {
     display: flex;
     align-items: center;
-}
-
-.admin-kelas-page .lms-topbar-left {
-    gap: 16px;
-}
-
-.admin-kelas-page .lms-topbar-right {
     gap: 18px;
 }
 
-.admin-kelas-page .lms-menu-toggle {
-    display: none;
+.admin-kelas-page .lms-sidebar-toggle {
+    width: 40px;
+    height: 40px;
 
-    padding: 4px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
 
-    color: var(--lms-text-dark);
-    background: transparent;
-    border: none;
+    padding: 0;
+
+    border: 1px solid var(--lms-border-color);
+    border-radius: 9px;
+
+    background: #ffffff;
+    color: #334155;
 
     cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.admin-kelas-page .lms-sidebar-toggle:hover {
+    background: #eff6ff;
+    color: #2563eb;
+}
+
+.admin-kelas-page .lms-sidebar-toggle:focus-visible {
+    outline: 3px solid rgba(37, 99, 235, 0.3);
+    outline-offset: 2px;
 }
 
 .admin-kelas-page .lms-topbar-meta {
-    color: var(--lms-text-muted);
     font-size: 0.88rem;
+    color: var(--lms-text-muted);
     font-weight: 500;
 }
 
 .admin-kelas-page .lms-topbar-avatar {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+
+    border-radius: 50%;
+    background: #e2e8f0;
+
     display: flex;
     align-items: center;
     justify-content: center;
 
-    width: 38px;
-    height: 38px;
-
-    color: var(--lms-text-dark);
     text-decoration: none;
+    color: var(--lms-text-dark);
 
-    background: #e2e8f0;
     border: 1.5px solid #cbd5e1;
-    border-radius: 50%;
+
+    transition: background 0.2s ease;
+}
+
+.admin-kelas-page .lms-topbar-avatar:hover {
+    background: #cbd5e1;
+}
+
+.admin-kelas-page .lms-topbar-avatar svg {
+    width: 22px;
+    height: 22px;
 }
 
 /* ==========================================================================
-   5. AREA KONTEN
+   8. AREA KONTEN
    ========================================================================== */
 
 .admin-kelas-page .lms-body-area {
@@ -403,7 +473,7 @@ GUNA FILE   : Styling mandiri halaman Data Kelas Admin LMS.
 }
 
 /* ==========================================================================
-   6. KARTU DAN FORM
+   9. KARTU DAN FORM
    ========================================================================== */
 
 .admin-kelas-page .lms-card,
@@ -516,7 +586,6 @@ GUNA FILE   : Styling mandiri halaman Data Kelas Admin LMS.
 
 .admin-kelas-page .form-field label {
     display: block;
-
     margin-bottom: 6px;
 
     color: #334155;
@@ -540,9 +609,7 @@ GUNA FILE   : Styling mandiri halaman Data Kelas Admin LMS.
 
     font-size: 0.92rem;
 
-    transition:
-        border-color 0.15s ease,
-        box-shadow 0.15s ease;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 .admin-kelas-page .form-field input:focus,
@@ -590,11 +657,8 @@ GUNA FILE   : Styling mandiri halaman Data Kelas Admin LMS.
 
     cursor: pointer;
 
-    transition:
-        color 0.15s ease,
-        background 0.15s ease,
-        border-color 0.15s ease,
-        transform 0.15s ease;
+    transition: color 0.15s ease, background 0.15s ease,
+        border-color 0.15s ease, transform 0.15s ease;
 }
 
 .admin-kelas-page .btn-lms-simpan {
@@ -621,7 +685,7 @@ GUNA FILE   : Styling mandiri halaman Data Kelas Admin LMS.
 }
 
 /* ==========================================================================
-   7. TABEL DATA KELAS
+   10. TABEL DATA KELAS
    ========================================================================== */
 
 .admin-kelas-page .lms-table-wrapper {
@@ -682,12 +746,11 @@ GUNA FILE   : Styling mandiri halaman Data Kelas Admin LMS.
 
 .admin-kelas-page .lms-table .table-empty {
     padding: 2rem 1rem;
-
     color: var(--lms-text-muted);
     text-align: center;
 }
 
-/* Tautan dan tombol aksi yang dibuat oleh JavaScript */
+/* Tautan dan tombol aksi */
 
 .admin-kelas-page .lms-table tbody td a,
 .admin-kelas-page .lms-table tbody td button {
@@ -720,7 +783,7 @@ GUNA FILE   : Styling mandiri halaman Data Kelas Admin LMS.
 }
 
 /* ==========================================================================
-   8. PANEL ATUR TAHUN AJARAN
+   11. PANEL ATUR TAHUN AJARAN
    ========================================================================== */
 
 .admin-kelas-page .lms-selected-class {
@@ -747,7 +810,7 @@ GUNA FILE   : Styling mandiri halaman Data Kelas Admin LMS.
 }
 
 /* ==========================================================================
-   9. PESAN SUKSES DAN ERROR
+   12. PESAN SUKSES DAN ERROR
    ========================================================================== */
 
 .admin-kelas-page .message {
@@ -764,12 +827,6 @@ GUNA FILE   : Styling mandiri halaman Data Kelas Admin LMS.
     display: none;
 }
 
-/*
-   Warna pesan dapat disesuaikan dengan class yang ditambahkan
-   oleh JavaScript, misalnya .success, .error, .alert-success,
-   atau .alert-danger.
-*/
-
 .admin-kelas-page .message.success,
 .admin-kelas-page .message.alert-success {
     color: #166534;
@@ -785,7 +842,7 @@ GUNA FILE   : Styling mandiri halaman Data Kelas Admin LMS.
 }
 
 /* ==========================================================================
-   10. MODAL LOGOUT
+   13. MODAL LOGOUT
    ========================================================================== */
 
 .admin-kelas-page .lms-modal-backdrop {
@@ -805,9 +862,7 @@ GUNA FILE   : Styling mandiri halaman Data Kelas Admin LMS.
     opacity: 0;
     visibility: hidden;
 
-    transition:
-        opacity 0.2s ease,
-        visibility 0.2s ease;
+    transition: opacity 0.2s ease, visibility 0.2s ease;
 }
 
 .admin-kelas-page .lms-modal-backdrop.show {
@@ -906,55 +961,64 @@ GUNA FILE   : Styling mandiri halaman Data Kelas Admin LMS.
 }
 
 /* ==========================================================================
-   11. OVERLAY SIDEBAR MOBILE
+   14. SIDEBAR DESKTOP COLLAPSED
    ========================================================================== */
 
-.admin-kelas-page .lms-sidebar-overlay {
-    position: fixed;
-    inset: 0;
-    z-index: 1030;
+@media (min-width: 768px) {
 
-    background: rgba(15, 23, 42, 0.45);
-
-    opacity: 0;
-    visibility: hidden;
-
-    transition:
-        opacity 0.3s ease,
-        visibility 0.3s ease;
-}
-
-.admin-kelas-page .lms-sidebar-overlay.show {
-    opacity: 1;
-    visibility: visible;
-}
-
-/* ==========================================================================
-   12. RESPONSIVE TABLET DAN MOBILE
-   ========================================================================== */
-
-@media (max-width: 991.98px) {
-
-    .admin-kelas-page .lms-sidebar {
-        position: fixed;
-        top: 0;
-        bottom: 0;
-        left: 0;
-
-        height: 100vh;
-
-        transform: translateX(-100%);
+    .admin-kelas-page.sidebar-collapsed .lms-sidebar {
+        width: 82px;
+        min-width: 82px;
     }
 
-    .admin-kelas-page .lms-sidebar.open {
-        transform: translateX(0);
+    .admin-kelas-page.sidebar-collapsed .lms-sidebar-inner {
+        padding-left: 12px;
+        padding-right: 12px;
     }
 
-    .admin-kelas-page .lms-menu-toggle {
-        display: inline-flex;
+    .admin-kelas-page.sidebar-collapsed .lms-sidebar-user {
+        justify-content: center;
+        padding: 10px 0;
+    }
+
+    .admin-kelas-page.sidebar-collapsed .lms-sidebar-userinfo {
+        display: none;
+    }
+
+    .admin-kelas-page.sidebar-collapsed .lms-sidebar-section-title {
+        display: none;
+    }
+
+    .admin-kelas-page.sidebar-collapsed .lms-sidebar-link {
+        justify-content: center;
+        padding: 12px 8px;
+    }
+
+    .admin-kelas-page.sidebar-collapsed .lms-sidebar-link > span:last-child {
+        display: none;
+    }
+
+    .admin-kelas-page.sidebar-collapsed .lms-sidebar-icon {
+        display: flex;
         align-items: center;
         justify-content: center;
     }
+
+    .admin-kelas-page.sidebar-collapsed .lms-logout-btn {
+        justify-content: center;
+        padding: 12px 8px;
+    }
+
+    .admin-kelas-page.sidebar-collapsed .lms-logout-btn span {
+        display: none;
+    }
+}
+
+/* ==========================================================================
+   15. RESPONSIVE TABLET DAN MOBILE
+   ========================================================================== */
+
+@media (max-width: 991.98px) {
 
     .admin-kelas-page .lms-topbar {
         padding: 0 1.25rem;
@@ -970,6 +1034,129 @@ GUNA FILE   : Styling mandiri halaman Data Kelas Admin LMS.
 }
 
 @media (max-width: 767.98px) {
+
+    /* Sidebar off-canvas */
+
+    .admin-kelas-page .lms-sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+
+        width: 260px;
+        min-width: 260px;
+
+        height: 100vh;
+        height: 100dvh;
+
+        overflow-x: hidden;
+        overflow-y: auto;
+
+        transform: translateX(-100%);
+        z-index: 1050;
+    }
+
+    .admin-kelas-page.sidebar-open .lms-sidebar {
+        transform: translateX(0);
+    }
+
+    /* Backdrop */
+
+    .admin-kelas-page .lms-sidebar-backdrop {
+        display: block;
+
+        position: fixed;
+        inset: 0;
+
+        width: 100%;
+        height: 100%;
+
+        background: rgba(15, 23, 42, 0.55);
+
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+
+        z-index: 1040;
+        cursor: pointer;
+
+        transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+
+    .admin-kelas-page.sidebar-open .lms-sidebar-backdrop {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+    }
+
+    .admin-kelas-page.sidebar-open {
+        overflow: hidden;
+    }
+
+    .admin-kelas-page .lms-main-content {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .admin-kelas-page .lms-sidebar-inner {
+        min-height: 100%;
+        padding: 1.5rem 1.15rem;
+    }
+
+    .admin-kelas-page .lms-sidebar-user {
+        margin-bottom: 1.8rem;
+    }
+
+    .admin-kelas-page .lms-sidebar-userinfo {
+        display: block;
+    }
+
+    .admin-kelas-page .lms-sidebar-section-title {
+        display: block;
+        margin-bottom: 12px;
+    }
+
+    .admin-kelas-page .lms-sidebar-nav {
+        display: flex;
+        flex-direction: column;
+        flex-wrap: nowrap;
+        gap: 6px;
+    }
+
+    .admin-kelas-page .lms-sidebar-nav li {
+        flex: initial;
+    }
+
+    .admin-kelas-page .lms-sidebar-link {
+        width: 100%;
+        justify-content: flex-start;
+        padding: 11px 14px;
+        font-size: 0.92rem;
+    }
+
+    .admin-kelas-page .lms-sidebar-link > span:last-child {
+        display: inline;
+    }
+
+    .admin-kelas-page .lms-sidebar-footer {
+        margin-top: auto;
+        padding-top: 1rem;
+    }
+
+    .admin-kelas-page .lms-logout-btn {
+        width: 100%;
+        justify-content: flex-start;
+    }
+
+    .admin-kelas-page .lms-logout-btn span {
+        display: inline;
+    }
+
+    /* Topbar dan konten */
+
+    .admin-kelas-page .lms-topbar {
+        min-height: 58px;
+        padding: 0 1rem;
+    }
 
     .admin-kelas-page .lms-body-area {
         padding: 1.25rem 1rem;
@@ -1005,6 +1192,15 @@ GUNA FILE   : Styling mandiri halaman Data Kelas Admin LMS.
 
     .admin-kelas-page .lms-topbar {
         padding: 0 0.85rem;
+    }
+
+    .admin-kelas-page .lms-topbar-left {
+        gap: 10px;
+    }
+
+    .admin-kelas-page .lms-sidebar-toggle {
+        width: 38px;
+        height: 38px;
     }
 
     .admin-kelas-page .lms-topbar-meta {

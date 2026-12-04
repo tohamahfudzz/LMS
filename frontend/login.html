@@ -184,50 +184,73 @@ GUNA FILE   : Halaman login LMS dengan desain PELITA / EduSiswa.
                                     autocomplete="username"
                                     required
                                     maxlength="20"
-                                    placeholder="Contoh: 7777">
+                                    placeholder="masukkan kode akun">
                             </div>
                         </div>
 
                         <!-- Password -->
-                        <div class="mb-3">
-                            <div class="d-flex justify-content-between align-items-center mb-1">
-                                <label for="password" class="auth-label m-0">
-                                    Password
-                                </label>
 
-                                <a href="lupa-password.html"
-                                    class="auth-link small">
-                                    Lupa password?
-                                </a>
-                            </div>
+<div class="mb-3">
+    <div class="d-flex justify-content-between align-items-center mb-1">
+        <label for="password" class="auth-label m-0">
+            Password
+        </label>
 
-                            <div class="auth-input-group">
-                                <span class="auth-input-icon">
-                                    <svg width="20" height="20"
-                                        viewBox="0 0 24 24"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        stroke-width="2"
-                                        stroke-linecap="round"
-                                        stroke-linejoin="round">
-                                        <rect width="18" height="11"
-                                            x="3" y="11" rx="2" ry="2"/>
-                                        <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
-                                    </svg>
-                                </span>
+        <a href="lupa-password.html" class="auth-link small">
+            Lupa password?
+        </a>
+    </div>
 
-                                <input
-                                    type="password"
-                                    id="password"
-                                    name="password"
-                                    class="auth-input-control"
-                                    autocomplete="current-password"
-                                    required
-                                    minlength="4"
-                                    maxlength="100"
-                                    placeholder="Masukkan password">
-                            </div>
-                        </div>
+    <div class="auth-input-group">
+        <span class="auth-input-icon">
+            <svg width="20" height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round">
+                <rect width="18" height="11"
+                    x="3" y="11" rx="2" ry="2"/>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+            </svg>
+        </span>
+
+        <input
+            type="password"
+            id="password"
+            name="password"
+            class="auth-input-control"
+            autocomplete="current-password"
+            required
+            minlength="4"
+            maxlength="100"
+            placeholder="Masukkan password">
+
+        <button
+            type="button"
+            class="auth-password-toggle"
+            id="togglePassword"
+            aria-label="Tampilkan password"
+            aria-pressed="false">
+
+            <!-- Ikon mata -->
+            <svg id="eyeIcon"
+                width="20" height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/>
+                <circle cx="12" cy="12" r="3"/>
+            </svg>
+
+        </button>
+    </div>
+</div>
+
 
                         <!-- Tombol login -->
                         <button
@@ -259,6 +282,7 @@ GUNA FILE   : Halaman login LMS dengan desain PELITA / EduSiswa.
     <!-- Script fungsionalitas login: urutan dipertahankan -->
     <script src="assets/js/api.js"></script>
     <script src="assets/js/auth.js"></script>
+    <script src="assets/js_style/password-toggle.js"></script>
 
 </body>
 </html>

@@ -41,22 +41,22 @@ GUNA FILE   : Logika bersama halaman admin:
     }
 
     // ---------- Helper UI ----------
-    function showMessage(elementId, text, type) {
-        const el = document.getElementById(elementId);
-        if (!el) return;
 
-        el.hidden = false;
-        el.textContent = text;
-        el.dataset.type = type || "error";
-    }
+// ---------- Helper UI ----------
+function showMessage(elementId, text, type) {
+    const messageType = type || "error";
 
-    function hideMessage(elementId) {
-        const el = document.getElementById(elementId);
-        if (!el) return;
+    const prefix = messageType === "success"
+        ? "BERHASIL"
+        : "PERINGATAN";
 
-        el.hidden = true;
-        el.textContent = "";
-    }
+    alert(prefix + "\n\n" + text);
+}
+
+function hideMessage(elementId) {
+    // Tidak diperlukan karena pesan menggunakan alert().
+}
+
 
     function setButtonLoading(button, isLoading, labelIdle) {
         if (!button) return;

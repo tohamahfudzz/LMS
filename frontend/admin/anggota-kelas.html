@@ -311,6 +311,56 @@ GUNA FILE   : Halaman admin untuk memasukkan pengajar dan siswa ke kelas.
 
                 </div>
 
+
+                <!-- DAFTAR ANGGOTA KELAS -->
+                <section class="anggota-card mt-4">
+                    <div class="anggota-card-heading">
+                        <div class="anggota-heading-icon anggota-icon-blue">
+                            <svg width="22" height="22" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                                <circle cx="9" cy="7" r="4"/>
+                                <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                            </svg>
+                        </div>
+
+                        <div>
+                            <h2>Daftar Anggota Kelas</h2>
+                            <p id="anggotaSummary">Pilih kelas untuk melihat anggotanya.</p>
+                        </div>
+                    </div>
+
+                    <div id="anggotaListMessage"
+                        class="message anggota-message"
+                        role="alert" aria-live="polite" hidden>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead>
+                                <tr>
+                                    <th>No</th>
+                                    <th>Nama</th>
+                                    <th>Kode</th>
+                                    <th>Peran</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="anggotaTableBody">
+                                <tr>
+                                    <td colspan="5">Pilih kelas terlebih dahulu.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+
+
+
+
             </main>
         </div>
     </div>
@@ -319,6 +369,7 @@ GUNA FILE   : Halaman admin untuk memasukkan pengajar dan siswa ke kelas.
     <script src="../assets/js/api.js"></script>
     <script src="../assets/js/auth.js"></script>
     <script src="../assets/js/admin.js"></script>
+        <script src="../assets/js/admin-anggota-kelas.js"></script>
 
 </body>
 </html>
