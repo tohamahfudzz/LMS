@@ -137,6 +137,10 @@ function hideMessage(elementId) {
                     ' data-id="' + Number(item.id_kelas) + '"' +
                     ' data-tahun="' + (item.id_tahun_ajaran ? Number(item.id_tahun_ajaran) : "") + '"' +
                     ' data-semester="' + escapeHtml(item.semester || "") + '">Atur Tahun Ajaran</button>' +
+                                        ' | <button type="button" class="btn btn-sm btn-danger btn-hapus-kelas"' +
+                    ' data-id="' + Number(item.id_kelas) + '">Hapus</button>' +
+
+
                     "</td>" +
                     "</tr>"
                 );

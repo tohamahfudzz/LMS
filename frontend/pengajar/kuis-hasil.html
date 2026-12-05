@@ -1,13 +1,12 @@
+
 <!--
 ================================================================================
 LOKASI FILE : frontend/pengajar/kuis-hasil.html
-GUNA FILE   : Daftar siswa yang mengerjakan satu kuis, lengkap dengan status dan nilainya.
-              Halaman sendiri. Dibuka dari tombol "Lihat Hasil Kuis" di kuis-soal.html:
-                  kuis-hasil.html?id_kuis=1&id_kelas=2
-              Nama siswa yang sudah mengumpulkan jawaban menjadi tautan ke kuis-jawaban.html
-              (melihat jawaban dan menilai soal isian). id_kelas hanya diteruskan agar tombol
-              kembali tetap mengarah ke kelas asalnya.
-              Logika: assets/js/pengajar-kuis-hasil-list.js
+GUNA FILE   : Menampilkan hasil pengerjaan kuis siswa.
+              - Ringkasan hasil kuis.
+              - Daftar siswa dan status pengerjaan.
+              - Nilai siswa.
+              - Navigasi menuju halaman penilaian jawaban.
 ================================================================================
 -->
 <!DOCTYPE html>
@@ -16,52 +15,184 @@ GUNA FILE   : Daftar siswa yang mengerjakan satu kuis, lengkap dengan status dan
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex, nofollow">
+
     <title>Hasil Kuis - Pengajar LMS</title>
+
+    <!-- Bootstrap 5 CSS Lokal -->
+    <link rel="stylesheet" href="../assets/bootstrap/css/bootstrap.min.css">
+
+    <!-- CSS Khusus Halaman -->
+    <link rel="stylesheet" href="../assets/css/pengajar-kuis-hasil.css">
 </head>
-<body>
 
-    <header>
-        <h1>Hasil Kuis</h1>
-        <p id="welcomeText">Memuat...</p>
-        <button type="button" id="logoutButton">Keluar</button>
-    </header>
+<body class="kuis-hasil-page">
 
-    <nav>
-        <a href="dashboard.html" id="backToSoalLink">Kembali ke kelola soal</a>
-    </nav>
+    <div class="page-wrapper">
 
-    <main>
-        <section>
-            <h2 id="kuisJudul">Memuat...</h2>
-            <p id="hasilSummary">-</p>
+        <!-- HEADER -->
+        <header class="page-header">
+            <div class="container-fluid">
+                <div class="header-content">
 
-            <div id="hasilListMessage" role="alert" aria-live="polite" hidden
-                 style="margin: 8px 0; padding: 10px; border: 1px solid #ccc;"></div>
+                    <div class="header-title">
+                        <span class="header-eyebrow">
+                            PENGELOLAAN PEMBELAJARAN
+                        </span>
 
-            <table border="1" cellpadding="6" cellspacing="0">
-                <thead>
-                    <tr>
-                        <th>No</th>
-                        <th>Kode Siswa</th>
-                        <th>Nama</th>
-                        <th>Waktu Mulai</th>
-                        <th>Dikumpulkan</th>
-                        <th>Status</th>
-                        <th>Nilai</th>
-                    </tr>
-                </thead>
-                <tbody id="hasilTableBody">
-                    <tr>
-                        <td colspan="7">Memuat data...</td>
-                    </tr>
-                </tbody>
-            </table>
-        </section>
-    </main>
+                        <h1>Hasil Kuis</h1>
 
+                        <p id="welcomeText">Memuat...</p>
+                    </div>
+
+                    <button type="button"
+                            id="logoutButton"
+                            class="btn btn-logout">
+                        <span class="logout-icon">↪</span>
+                        Keluar
+                    </button>
+
+                </div>
+            </div>
+        </header>
+
+        <!-- NAVIGASI -->
+        <nav class="page-navigation">
+            <div class="container-fluid">
+
+                <div class="navigation-content">
+                    <a href="dashboard.html"
+                       id="backToSoalLink"
+                       class="nav-link-custom">
+                        <span aria-hidden="true">←</span>
+                        Kembali ke Kelola Soal
+                    </a>
+                </div>
+
+            </div>
+        </nav>
+
+        <!-- KONTEN UTAMA -->
+        <main class="container-fluid main-content">
+
+            <div class="row g-4">
+
+                <div class="col-12">
+
+                    <section class="content-card">
+
+                        <!-- JUDUL DAN RINGKASAN -->
+                        <div class="section-heading">
+
+                            <div>
+                                <span class="section-label">
+                                    REKAPITULASI KUIS
+                                </span>
+
+                                <h2 id="kuisJudul">Memuat...</h2>
+
+                                <p>
+                                    Pantau status pengerjaan dan nilai setiap siswa.
+                                </p>
+                            </div>
+
+                            <div class="section-icon">
+                                <span aria-hidden="true">▤</span>
+                            </div>
+
+                        </div>
+
+                        <!-- RINGKASAN -->
+                        <div class="summary-panel">
+
+                            <div class="summary-icon">
+                                <span aria-hidden="true">◷</span>
+                            </div>
+
+                            <div class="summary-content">
+                                <span class="summary-label">
+                                    Ringkasan Hasil Kuis
+                                </span>
+
+                                <p id="hasilSummary">-</p>
+                            </div>
+
+                        </div>
+
+                        <!-- PESAN STATUS -->
+                        <div id="hasilListMessage"
+                             class="alert message-alert"
+                             role="alert"
+                             aria-live="polite"
+                             hidden>
+                        </div>
+
+                        <!-- TABEL HASIL -->
+                        <div class="table-section">
+
+                            <div class="table-heading">
+                                <div>
+                                    <h3>Daftar Hasil Siswa</h3>
+                                    <p>
+                                        Klik nama siswa yang sudah mengumpulkan
+                                        untuk melihat dan menilai jawabannya.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="table-responsive">
+
+                                <table class="table table-hover align-middle hasil-table">
+
+                                    <thead>
+                                        <tr>
+                                            <th scope="col">No</th>
+                                            <th scope="col">Kode Siswa</th>
+                                            <th scope="col">Nama Siswa</th>
+                                            <th scope="col">Waktu Mulai</th>
+                                            <th scope="col">Dikumpulkan</th>
+                                            <th scope="col">Status</th>
+                                            <th scope="col">Nilai</th>
+                                        </tr>
+                                    </thead>
+
+                                    <tbody id="hasilTableBody">
+
+                                        <tr>
+                                            <td colspan="7" class="empty-table">
+                                                Memuat data...
+                                            </td>
+                                        </tr>
+
+                                    </tbody>
+
+                                </table>
+
+                            </div>
+
+                        </div>
+
+                    </section>
+
+                </div>
+
+            </div>
+
+            <!-- FOOTER -->
+            <footer class="page-footer">
+                <p>
+                    Learning Management System &copy; 2026
+                </p>
+            </footer>
+
+        </main>
+
+    </div>
+
+    <!-- JAVASCRIPT ASLI -->
     <script src="../assets/js/api.js"></script>
     <script src="../assets/js/auth.js"></script>
     <script src="../assets/js/pengajar-common.js"></script>
     <script src="../assets/js/pengajar-kuis-hasil-list.js"></script>
+
 </body>
 </html>

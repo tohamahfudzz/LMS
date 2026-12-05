@@ -1241,3 +1241,31 @@ GUNA FILE   : Styling halaman Data Kelas Admin LMS.
         padding: 1.5rem;
     }
 }
+
+
+/*
+tombol hapus kelas*/
+
+/* Warna merah standar tombol */
+.btn.btn-danger.btn-hapus-kelas {
+    background-color: #dc3545 !important;
+    border-color: #dc3545 !important;
+    color: #ffffff !important;
+    transition: all 0.2s ease-in-out;
+}
+
+/* Warna merah menyala (cerah & glowing) saat kursor di atasnya */
+.btn.btn-danger.btn-hapus-kelas:hover,
+.btn.btn-danger.btn-hapus-kelas:focus {
+    background-color: #ff1e38 !important;
+    border-color: #ff1e38 !important;
+    color: #ffffff !important;
+    box-shadow: 0 0 12px rgba(255, 30, 56, 0.75) !important;
+}
+
+/* Warna saat tombol diklik */
+.btn.btn-danger.btn-hapus-kelas:active {
+    background-color: #e0142c !important;
+    border-color: #e0142c !important;
+    box-shadow: 0 0 6px rgba(255, 30, 56, 0.6) !important;
+}

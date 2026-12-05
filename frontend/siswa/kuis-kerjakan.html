@@ -1,11 +1,11 @@
+
 <!--
 ================================================================================
 LOKASI FILE : frontend/siswa/kuis-kerjakan.html
-GUNA FILE   : Halaman mengerjakan kuis (soal + timer + kumpulkan). Halaman sendiri.
-              Dibuka dari tab Kuis di kelas-detail.html:
-                  kuis-kerjakan.html?id_kuis=1&id_kelas=2
-              id_kelas hanya dipakai agar tombol kembali mengarah ke tab Kuis kelas
-              asalnya (diatur oleh assets/js/siswa-kuis-nav.js).
+GUNA FILE   : Halaman pengerjaan kuis siswa.
+              - Menampilkan soal dan pilihan jawaban.
+              - Menampilkan timer pengerjaan.
+              - Mengumpulkan jawaban siswa.
 ================================================================================
 -->
 <!DOCTYPE html>
@@ -14,42 +14,159 @@ GUNA FILE   : Halaman mengerjakan kuis (soal + timer + kumpulkan). Halaman sendi
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex, nofollow">
+
     <title>Kerjakan Kuis - Siswa LMS</title>
+
+    <!-- Bootstrap 5 CSS Lokal -->
+    <link rel="stylesheet" href="../assets/bootstrap/css/bootstrap.min.css">
+
+    <!-- CSS Khusus Halaman -->
+    <link rel="stylesheet" href="../assets/css/siswa-kuis-kerjakan.css">
 </head>
-<body>
 
-    <header>
-        <h1 id="kuisJudul">Kerjakan Kuis</h1>
-        <p id="welcomeText">Memuat...</p>
-        <p id="kuisTimer">Sisa waktu: -</p>
-        <button type="button" id="logoutButton">Keluar</button>
-    </header>
+<body class="kuis-kerjakan-page">
 
-    <nav>
-        <a href="kelas.html" id="backToKelasLink">Kembali ke daftar kelas</a>
-    </nav>
+    <div class="page-wrapper">
 
-    <main>
-        <div id="kuisMessage" role="alert" aria-live="polite" hidden
-             style="margin: 8px 0; padding: 10px; border: 1px solid #ccc;"></div>
+        <!-- HEADER -->
+        <header class="page-header">
+            <div class="container-fluid">
 
-        <form id="kuisForm" novalidate>
-            <div id="soalContainer">
-                <p>Memuat soal...</p>
+                <div class="header-content">
+
+                    <div class="header-title">
+                        <span class="header-eyebrow">
+                            RUANG PENGERJAAN KUIS
+                        </span>
+
+                        <h1 id="kuisJudul">Kerjakan Kuis</h1>
+
+                        <p id="welcomeText">Memuat...</p>
+                    </div>
+
+                    <!-- TIMER -->
+                    <div class="timer-card">
+                        <div class="timer-icon">
+                            <span aria-hidden="true">◷</span>
+                        </div>
+
+                        <div class="timer-content">
+                            <span class="timer-label">Sisa Waktu</span>
+                            <p id="kuisTimer">Sisa waktu: -</p>
+                        </div>
+                    </div>
+
+                    <button type="button"
+                            id="logoutButton"
+                            class="btn btn-logout">
+                        <span aria-hidden="true">↪</span>
+                        Keluar
+                    </button>
+
+                </div>
+
             </div>
-            <br>
-            <button type="submit" id="submitKuisButton">Kumpulkan Jawaban</button>
-        </form>
-    </main>
+        </header>
 
-    <!-- id_percobaan disimpan di sini setelah mulai/lanjut -->
+        <!-- NAVIGASI -->
+        <nav class="page-navigation">
+            <div class="container-fluid">
+
+                <a href="kelas.html"
+                   id="backToKelasLink"
+                   class="nav-link-custom">
+                    <span aria-hidden="true">←</span>
+                    Kembali ke Kelas
+                </a>
+
+            </div>
+        </nav>
+
+        <!-- KONTEN UTAMA -->
+        <main class="container-fluid main-content">
+
+            <!-- PETUNJUK -->
+            <section class="instruction-card">
+                <div class="instruction-icon">
+                    <span aria-hidden="true">ⓘ</span>
+                </div>
+
+                <div>
+                    <h2>Petunjuk Pengerjaan</h2>
+                    <p>
+                        Bacalah setiap pertanyaan dengan teliti dan pilih
+                        atau tuliskan jawaban sesuai instruksi.
+                        Pastikan semua jawaban sudah benar sebelum dikumpulkan.
+                    </p>
+                </div>
+            </section>
+
+            <!-- PESAN STATUS -->
+            <div id="kuisMessage"
+                 class="alert message-alert"
+                 role="alert"
+                 aria-live="polite"
+                 hidden>
+            </div>
+
+            <!-- FORM KUIS -->
+            <form id="kuisForm" novalidate>
+
+                <!-- SOAL DIMUAT OLEH JAVASCRIPT -->
+                <div id="soalContainer" class="soal-container">
+
+                    <div class="content-card loading-card">
+                        <div class="loading-indicator">
+                            Memuat soal...
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- TOMBOL KUMPULKAN -->
+                <section class="submit-card">
+
+                    <div class="submit-information">
+                        <span class="submit-icon" aria-hidden="true">✓</span>
+
+                        <div>
+                            <h2>Sudah selesai mengerjakan?</h2>
+                            <p>
+                                Periksa kembali jawaban sebelum mengumpulkan kuis.
+                            </p>
+                        </div>
+                    </div>
+
+                    <button type="submit"
+                            id="submitKuisButton"
+                            class="btn btn-submit">
+                        <span aria-hidden="true">✓</span>
+                        Kumpulkan Jawaban
+                    </button>
+
+                </section>
+
+            </form>
+
+            <!-- FOOTER -->
+            <footer class="page-footer">
+                <p>Learning Management System &copy; 2026</p>
+            </footer>
+
+        </main>
+
+    </div>
+
+    <!-- ID PERCOBAAN -->
     <input type="hidden" id="idPercobaan" value="">
 
+    <!-- JAVASCRIPT ASLI: URUTAN DIPERTAHANKAN -->
     <script src="../assets/js/api.js"></script>
     <script src="../assets/js/auth.js"></script>
     <script src="../assets/js/siswa-common.js"></script>
     <script src="../assets/js/siswa-kuis-mulai.js"></script>
     <script src="../assets/js/siswa-kuis-submit.js"></script>
     <script src="../assets/js/siswa-kuis-nav.js"></script>
+
 </body>
 </html>

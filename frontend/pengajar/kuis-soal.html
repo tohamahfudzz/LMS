@@ -1,11 +1,9 @@
+
 <!--
 ================================================================================
 LOKASI FILE : frontend/pengajar/kuis-soal.html
-GUNA FILE   : Kelola soal satu kuis (list + tambah + hapus). Halaman sendiri.
-              Dibuka dari tab Kuis di kelas-detail.html:
-                  kuis-soal.html?id_kuis=1&id_kelas=2
-              id_kelas hanya dipakai agar tombol kembali mengarah ke kelas asalnya
-              (diatur oleh assets/js/pengajar-kuis-soal-nav.js).
+GUNA FILE   : Mengelola soal kuis (tambah, lihat, hapus).
+              Styling menggunakan Bootstrap 5 dan CSS khusus LMS.
 ================================================================================
 -->
 <!DOCTYPE html>
@@ -14,112 +12,285 @@ GUNA FILE   : Kelola soal satu kuis (list + tambah + hapus). Halaman sendiri.
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex, nofollow">
+
     <title>Soal Kuis - Pengajar LMS</title>
+
+    <!-- Bootstrap 5 CSS Lokal -->
+    <link rel="stylesheet" href="../assets/bootstrap/css/bootstrap.min.css">
+
+    <!-- CSS Khusus Halaman -->
+    <link rel="stylesheet" href="../assets/css/pengajar-kuis-soal.css">
 </head>
-<body>
 
-    <header>
-        <h1>Kelola Soal Kuis</h1>
-        <p id="welcomeText">Memuat...</p>
-              <button type="button" id="logoutButton">Keluar</button>
-    </header>
+<body class="kuis-soal-page">
 
-    <nav>
-        <a href="dashboard.html" id="backToKelasLink">Kembali ke dashboard</a>
-         <a href="kuis-hasil.html" id="hasilKuisLink">Lihat Hasil Kuis</a>
-    </nav>
+    <div class="page-wrapper">
 
+        <!-- HEADER -->
+        <header class="page-header">
+            <div class="container-fluid">
+                <div class="header-content">
+                    <div class="header-title">
+                        <span class="header-eyebrow">PENGELOLAAN PEMBELAJARAN</span>
+                        <h1>Kelola Soal Kuis</h1>
+                        <p id="welcomeText">Memuat...</p>
+                    </div>
 
-    <main>
-        <section>
-            <h2>Tambah Soal</h2>
-            <div id="createSoalMessage" role="alert" aria-live="polite" hidden
-                 style="margin: 8px 0; padding: 10px; border: 1px solid #ccc;"></div>
-
-            <form id="createSoalForm" novalidate>
-                <div>
-                    <label for="tipeSoal">Tipe soal</label><br>
-                    <select id="tipeSoal" required>
-                        <option value="pilihan_ganda">Pilihan ganda</option>
-                        <option value="isian">Isian</option>
-                    </select>
+                    <button type="button" id="logoutButton"
+                            class="btn btn-logout">
+                        <span class="logout-icon">↪</span>
+                        Keluar
+                    </button>
                 </div>
-                <br>
-                <div>
-                    <label for="teksSoal">Teks soal</label><br>
-                    <textarea id="teksSoal" required rows="3" maxlength="5000"></textarea>
+            </div>
+        </header>
+
+        <!-- NAVIGASI -->
+        <nav class="page-navigation">
+            <div class="container-fluid">
+                <div class="navigation-content">
+                    <a href="dashboard.html" id="backToKelasLink"
+                       class="nav-link-custom nav-link-primary">
+                        <span aria-hidden="true">←</span>
+                        
+                        Kembali ke Kelas
+                    </a>
+
+                    <a href="kuis-hasil.html" id="hasilKuisLink"
+                       class="nav-link-custom nav-link-primary">
+                        Lihat Hasil Kuis
+                        <span aria-hidden="true">→</span>
+                    </a>
                 </div>
-                <br>
-                <div>
-                    <label for="poinSoal">Poin</label><br>
-                    <input type="number" id="poinSoal" min="0.01" step="0.01" value="1">
+            </div>
+        </nav>
+
+        <!-- KONTEN UTAMA -->
+        <main class="container-fluid main-content">
+
+            <div class="row g-4">
+
+                <!-- FORM TAMBAH SOAL -->
+                <div class="col-12">
+                    <section class="content-card">
+
+                        <div class="section-heading">
+                            <div>
+                                <span class="section-label">FORMULIR</span>
+                                <h2>Tambah Soal</h2>
+                                <p>Buat pertanyaan baru untuk kuis ini.</p>
+                            </div>
+
+                            <div class="section-icon">＋</div>
+                        </div>
+
+                        <div id="createSoalMessage"
+                             class="alert message-alert"
+                             role="alert"
+                             aria-live="polite"
+                             hidden>
+                        </div>
+
+                        <form id="createSoalForm" novalidate>
+
+                            <div class="row g-3">
+
+                                <!-- TIPE SOAL -->
+                                <div class="col-12 col-md-6">
+                                    <label for="tipeSoal" class="form-label">
+                                        Tipe Soal
+                                        <span class="required-mark">*</span>
+                                    </label>
+
+                                    <select id="tipeSoal"
+                                            class="form-select"
+                                            required>
+                                        <option value="pilihan_ganda">
+                                            Pilihan ganda
+                                        </option>
+                                        <option value="isian">
+                                            Isian
+                                        </option>
+                                    </select>
+                                </div>
+
+                                <!-- POIN -->
+                                <div class="col-12 col-md-6">
+                                    <label for="poinSoal" class="form-label">
+                                        Poin Soal
+                                        <span class="required-mark">*</span>
+                                    </label>
+
+                                    <input type="number"
+                                           id="poinSoal"
+                                           class="form-control"
+                                           min="0.01"
+                                           step="0.01"
+                                           value="1">
+                                </div>
+
+                                <!-- TEKS SOAL -->
+                                <div class="col-12">
+                                    <label for="teksSoal" class="form-label">
+                                        Teks Soal
+                                        <span class="required-mark">*</span>
+                                    </label>
+
+                                    <textarea id="teksSoal"
+                                              class="form-control"
+                                              rows="4"
+                                              maxlength="5000"
+                                              placeholder="Tuliskan pertanyaan kuis di sini..."
+                                              required></textarea>
+
+                                    <div class="form-text">
+                                        Maksimal 5.000 karakter.
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <!-- PILIHAN GANDA -->
+                            <div id="blokPilihanGanda" class="option-section">
+
+                                <div class="option-heading">
+                                    <h3>Opsi Jawaban</h3>
+                                    <p>Masukkan empat pilihan jawaban dan tentukan kunci jawaban.</p>
+                                </div>
+
+                                <div class="row g-3">
+
+                                    <div class="col-12 col-md-6">
+                                        <label for="pilihanA" class="form-label">
+                                            Pilihan A
+                                        </label>
+                                        <input type="text"
+                                               id="pilihanA"
+                                               class="form-control"
+                                               maxlength="500"
+                                               placeholder="Masukkan pilihan A">
+                                    </div>
+
+                                    <div class="col-12 col-md-6">
+                                        <label for="pilihanB" class="form-label">
+                                            Pilihan B
+                                        </label>
+                                        <input type="text"
+                                               id="pilihanB"
+                                               class="form-control"
+                                               maxlength="500"
+                                               placeholder="Masukkan pilihan B">
+                                    </div>
+
+                                    <div class="col-12 col-md-6">
+                                        <label for="pilihanC" class="form-label">
+                                            Pilihan C
+                                        </label>
+                                        <input type="text"
+                                               id="pilihanC"
+                                               class="form-control"
+                                               maxlength="500"
+                                               placeholder="Masukkan pilihan C">
+                                    </div>
+
+                                    <div class="col-12 col-md-6">
+                                        <label for="pilihanD" class="form-label">
+                                            Pilihan D
+                                        </label>
+                                        <input type="text"
+                                               id="pilihanD"
+                                               class="form-control"
+                                               maxlength="500"
+                                               placeholder="Masukkan pilihan D">
+                                    </div>
+
+                                    <div class="col-12 col-md-6">
+                                        <label for="kunciJawaban" class="form-label">
+                                            Kunci Jawaban
+                                        </label>
+                                        <select id="kunciJawaban" class="form-select">
+                                            <option value="A">A</option>
+                                            <option value="B">B</option>
+                                            <option value="C">C</option>
+                                            <option value="D">D</option>
+                                        </select>
+                                    </div>
+
+                                </div>
+                            </div>
+
+                            <!-- TOMBOL SUBMIT -->
+                            <div class="form-actions">
+                                <button type="submit"
+                                        id="createSoalButton"
+                                        class="btn btn-primary-custom">
+                                    <span aria-hidden="true">＋</span>
+                                    Tambah Soal
+                                </button>
+                            </div>
+
+                        </form>
+                    </section>
                 </div>
-                <br>
 
-                <div id="blokPilihanGanda">
-                    <div>
-                        <label for="pilihanA">Pilihan A</label><br>
-                        <input type="text" id="pilihanA" maxlength="500">
-                    </div>
-                    <br>
-                    <div>
-                        <label for="pilihanB">Pilihan B</label><br>
-                        <input type="text" id="pilihanB" maxlength="500">
-                    </div>
-                    <br>
-                    <div>
-                        <label for="pilihanC">Pilihan C</label><br>
-                        <input type="text" id="pilihanC" maxlength="500">
-                    </div>
-                    <br>
-                    <div>
-                        <label for="pilihanD">Pilihan D</label><br>
-                        <input type="text" id="pilihanD" maxlength="500">
-                    </div>
-                    <br>
-                    <div>
-                        <label for="kunciJawaban">Kunci jawaban</label><br>
-                        <select id="kunciJawaban">
-                            <option value="A">A</option>
-                            <option value="B">B</option>
-                            <option value="C">C</option>
-                            <option value="D">D</option>
-                        </select>
-                    </div>
-                    <br>
+                <!-- DAFTAR SOAL -->
+                <div class="col-12">
+                    <section class="content-card">
+
+                        <div class="section-heading">
+                            <div>
+                                <span class="section-label">DATA KUIS</span>
+                                <h2>Daftar Soal</h2>
+                                <p>Daftar pertanyaan yang telah ditambahkan ke kuis.</p>
+                            </div>
+
+                            <div class="section-icon">☰</div>
+                        </div>
+
+                        <div id="soalListMessage"
+                             class="alert message-alert"
+                             role="alert"
+                             aria-live="polite"
+                             hidden>
+                        </div>
+
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle soal-table">
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Urutan</th>
+                                        <th scope="col">Tipe</th>
+                                        <th scope="col">Soal</th>
+                                        <th scope="col">Poin</th>
+                                        <th scope="col">Kunci</th>
+                                        <th scope="col" class="text-center">Aksi</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody id="soalTableBody">
+                                    <tr>
+                                        <td colspan="6" class="empty-table">
+                                            Memuat data...
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                    </section>
                 </div>
 
-                <button type="submit" id="createSoalButton">Tambah Soal</button>
-            </form>
-        </section>
+            </div>
 
-        <hr>
+            <footer class="page-footer">
+                <p>Learning Management System &copy; 2026</p>
+            </footer>
 
-        <section>
-            <h2>Daftar Soal</h2>
-            <div id="soalListMessage" role="alert" aria-live="polite" hidden
-                 style="margin: 8px 0; padding: 10px; border: 1px solid #ccc;"></div>
+        </main>
 
-            <table border="1" cellpadding="6" cellspacing="0">
-                <thead>
-                    <tr>
-                        <th>Urutan</th>
-                        <th>Tipe</th>
-                        <th>Soal</th>
-                        <th>Poin</th>
-                        <th>Kunci</th>
-                        <th>Aksi</th>
-                    </tr>
-                </thead>
-                <tbody id="soalTableBody">
-                    <tr>
-                        <td colspan="6">Memuat data...</td>
-                    </tr>
-                </tbody>
-            </table>
-        </section>
-    </main>
+    </div>
 
+    <!-- JAVASCRIPT ASLI: URUTAN DIPERTAHANKAN -->
     <script src="../assets/js/api.js"></script>
     <script src="../assets/js/auth.js"></script>
     <script src="../assets/js/pengajar-common.js"></script>
@@ -127,5 +298,6 @@ GUNA FILE   : Kelola soal satu kuis (list + tambah + hapus). Halaman sendiri.
     <script src="../assets/js/pengajar-kuis-soal-create.js"></script>
     <script src="../assets/js/pengajar-kuis-soal-delete.js"></script>
     <script src="../assets/js/pengajar-kuis-soal-nav.js"></script>
+
 </body>
 </html>

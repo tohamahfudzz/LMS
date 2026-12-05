@@ -1,0 +1,523 @@
+
+/*
+================================================================================
+LOKASI FILE : frontend/assets/css/pengajar-kuis-hasil.css
+GUNA FILE   : Styling halaman Hasil Kuis Pengajar.
+              - Header dan navigasi.
+              - Ringkasan hasil kuis.
+              - Tabel hasil pengerjaan siswa.
+              - Status dan tautan siswa.
+              - Responsive desktop, tablet, dan mobile.
+================================================================================
+*/
+
+/* =========================================================
+   1. VARIABEL WARNA LMS
+========================================================= */
+
+:root {
+    --lms-navy: #172554;
+    --lms-navy-light: #1e3a8a;
+    --lms-primary: #2563eb;
+    --lms-primary-hover: #1d4ed8;
+
+    --lms-bg: #f8fafc;
+    --lms-white: #ffffff;
+
+    --lms-text: #1e293b;
+    --lms-muted: #64748b;
+
+    --lms-border: #e2e8f0;
+    --lms-soft-blue: #eff6ff;
+
+    --lms-radius: 12px;
+    --lms-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+}
+
+/* =========================================================
+   2. DASAR HALAMAN
+========================================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+body.kuis-hasil-page {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--lms-bg);
+    color: var(--lms-text);
+    font-family: "Inter", "Segoe UI", Arial, sans-serif;
+    font-size: 14px;
+}
+
+.page-wrapper {
+    min-height: 100vh;
+}
+
+/* =========================================================
+   3. HEADER
+========================================================= */
+
+.page-header {
+    padding: 25px 0;
+    background: var(--lms-navy);
+    color: var(--lms-white);
+}
+
+.header-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.header-eyebrow {
+    display: block;
+    margin-bottom: 7px;
+    color: #bfdbfe;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+}
+
+.header-title h1 {
+    margin: 0;
+    font-size: 25px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.header-title p {
+    margin: 7px 0 0;
+    color: #cbd5e1;
+    font-size: 13px;
+}
+
+.btn-logout {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 9px 16px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.2s ease;
+}
+
+.btn-logout:hover {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: rgba(255, 255, 255, 0.4);
+    color: white;
+}
+
+.logout-icon {
+    font-size: 17px;
+}
+
+/* =========================================================
+   4. NAVIGASI
+========================================================= */
+
+.page-navigation {
+    background: var(--lms-white);
+    border-bottom: 1px solid var(--lms-border);
+}
+
+.navigation-content {
+    min-height: 56px;
+    display: flex;
+    align-items: center;
+}
+
+.nav-link-custom {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--lms-muted);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    transition: color 0.2s ease;
+}
+
+.nav-link-custom:hover {
+    color: var(--lms-primary);
+}
+
+/* =========================================================
+   5. KONTEN UTAMA
+========================================================= */
+
+.main-content {
+    max-width: 1500px;
+    padding: 28px 24px 20px;
+    margin: 0 auto;
+}
+
+.content-card {
+    padding: 25px;
+    background: var(--lms-white);
+    border: 1px solid var(--lms-border);
+    border-radius: var(--lms-radius);
+    box-shadow: var(--lms-shadow);
+}
+
+/* =========================================================
+   6. JUDUL SECTION
+========================================================= */
+
+.section-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 23px;
+}
+
+.section-label {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--lms-primary);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.section-heading h2 {
+    margin: 0;
+    color: var(--lms-navy);
+    font-size: 20px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.section-heading p {
+    margin: 7px 0 0;
+    color: var(--lms-muted);
+    font-size: 13px;
+}
+
+.section-icon {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border-radius: 10px;
+    background: var(--lms-soft-blue);
+    color: var(--lms-primary);
+    font-size: 22px;
+    font-weight: 600;
+}
+
+/* =========================================================
+   7. PANEL RINGKASAN
+========================================================= */
+
+.summary-panel {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+    padding: 17px 19px;
+    border: 1px solid #dbeafe;
+    border-radius: 10px;
+    background: #f8fbff;
+}
+
+.summary-icon {
+    width: 43px;
+    height: 43px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border-radius: 10px;
+    background: #dbeafe;
+    color: var(--lms-primary);
+    font-size: 22px;
+}
+
+.summary-content {
+    min-width: 0;
+}
+
+.summary-label {
+    display: block;
+    margin-bottom: 5px;
+    color: var(--lms-muted);
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.summary-content p {
+    margin: 0;
+    color: var(--lms-navy);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+/* =========================================================
+   8. ALERT / PESAN
+========================================================= */
+
+.message-alert {
+    margin-bottom: 20px;
+    padding: 12px 15px;
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+.message-alert[hidden] {
+    display: none !important;
+}
+
+/* =========================================================
+   9. JUDUL TABEL
+========================================================= */
+
+.table-section {
+    margin-top: 10px;
+}
+
+.table-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 17px;
+}
+
+.table-heading h3 {
+    margin: 0;
+    color: var(--lms-navy);
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.table-heading p {
+    margin: 6px 0 0;
+    color: var(--lms-muted);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* =========================================================
+   10. TABEL HASIL KUIS
+========================================================= */
+
+.hasil-table {
+    width: 100%;
+    margin-bottom: 0;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.hasil-table thead th {
+    padding: 14px 13px;
+    border-bottom: 1px solid var(--lms-border);
+    background: #f8fafc;
+    color: #475569;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.35px;
+    white-space: nowrap;
+}
+
+.hasil-table tbody td {
+    padding: 15px 13px;
+    border-bottom: 1px solid #edf2f7;
+    color: var(--lms-text);
+    font-size: 13px;
+    vertical-align: middle;
+}
+
+.hasil-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.hasil-table tbody tr:hover td {
+    background: #f8fbff;
+}
+
+.hasil-table tbody td:nth-child(3) {
+    min-width: 160px;
+}
+
+.hasil-table tbody td:nth-child(4),
+.hasil-table tbody td:nth-child(5) {
+    min-width: 135px;
+    white-space: nowrap;
+}
+
+.hasil-table tbody td:nth-child(6),
+.hasil-table tbody td:nth-child(7) {
+    white-space: nowrap;
+}
+
+.hasil-table .empty-table {
+    padding: 35px 15px;
+    color: var(--lms-muted);
+    text-align: center;
+}
+
+/* =========================================================
+   11. TAUTAN NAMA SISWA
+   Mendukung link yang dibuat JavaScript secara dinamis.
+========================================================= */
+
+.hasil-table tbody td a {
+    color: var(--lms-primary);
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.hasil-table tbody td a:hover {
+    color: var(--lms-primary-hover);
+    text-decoration: underline;
+}
+
+/* =========================================================
+   12. BADGE STATUS
+   Untuk badge Bootstrap yang mungkin dihasilkan JavaScript.
+========================================================= */
+
+.hasil-table .badge {
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+}
+
+/* =========================================================
+   13. FOOTER
+========================================================= */
+
+.page-footer {
+    padding: 20px 0 5px;
+    text-align: center;
+}
+
+.page-footer p {
+    margin: 0;
+    color: #94a3b8;
+    font-size: 11px;
+}
+
+/* =========================================================
+   14. RESPONSIVE TABLET
+========================================================= */
+
+@media (max-width: 991.98px) {
+    .main-content {
+        padding: 22px 18px;
+    }
+
+    .content-card {
+        padding: 22px;
+    }
+}
+
+/* =========================================================
+   15. RESPONSIVE MOBILE
+========================================================= */
+
+@media (max-width: 575.98px) {
+    .page-header {
+        padding: 20px 0;
+    }
+
+    .header-content {
+        align-items: flex-start;
+    }
+
+    .header-title h1 {
+        font-size: 20px;
+    }
+
+    .header-title p {
+        font-size: 12px;
+    }
+
+    .btn-logout {
+        padding: 8px 10px;
+        font-size: 11px;
+        flex-shrink: 0;
+    }
+
+    .logout-icon {
+        display: none;
+    }
+
+    .navigation-content {
+        min-height: 53px;
+    }
+
+    .nav-link-custom {
+        font-size: 11px;
+    }
+
+    .main-content {
+        padding: 17px 12px;
+    }
+
+    .content-card {
+        padding: 17px 14px;
+        border-radius: 10px;
+    }
+
+    .section-heading h2 {
+        font-size: 18px;
+    }
+
+    .section-heading p {
+        font-size: 12px;
+    }
+
+    .section-icon {
+        width: 36px;
+        height: 36px;
+        font-size: 19px;
+    }
+
+    .summary-panel {
+        align-items: flex-start;
+        gap: 11px;
+        padding: 14px;
+    }
+
+    .summary-icon {
+        width: 36px;
+        height: 36px;
+        font-size: 18px;
+    }
+
+    .summary-content p {
+        font-size: 12px;
+    }
+
+    .table-heading h3 {
+        font-size: 15px;
+    }
+
+    .table-heading p {
+        font-size: 11px;
+    }
+
+    .hasil-table {
+        min-width: 950px;
+    }
+}

@@ -1,0 +1,646 @@
+
+/*
+================================================================================
+LOKASI FILE : frontend/assets/css/siswa-kuis-kerjakan.css
+GUNA FILE   : Styling halaman pengerjaan kuis siswa.
+              - Header dan timer.
+              - Petunjuk pengerjaan.
+              - Card soal dan pilihan jawaban.
+              - Tombol kumpulkan jawaban.
+              - Responsive desktop, tablet, dan mobile.
+================================================================================
+*/
+
+/* =========================================================
+   1. VARIABEL WARNA LMS
+========================================================= */
+
+:root {
+    --lms-navy: #172554;
+    --lms-navy-light: #1e3a8a;
+    --lms-primary: #2563eb;
+    --lms-primary-hover: #1d4ed8;
+
+    --lms-bg: #f8fafc;
+    --lms-white: #ffffff;
+
+    --lms-text: #1e293b;
+    --lms-muted: #64748b;
+
+    --lms-border: #e2e8f0;
+    --lms-soft-blue: #eff6ff;
+
+    --lms-radius: 12px;
+    --lms-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+}
+
+/* =========================================================
+   2. DASAR HALAMAN
+========================================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+body.kuis-kerjakan-page {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--lms-bg);
+    color: var(--lms-text);
+    font-family: "Inter", "Segoe UI", Arial, sans-serif;
+    font-size: 14px;
+}
+
+.page-wrapper {
+    min-height: 100vh;
+}
+
+/* =========================================================
+   3. HEADER
+========================================================= */
+
+.page-header {
+    padding: 23px 0;
+    background: var(--lms-navy);
+    color: var(--lms-white);
+}
+
+.header-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 22px;
+}
+
+.header-title {
+    min-width: 0;
+    flex: 1;
+}
+
+.header-eyebrow {
+    display: block;
+    margin-bottom: 7px;
+    color: #bfdbfe;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+}
+
+.header-title h1 {
+    margin: 0;
+    color: white;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.4px;
+    overflow-wrap: anywhere;
+}
+
+.header-title p {
+    margin: 7px 0 0;
+    color: #cbd5e1;
+    font-size: 13px;
+}
+
+/* =========================================================
+   4. TIMER
+========================================================= */
+
+.timer-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 175px;
+    padding: 12px 16px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.timer-icon {
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border-radius: 9px;
+    background: rgba(255, 255, 255, 0.15);
+    color: white;
+    font-size: 23px;
+}
+
+.timer-content {
+    min-width: 0;
+}
+
+.timer-label {
+    display: block;
+    margin-bottom: 3px;
+    color: #bfdbfe;
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.timer-content p {
+    margin: 0;
+    color: white;
+    font-size: 16px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+/* =========================================================
+   5. TOMBOL LOGOUT
+========================================================= */
+
+.btn-logout {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 9px 14px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    font-size: 12px;
+    font-weight: 600;
+    transition: 0.2s ease;
+    flex-shrink: 0;
+}
+
+.btn-logout:hover {
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    border-color: rgba(255, 255, 255, 0.4);
+}
+
+/* =========================================================
+   6. NAVIGASI
+========================================================= */
+
+.page-navigation {
+    background: white;
+    border-bottom: 1px solid var(--lms-border);
+}
+
+.page-navigation .container-fluid {
+    min-height: 55px;
+    display: flex;
+    align-items: center;
+}
+
+.nav-link-custom {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--lms-muted);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    transition: color 0.2s ease;
+}
+
+.nav-link-custom:hover {
+    color: var(--lms-primary);
+}
+
+/* =========================================================
+   7. KONTEN UTAMA
+========================================================= */
+
+.main-content {
+    max-width: 1100px;
+    padding: 25px 24px 20px;
+    margin: 0 auto;
+}
+
+/* =========================================================
+   8. PETUNJUK PENGERJAAN
+========================================================= */
+
+.instruction-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 22px;
+    padding: 17px 19px;
+    border: 1px solid #dbeafe;
+    border-radius: 10px;
+    background: #eff6ff;
+}
+
+.instruction-icon {
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border-radius: 9px;
+    background: #dbeafe;
+    color: var(--lms-primary);
+    font-size: 21px;
+    font-weight: 700;
+}
+
+.instruction-card h2 {
+    margin: 0 0 5px;
+    color: var(--lms-navy);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.instruction-card p {
+    margin: 0;
+    color: #475569;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+/* =========================================================
+   9. PESAN STATUS
+========================================================= */
+
+.message-alert {
+    margin-bottom: 20px;
+    padding: 13px 16px;
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+.message-alert[hidden] {
+    display: none !important;
+}
+
+/* =========================================================
+   10. CONTAINER SOAL
+========================================================= */
+
+.soal-container {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+/* Card soal umum */
+.soal-container .content-card,
+.soal-container .soal-item,
+.soal-container .soal-card,
+.soal-container .card {
+    padding: 22px;
+    border: 1px solid var(--lms-border);
+    border-radius: var(--lms-radius);
+    background: white;
+    box-shadow: var(--lms-shadow);
+}
+
+/* Judul dan teks soal */
+.soal-container h2,
+.soal-container h3,
+.soal-container h4 {
+    color: var(--lms-navy);
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+.soal-container p {
+    color: var(--lms-text);
+    line-height: 1.7;
+}
+
+/* =========================================================
+   11. LABEL DAN INPUT JAWABAN
+========================================================= */
+
+.soal-container .form-label {
+    display: block;
+    margin-bottom: 9px;
+    color: var(--lms-text);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.soal-container .form-control,
+.soal-container .form-select {
+    min-height: 43px;
+    padding: 10px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    color: var(--lms-text);
+    font-size: 13px;
+}
+
+.soal-container textarea.form-control {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.soal-container .form-control:focus,
+.soal-container .form-select:focus {
+    border-color: var(--lms-primary);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+/* =========================================================
+   12. PILIHAN JAWABAN
+========================================================= */
+
+/* Wrapper pilihan jawaban */
+.soal-container .form-check {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    min-height: auto;
+    margin-bottom: 10px;
+    padding: 12px 14px 12px 38px;
+    border: 1px solid var(--lms-border);
+    border-radius: 9px;
+    background: white;
+    transition: 0.2s ease;
+}
+
+.soal-container .form-check:hover {
+    border-color: #93c5fd;
+    background: #f8fbff;
+}
+
+/* Radio dan checkbox */
+.soal-container .form-check-input {
+    margin-top: 3px;
+    margin-left: -24px;
+    flex-shrink: 0;
+    cursor: pointer;
+}
+
+.soal-container .form-check-input:checked {
+    background-color: var(--lms-primary);
+    border-color: var(--lms-primary);
+}
+
+.soal-container .form-check-input:focus {
+    border-color: var(--lms-primary);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+/* Label pilihan */
+.soal-container .form-check-label {
+    color: var(--lms-text);
+    font-size: 13px;
+    line-height: 1.6;
+    cursor: pointer;
+}
+
+/* =========================================================
+   13. LOADING SOAL
+========================================================= */
+
+.loading-card {
+    padding: 35px 20px;
+    text-align: center;
+}
+
+.loading-indicator {
+    color: var(--lms-muted);
+    font-size: 13px;
+}
+
+/* =========================================================
+   14. TOMBOL KUMPULKAN
+========================================================= */
+
+.submit-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-top: 22px;
+    padding: 20px 22px;
+    border: 1px solid var(--lms-border);
+    border-radius: var(--lms-radius);
+    background: white;
+    box-shadow: var(--lms-shadow);
+}
+
+.submit-information {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.submit-icon {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border-radius: 10px;
+    background: #dcfce7;
+    color: #15803d;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.submit-information h2 {
+    margin: 0 0 5px;
+    color: var(--lms-navy);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.submit-information p {
+    margin: 0;
+    color: var(--lms-muted);
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.btn-submit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 44px;
+    padding: 11px 20px;
+    border: 1px solid var(--lms-primary);
+    border-radius: 8px;
+    background: var(--lms-primary);
+    color: white;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: 0.2s ease;
+}
+
+.btn-submit:hover {
+    border-color: var(--lms-primary-hover);
+    background: var(--lms-primary-hover);
+    color: white;
+}
+
+.btn-submit:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+/* =========================================================
+   15. FOOTER
+========================================================= */
+
+.page-footer {
+    padding: 22px 0 5px;
+    text-align: center;
+}
+
+.page-footer p {
+    margin: 0;
+    color: #94a3b8;
+    font-size: 11px;
+}
+
+/* =========================================================
+   16. RESPONSIVE TABLET
+========================================================= */
+
+@media (max-width: 991.98px) {
+    .header-content {
+        flex-wrap: wrap;
+    }
+
+    .header-title {
+        flex-basis: 100%;
+    }
+
+    .main-content {
+        padding: 22px 18px;
+    }
+}
+
+/* =========================================================
+   17. RESPONSIVE MOBILE
+========================================================= */
+
+@media (max-width: 575.98px) {
+    .page-header {
+        padding: 18px 0;
+    }
+
+    .header-content {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 15px;
+    }
+
+    .header-title {
+        grid-column: 1 / -1;
+    }
+
+    .header-title h1 {
+        font-size: 20px;
+    }
+
+    .header-title p {
+        font-size: 12px;
+    }
+
+    .timer-card {
+        min-width: 0;
+        padding: 9px 11px;
+        gap: 9px;
+    }
+
+    .timer-icon {
+        width: 32px;
+        height: 32px;
+        font-size: 19px;
+    }
+
+    .timer-label {
+        font-size: 9px;
+    }
+
+    .timer-content p {
+        font-size: 14px;
+    }
+
+    .btn-logout {
+        align-self: center;
+        padding: 9px 12px;
+        font-size: 11px;
+    }
+
+    .page-navigation .container-fluid {
+        min-height: 50px;
+    }
+
+    .nav-link-custom {
+        font-size: 11px;
+    }
+
+    .main-content {
+        padding: 16px 12px;
+    }
+
+    .instruction-card {
+        padding: 14px;
+        gap: 10px;
+    }
+
+    .instruction-icon {
+        width: 33px;
+        height: 33px;
+        font-size: 18px;
+    }
+
+    .instruction-card h2 {
+        font-size: 13px;
+    }
+
+    .instruction-card p {
+        font-size: 11px;
+    }
+
+    .soal-container .content-card,
+    .soal-container .soal-item,
+    .soal-container .soal-card,
+    .soal-container .card {
+        padding: 17px 14px;
+    }
+
+    .soal-container h2 {
+        font-size: 17px;
+    }
+
+    .soal-container h3 {
+        font-size: 15px;
+    }
+
+    .soal-container .form-check {
+        padding-top: 11px;
+        padding-bottom: 11px;
+    }
+
+    .submit-card {
+        align-items: stretch;
+        flex-direction: column;
+        padding: 17px 14px;
+        gap: 17px;
+    }
+
+    .submit-information h2 {
+        font-size: 13px;
+    }
+
+    .submit-information p {
+        font-size: 11px;
+    }
+
+    .btn-submit {
+        width: 100%;
+    }
+}

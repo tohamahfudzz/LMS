@@ -1,0 +1,557 @@
+
+/*
+================================================================================
+LOKASI FILE : frontend/assets/css/pengajar-kuis-jawaban.css
+GUNA FILE   : Styling halaman Jawaban Siswa Pengajar.
+              - Header dan navigasi.
+              - Informasi kuis dan nilai.
+              - Tabel jawaban siswa.
+              - Tampilan pesan dan catatan penilaian.
+              - Responsive desktop, tablet, dan mobile.
+================================================================================
+*/
+
+/* =========================================================
+   1. VARIABEL WARNA LMS
+========================================================= */
+
+:root {
+    --lms-navy: #172554;
+    --lms-primary: #2563eb;
+    --lms-primary-hover: #1d4ed8;
+    --lms-background: #f8fafc;
+    --lms-white: #ffffff;
+
+    --lms-text: #1e293b;
+    --lms-muted: #64748b;
+    --lms-border: #e2e8f0;
+
+    --lms-success: #15803d;
+    --lms-success-bg: #dcfce7;
+
+    --lms-danger: #b91c1c;
+    --lms-danger-bg: #fee2e2;
+
+    --lms-warning: #a16207;
+    --lms-warning-bg: #fef3c7;
+
+    --lms-radius: 14px;
+    --lms-shadow: 0 4px 18px rgba(15, 23, 42, 0.05);
+}
+
+/* =========================================================
+   2. RESET DAN DASAR HALAMAN
+========================================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--lms-background);
+    color: var(--lms-text);
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 14px;
+}
+
+.page-wrapper {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.container-fluid {
+    width: 100%;
+    max-width: 1440px;
+    padding-left: 28px;
+    padding-right: 28px;
+}
+
+/* =========================================================
+   3. HEADER
+========================================================= */
+
+.page-header {
+    background: var(--lms-navy);
+    color: var(--lms-white);
+    padding: 25px 0;
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.header-label {
+    display: inline-block;
+    margin-bottom: 7px;
+    color: #bfdbfe;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.page-header h1 {
+    margin: 0;
+    font-size: 25px;
+    font-weight: 700;
+    letter-spacing: -0.4px;
+}
+
+.page-header p {
+    margin: 7px 0 0;
+    color: #cbd5e1;
+    font-size: 13px;
+}
+
+.btn-logout {
+    flex-shrink: 0;
+    padding: 9px 17px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 9px;
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--lms-white);
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.2s ease;
+}
+
+.btn-logout:hover {
+    background: var(--lms-white);
+    color: var(--lms-navy);
+    border-color: var(--lms-white);
+}
+
+/* =========================================================
+   4. NAVIGASI
+========================================================= */
+
+.page-navigation {
+    background: var(--lms-white);
+    border-bottom: 1px solid var(--lms-border);
+    padding: 15px 0;
+}
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--lms-primary);
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: 0.2s ease;
+}
+
+.back-link:hover {
+    color: var(--lms-primary-hover);
+    text-decoration: underline;
+}
+
+/* =========================================================
+   5. KONTEN UTAMA
+========================================================= */
+
+.main-content {
+    flex: 1;
+    padding-top: 28px;
+    padding-bottom: 35px;
+}
+
+.info-card,
+.answer-card {
+    background: var(--lms-white);
+    border: 1px solid var(--lms-border);
+    border-radius: var(--lms-radius);
+    box-shadow: var(--lms-shadow);
+}
+
+.info-card {
+    padding: 24px;
+    margin-bottom: 24px;
+}
+
+.answer-card {
+    padding: 24px;
+}
+
+/* =========================================================
+   6. JUDUL BAGIAN
+========================================================= */
+
+.section-label {
+    display: block;
+    margin-bottom: 7px;
+    color: var(--lms-primary);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+}
+
+.section-heading h2,
+.answer-heading h2 {
+    margin: 0;
+    color: var(--lms-navy);
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.section-description {
+    margin: 7px 0 0;
+    color: var(--lms-muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* =========================================================
+   7. INFORMASI SISWA DAN NILAI
+========================================================= */
+
+.info-details {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(180px, 1fr);
+    gap: 16px;
+    margin-top: 22px;
+}
+
+.info-item {
+    min-width: 0;
+    padding: 16px;
+    border: 1px solid var(--lms-border);
+    border-radius: 10px;
+    background: #f8fafc;
+}
+
+.info-label {
+    display: block;
+    margin-bottom: 7px;
+    color: var(--lms-muted);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.info-item p {
+    margin: 0;
+    color: var(--lms-text);
+    font-size: 14px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.score-info {
+    background: #eff6ff;
+    border-color: #bfdbfe;
+}
+
+.score-info p {
+    color: var(--lms-primary);
+    font-size: 20px;
+    font-weight: 800;
+}
+
+/* =========================================================
+   8. PESAN JAVASCRIPT
+========================================================= */
+
+.jawaban-message {
+    margin-top: 18px;
+    padding: 12px 15px;
+    border: 1px solid var(--lms-border);
+    border-radius: 9px;
+    background: #f8fafc;
+    color: var(--lms-text);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.jawaban-message[hidden] {
+    display: none !important;
+}
+
+/*
+   Jika JavaScript memberikan class status tertentu,
+   pesan tetap mendapatkan tampilan dasar yang rapi.
+*/
+
+.jawaban-message.success,
+.jawaban-message.alert-success {
+    background: var(--lms-success-bg);
+    border-color: #86efac;
+    color: var(--lms-success);
+}
+
+.jawaban-message.error,
+.jawaban-message.alert-danger {
+    background: var(--lms-danger-bg);
+    border-color: #fca5a5;
+    color: var(--lms-danger);
+}
+
+/* =========================================================
+   9. TABEL JAWABAN
+========================================================= */
+
+.answer-heading {
+    margin-bottom: 20px;
+}
+
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--lms-border);
+    border-radius: 10px;
+}
+
+.answer-table {
+    width: 100%;
+    min-width: 1050px;
+    margin: 0;
+    border-collapse: separate;
+    border-spacing: 0;
+    color: var(--lms-text);
+    font-size: 13px;
+}
+
+.answer-table thead th {
+    padding: 14px 12px;
+    background: #f1f5f9;
+    border-bottom: 1px solid var(--lms-border);
+    color: var(--lms-navy);
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    white-space: nowrap;
+}
+
+.answer-table tbody td {
+    padding: 14px 12px;
+    border-bottom: 1px solid var(--lms-border);
+    vertical-align: middle;
+}
+
+.answer-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.answer-table tbody tr:hover {
+    background: #f8fafc;
+}
+
+.answer-table .empty-cell {
+    padding: 30px 15px;
+    color: var(--lms-muted);
+    text-align: center;
+}
+
+/* =========================================================
+   10. KOMPONEN DINAMIS DALAM TABEL
+========================================================= */
+
+/*
+   Styling berikut membantu elemen yang mungkin dibuat
+   oleh pengajar-kuis-jawaban.js.
+
+   Tidak mengubah fungsi maupun event JavaScript.
+*/
+
+.answer-table input,
+.answer-table select,
+.answer-table textarea {
+    max-width: 150px;
+    min-height: 36px;
+    padding: 7px 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    color: var(--lms-text);
+    font-size: 13px;
+}
+
+.answer-table input:focus,
+.answer-table select:focus,
+.answer-table textarea:focus {
+    border-color: var(--lms-primary);
+    outline: 0;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.answer-table button {
+    padding: 7px 12px;
+    border: none;
+    border-radius: 7px;
+    background: var(--lms-primary);
+    color: var(--lms-white);
+    font-size: 12px;
+    font-weight: 600;
+    transition: 0.2s ease;
+}
+
+.answer-table button:hover {
+    background: var(--lms-primary-hover);
+}
+
+.answer-table button:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+}
+
+/* Tombol dengan class Bootstrap tetap bisa digunakan */
+
+.answer-table .btn {
+    padding: 7px 12px;
+    font-size: 12px;
+}
+
+/* Badge status */
+
+.answer-table .badge {
+    display: inline-block;
+    padding: 5px 9px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+/* =========================================================
+   11. CATATAN PENILAIAN
+========================================================= */
+
+.assessment-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    margin-top: 20px;
+    padding: 15px;
+    border: 1px solid #bfdbfe;
+    border-radius: 10px;
+    background: #eff6ff;
+}
+
+.note-icon {
+    flex-shrink: 0;
+    color: var(--lms-primary);
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.assessment-note p {
+    margin: 0;
+    color: #1e40af;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+/* =========================================================
+   12. FOOTER
+========================================================= */
+
+.page-footer {
+    padding: 18px 20px;
+    border-top: 1px solid var(--lms-border);
+    background: var(--lms-white);
+    text-align: center;
+}
+
+.page-footer p {
+    margin: 0;
+    color: var(--lms-muted);
+    font-size: 12px;
+}
+
+/* =========================================================
+   13. RESPONSIVE TABLET
+========================================================= */
+
+@media (max-width: 768px) {
+    .container-fluid {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
+    .page-header {
+        padding: 22px 0;
+    }
+
+    .page-header h1 {
+        font-size: 22px;
+    }
+
+    .main-content {
+        padding-top: 22px;
+    }
+
+    .info-card,
+    .answer-card {
+        padding: 20px;
+    }
+
+    .info-details {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+/* =========================================================
+   14. RESPONSIVE MOBILE
+========================================================= */
+
+@media (max-width: 576px) {
+    .container-fluid {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+
+    .header-content {
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .page-header h1 {
+        font-size: 20px;
+    }
+
+    .page-header p {
+        font-size: 12px;
+    }
+
+    .btn-logout {
+        padding: 8px 11px;
+        font-size: 12px;
+    }
+
+    .info-card,
+    .answer-card {
+        padding: 17px;
+        border-radius: 11px;
+    }
+
+    .section-heading h2,
+    .answer-heading h2 {
+        font-size: 18px;
+    }
+
+    .info-details {
+        grid-template-columns: 1fr;
+        gap: 11px;
+        margin-top: 17px;
+    }
+
+    .info-item {
+        padding: 13px;
+    }
+
+    .score-info p {
+        font-size: 18px;
+    }
+
+    .assessment-note {
+        padding: 12px;
+    }
+
+    .assessment-note p {
+        font-size: 11px;
+    }
+}
