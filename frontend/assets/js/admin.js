@@ -3,10 +3,21 @@
 LOKASI FILE : frontend/assets/js/admin.js
 GUNA FILE   : Logika bersama halaman admin:
               - Proteksi role, logout, tampil nama
+              - Pesan hasil aksi memakai alert() (showMessage), bukan elemen di halaman
               - Buat kelas / pengajar / siswa
-              - Mengirim email pengajar dan siswa ke API
               - Assign pengajar & siswa (dropdown)
-              - Muat daftar ke tabel & select
+              - Muat daftar ke tabel & select:
+                  * tabel kelas    : Atur Anggota, Atur Tahun Ajaran, Hapus (.btn-hapus-kelas)
+                  * tabel pengajar : kolom No, Kode, Nama, Aksi (tombol .btn-hapus-pengguna)
+                  * tabel siswa    : kolom No, Kode, Nama, Aksi (tombol .btn-hapus-pengguna)
+              Fungsi yang dibuka untuk skrip lain di halaman yang sama:
+                window.adminRefreshKelasList()     -> admin-kelas-tahun.js, admin-kelas-hapus.js
+                window.adminRefreshPengajarList()  -> admin-pengguna.js
+                window.adminRefreshSiswaList()     -> admin-pengguna.js
+              Skrip lain yang dipanggil admin.js bila ada:
+                window.adminRefreshAnggota()       -> admin-anggota-kelas.js (dipanggil setelah
+                                                      pengajar/siswa berhasil dimasukkan ke kelas)
+              Tombol Hapus dan pencarian ditangani admin-kelas-hapus.js dan admin-pengguna.js.
 ================================================================================
 */
 
@@ -42,21 +53,21 @@ GUNA FILE   : Logika bersama halaman admin:
 
     // ---------- Helper UI ----------
 
-// ---------- Helper UI ----------
-function showMessage(elementId, text, type) {
-    const messageType = type || "error";
+    // Pesan hasil aksi ditampilkan dengan alert(). Parameter elementId dipertahankan agar
+    // pemanggilan di seluruh file ini tidak perlu diubah.
+    function showMessage(elementId, text, type) {
+        const messageType = type || "error";
 
-    const prefix = messageType === "success"
-        ? "BERHASIL"
-        : "PERINGATAN";
+        const prefix = messageType === "success"
+            ? "BERHASIL"
+            : "PERINGATAN";
 
-    alert(prefix + "\n\n" + text);
-}
+        alert(prefix + "\n\n" + text);
+    }
 
-function hideMessage(elementId) {
-    // Tidak diperlukan karena pesan menggunakan alert().
-}
-
+    function hideMessage(elementId) {
+        // Tidak diperlukan karena pesan menggunakan alert().
+    }
 
     function setButtonLoading(button, isLoading, labelIdle) {
         if (!button) return;
@@ -69,6 +80,14 @@ function hideMessage(elementId) {
         const div = document.createElement("div");
         div.textContent = text == null ? "" : String(text);
         return div.innerHTML;
+    }
+
+    // Memberi tahu skrip admin-anggota-kelas.js (bila dimuat di halaman ini) agar tabel anggota
+    // kelas dimuat ulang setelah pengajar atau siswa berhasil dimasukkan ke kelas.
+    function refreshAnggotaTable() {
+        if (typeof window.adminRefreshAnggota === "function") {
+            window.adminRefreshAnggota();
+        }
     }
 
     /**
@@ -122,7 +141,7 @@ function hideMessage(elementId) {
                 return;
             }
 
-                       tbody.innerHTML = rows.map(function (item, index) {
+            tbody.innerHTML = rows.map(function (item, index) {
                 return (
                     "<tr>" +
                     "<td>" + (index + 1) + "</td>" +
@@ -137,10 +156,8 @@ function hideMessage(elementId) {
                     ' data-id="' + Number(item.id_kelas) + '"' +
                     ' data-tahun="' + (item.id_tahun_ajaran ? Number(item.id_tahun_ajaran) : "") + '"' +
                     ' data-semester="' + escapeHtml(item.semester || "") + '">Atur Tahun Ajaran</button>' +
-                                        ' | <button type="button" class="btn btn-sm btn-danger btn-hapus-kelas"' +
+                    ' | <button type="button" class="btn btn-sm btn-danger btn-hapus-kelas"' +
                     ' data-id="' + Number(item.id_kelas) + '">Hapus</button>' +
-
-
                     "</td>" +
                     "</tr>"
                 );
@@ -155,11 +172,12 @@ function hideMessage(elementId) {
     }
 
     // ---------- Muat daftar pengajar ----------
+    // Kolom: No, Kode, Nama, Aksi (4 kolom, sama dengan header di pengguna.html).
     async function loadPengajarList() {
         const tbody = document.getElementById("pengajarTableBody");
         if (!tbody) return;
 
-        tbody.innerHTML = '<tr><td colspan="5">Memuat data...</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="4">Memuat data...</td></tr>';
 
         try {
             const result = await apiRequest(API.pengajarList, {
@@ -170,7 +188,7 @@ function hideMessage(elementId) {
 
             if (rows.length === 0) {
                 tbody.innerHTML =
-                    '<tr><td colspan="5">Belum ada data pengajar.</td></tr>';
+                    '<tr><td colspan="4">Belum ada data pengajar.</td></tr>';
                 return;
             }
 
@@ -180,26 +198,27 @@ function hideMessage(elementId) {
                     "<td>" + (index + 1) + "</td>" +
                     "<td>" + escapeHtml(item.kode_pengajar) + "</td>" +
                     "<td>" + escapeHtml(item.nama) + "</td>" +
-                    "<td>" + escapeHtml(item.email || "-") + "</td>" +
-                    "<td>Pengajar</td>" +
+                    '<td><button type="button" class="btn btn-sm btn-danger btn-hapus-pengguna"' +
+                    ' data-peran="pengajar" data-id="' + Number(item.id_pengajar) + '">Hapus</button></td>' +
                     "</tr>"
                 );
             }).join("");
 
         } catch (error) {
             tbody.innerHTML =
-                '<tr><td colspan="5">Gagal memuat: ' +
+                '<tr><td colspan="4">Gagal memuat: ' +
                 escapeHtml(error.message) +
                 "</td></tr>";
         }
     }
 
     // ---------- Muat daftar siswa ----------
+    // Kolom: No, Kode, Nama, Aksi (4 kolom, sama dengan header di pengguna.html).
     async function loadSiswaList() {
         const tbody = document.getElementById("siswaTableBody");
         if (!tbody) return;
 
-        tbody.innerHTML = '<tr><td colspan="5">Memuat data...</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="4">Memuat data...</td></tr>';
 
         try {
             const result = await apiRequest(API.siswaList, {
@@ -210,7 +229,7 @@ function hideMessage(elementId) {
 
             if (rows.length === 0) {
                 tbody.innerHTML =
-                    '<tr><td colspan="5">Belum ada data siswa.</td></tr>';
+                    '<tr><td colspan="4">Belum ada data siswa.</td></tr>';
                 return;
             }
 
@@ -220,15 +239,15 @@ function hideMessage(elementId) {
                     "<td>" + (index + 1) + "</td>" +
                     "<td>" + escapeHtml(item.kode_siswa) + "</td>" +
                     "<td>" + escapeHtml(item.nama) + "</td>" +
-                    "<td>" + escapeHtml(item.email || "-") + "</td>" +
-                    "<td>Siswa</td>" +
+                    '<td><button type="button" class="btn btn-sm btn-danger btn-hapus-pengguna"' +
+                    ' data-peran="siswa" data-id="' + Number(item.id_siswa) + '">Hapus</button></td>' +
                     "</tr>"
                 );
             }).join("");
 
         } catch (error) {
             tbody.innerHTML =
-                '<tr><td colspan="5">Gagal memuat: ' +
+                '<tr><td colspan="4">Gagal memuat: ' +
                 escapeHtml(error.message) +
                 "</td></tr>";
         }
@@ -313,7 +332,11 @@ function hideMessage(elementId) {
     }
 
     // ---------- Jalankan loader ----------
+    // Dibuka untuk skrip lain agar bisa memuat ulang tabel setelah tambah/ubah/hapus.
     window.adminRefreshKelasList = loadKelasList;
+    window.adminRefreshPengajarList = loadPengajarList;
+    window.adminRefreshSiswaList = loadSiswaList;
+
     loadKelasList();
     loadPengajarList();
     loadSiswaList();
@@ -344,7 +367,7 @@ function hideMessage(elementId) {
             try {
                 const result = await apiRequest(API.kelasCreate, {
                     method: "POST",
-                                        body: {
+                    body: {
                         nama_kelas: namaKelas,
                         id_tahun_ajaran: document.getElementById("kelasTahunAjaran").value
                             ? parseInt(document.getElementById("kelasTahunAjaran").value, 10)
@@ -579,13 +602,16 @@ function hideMessage(elementId) {
                     }
                 });
 
+                document.getElementById("idPengajar").value = "";
+
+                // Muat ulang tabel anggota kelas dulu, baru tampilkan alert (alert menahan halaman).
+                refreshAnggotaTable();
+
                 showMessage(
                     "assignPengajarMessage",
                     result.message || "Pengajar berhasil dimasukkan ke kelas.",
                     "success"
                 );
-
-                document.getElementById("idPengajar").value = "";
 
             } catch (error) {
                 showMessage(
@@ -648,13 +674,16 @@ function hideMessage(elementId) {
                     }
                 });
 
+                document.getElementById("idSiswa").value = "";
+
+                // Muat ulang tabel anggota kelas dulu, baru tampilkan alert (alert menahan halaman).
+                refreshAnggotaTable();
+
                 showMessage(
                     "assignSiswaMessage",
                     result.message || "Siswa berhasil dimasukkan ke kelas.",
                     "success"
                 );
-
-                document.getElementById("idSiswa").value = "";
 
             } catch (error) {
                 showMessage(
