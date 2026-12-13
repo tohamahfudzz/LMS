@@ -16,7 +16,7 @@ $className = is_object($data) && isset($data->nama_kelas) && is_string($data->na
     : '';
 
 if ($className !== '') {
-       try {
+    try {
         // Opsional: tahun ajaran dan semester (kosong = diisi nanti oleh admin).
         $idTahunAjaran = (isset($data->id_tahun_ajaran) && $data->id_tahun_ajaran !== '')
             ? (int) $data->id_tahun_ajaran
@@ -47,10 +47,25 @@ if ($className !== '') {
         $stmt = $db->prepare($query);
 
         $executed = $stmt->execute([
-            ":nama_kelas" => $data->nama_kelas,
+            ":nama_kelas" => $className,
             ":id_tahun_ajaran" => $idTahunAjaran,
             ":semester" => $semester
-        ]); catch (PDOException $e) {
+        ]);
+
+        if ($executed) {
+            http_response_code(201);
+            echo json_encode([
+                "success" => true,
+                "message" => "Kelas berhasil ditambahkan."
+            ]);
+        } else {
+            http_response_code(500);
+            echo json_encode([
+                "success" => false,
+                "message" => "Gagal menambahkan kelas."
+            ]);
+        }
+    } catch (PDOException $e) {
         error_log("Gagal membuat kelas: " . $e->getMessage());
         http_response_code(500);
         echo json_encode(["success" => false, "message" => "Terjadi kesalahan pada server."]);
